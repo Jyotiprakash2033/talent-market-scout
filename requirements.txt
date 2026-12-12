@@ -1,0 +1,9 @@
+langgraph
+langchain
+pydantic
+python-dotenv
+httpx
+fastapi
+uvicorn
+pytest
+pytest-asyncio
