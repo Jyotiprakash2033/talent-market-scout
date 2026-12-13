@@ -100,21 +100,27 @@ provider-specific response format.
 - A single provider cannot represent the entire labour market.
 
 
-## ADR-004: Language Model Selection
-
-Status: Proposed
-
 ### Decision
-Use a hosted language model through LangChain.
 
-Select the provider after validating tool calling,
-structured output, context limits, latency and cost.
+Use Google Gemini through LangChain, with
+gemini-3.5-flash-lite as the initial model.
 
-### Alternatives
-- OpenAI models
-- Google Gemini models
-- Anthropic Claude models
-- Locally hosted open-weight models
+The model is configurable through environment variables.
+
+### Validation
+
+The following smoke tests passed:
+
+- API authentication and model discovery
+- Basic text generation
+- Model-driven tool calling
+- Pydantic structured output
+
+Gemini 2.5 Flash was initially considered but was
+unavailable to new users, returning HTTP 404.
+
+The jobs tool used during validation was mocked.
+Live jobs API integration remains pending.
 
 ### Rationale
 The workflow requires reliable structured extraction,

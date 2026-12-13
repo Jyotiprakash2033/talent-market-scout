@@ -13,16 +13,16 @@ a structured report with supporting evidence.
 ## Development Plan
 
 ### Phase 0 - Planning
-- [ ] Define project requirements
-- [ ] Design the initial architecture
-- [ ] Document technical decisions
-- [ ] Establish evaluation criteria
+- [x] Define project requirements
+- [x] Design the initial architecture
+- [x] Document technical decisions
+- [x] Establish evaluation criteria
 
 ### Phase 1 - Environment Setup
-- [ ] Set up Python environment
-- [ ] Install required dependencies
-- [ ] Configure environment variables
-- [ ] Validate LLM API access
+- [x] Set up Python environment
+- [x] Install required dependencies
+- [x] Configure environment variables
+- [x] Validate LLM API access
 - [ ] Validate jobs API access
 
 ### Phase 2 - Core Agent

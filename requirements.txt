@@ -7,3 +7,4 @@ fastapi
 uvicorn
 pytest
 pytest-asyncio
+langchain-google-genai
