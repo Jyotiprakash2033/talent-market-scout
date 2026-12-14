@@ -1,7 +1,7 @@
 
 # Testing and Evaluation
 
-Status: Planned
+Status: In Progress
 
 ## 1. Objectives
 
@@ -320,18 +320,179 @@ Expected behaviour:
 Both sample runs should retain the actual clarification
 history, assumptions and observed limitations.
 
+
 ## 12. Evaluation Results
 
-No evaluations have been executed yet.
+### 12.1 Environment and Service Validation
 
-Results will be recorded during implementation using
-the following format:
+| Component | Result | Notes |
+| --- | --- | --- |
+| Python environment | Passed | Python 3.12 virtual environment |
+| Dependency validation | Passed | Required packages installed |
+| Gemini API connectivity | Passed | Live model invocation successful |
+| Structured output | Passed | Pydantic output validated |
+| JSearch API connectivity | Passed | HTTP 200 responses |
+| Indian market coverage | Passed | Bangalore search returned 10 postings |
+| US market coverage | Passed | Austin search returned 10 postings |
+| Cursor-based pagination | Passed | 17 unique postings across two pages |
+| Posting normalisation | Passed | Provider response converted to JobPosting |
+| Live model-driven tool calling | Passed | Gemini selected and invoked search_jobs |
+
+### 12.2 Functional Test Results
 
 | Test ID | Result | Notes |
 | --- | --- | --- |
-| Pending | Not run | Implementation pending |
+| T01 | Passed | Clear Data Analyst request proceeded without clarification |
+| T02 | Passed | Engineer, Texas triggered clarification |
+| T03 | Not run | Dedicated missing-location test pending |
+| T04 | Passed | Vague responses triggered further clarification |
+| T05 | Passed | Interrupted graph resumed using the same thread |
+| T06 | Passed | Insufficient relevant postings triggered expansion |
+| T07 | Passed | Continued with partial evidence after two expansions |
+| T08 | Passed | 30 retrieved records reduced to 17 unique postings |
+| T09 | Not run | Large dataset processing pending |
+| T10-T14 | Not run | Market analysis implementation pending |
+| T15 | Partial | Empty-result routing validated; report generation pending |
+| T16 | Not run | Timeout recovery testing pending |
+| T17 | Partial | Rate-limit termination routing validated |
+| T18-T24 | Not run | Dedicated evaluation pending |
 
-Failures should be documented alongside successful tests.
+### 12.3 Conditional Routing
+
+All seven data acquisition routing tests passed.
+
+| Scenario | Expected Route | Result |
+| --- | --- | --- |
+| Sufficient relevant postings | Proceed | Passed |
+| Insufficient relevant postings | Broaden | Passed |
+| First expansion completed | Broaden | Passed |
+| Maximum expansion attempts reached | Proceed | Passed |
+| API request budget exhausted | Proceed | Passed |
+| Empty results after maximum retries | Proceed | Passed |
+| API rate limit encountered | Proceed | Passed |
+
+Checkpoint deserialisation was also validated with
+LANGGRAPH_STRICT_MSGPACK=true.
+
+### 12.4 Relevance Classification
+
+A controlled dataset of five job postings was evaluated
+against the request Senior Data Analyst, Bangalore.
+
+| Posting | Expected | Actual |
+| --- | --- | --- |
+| Senior Data Analyst, Bengaluru | Relevant | Relevant |
+| Data Analytics Intern, Bangalore | Irrelevant | Irrelevant |
+| Senior Data Analyst, Mumbai | Irrelevant | Irrelevant |
+| Senior Mechanical Engineer, Bangalore | Irrelevant | Irrelevant |
+| Senior Data Analytics Specialist, Bengaluru | Relevant | Relevant |
+
+Results:
+
+- True positives: 2
+- True negatives: 3
+- False positives: 0
+- False negatives: 0
+- Accuracy: 100%
+- Precision: 100%
+- Recall: 100%
+- F1 score: 1.0
+
+These results apply only to the five controlled test
+postings and should not be interpreted as general
+model accuracy.
+
+### 12.5 Integrated Data Acquisition
+
+Input: Data Analyst in Bangalore, India
+
+Model: gemini-3.5-flash-lite
+
+Jobs provider: JSearch
+
+Test configuration:
+
+- Target postings: 20
+- Minimum relevant postings: 15
+- API request budget: 3
+- Maximum search expansions: 2
+- Initial posting date window: 30 days
+- Strict checkpoint deserialisation enabled
+
+The production collection targets were temporarily
+reduced to conserve API quota during testing.
+
+| Search Round | Unique Postings (Cumulative) | Relevant Postings (Cumulative) |
+| --- | --- | --- |
+| Initial search | 10 | 7 |
+| First expansion | 13 | 10 |
+| Second expansion | 17 | 14 |
+
+Final results:
+
+| Metric | Observed Value |
+| --- | --- |
+| Total records retrieved | 30 |
+| Unique postings | 17 |
+| Duplicate records removed | 13 |
+| Relevant postings | 14 |
+| Irrelevant unique postings | 3 |
+| Relevant share of unique postings | 82.35% |
+| API requests consumed | 3 |
+| Search expansions | 2 |
+| Runtime errors reported | 0 |
+
+The agent terminated successfully after reaching the
+configured request and expansion limits.
+
+The minimum relevant posting target was not reached.
+The workflow retained the available evidence and
+recorded the shortfall in its warnings.
+
+Result: Passed
+
+### 12.6 Observed Issues and Improvements
+
+Integrated testing revealed redundant retrieval when
+search expansion changed the locally applied date
+window.
+
+The pagination identifier originally included the
+date window, although it was not transmitted to
+the provider API.
+
+The proposed correction is to identify provider
+searches using title, location and country code.
+
+This preserves pagination progress across expanded
+search rounds.
+
+The revised pagination behaviour requires regression
+testing.
+
+Additional observations:
+
+- Structured salary information was unavailable in
+  the initial provider connectivity samples.
+- Related search titles may introduce irrelevant
+  postings and require semantic filtering.
+- Collection targets cannot be guaranteed.
+- Previously discarded older postings are not
+  automatically recovered during date expansion.
+- Transient API failure recovery requires further testing.
+
+### 12.7 Evaluation Status
+
+The core agent and data acquisition components have
+passed their initial smoke and integration tests.
+
+Market analysis, numerical accuracy, report grounding,
+export consistency and complete end-to-end evaluation
+remain pending.
+
+The current tests do not constitute final acceptance
+of the complete application.
+
 
 ## 13. Known Evaluation Limitations
 

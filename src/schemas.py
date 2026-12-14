@@ -106,3 +106,18 @@ class JobPosting(BaseModel):
     source: str = "adzuna"
 
     employment_type: str | None = None
+
+# Relevance assessment schemas
+
+class RelevanceResult(BaseModel):
+    """Relevance assessment of an individual posting."""
+
+    posting_id: str
+    relevant: bool
+    reason: str
+
+
+class RelevanceBatch(BaseModel):
+    """Structured relevance assessments for a batch."""
+
+    results: list[RelevanceResult]

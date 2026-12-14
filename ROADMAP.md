@@ -40,13 +40,13 @@ a structured report with supporting evidence.
 - [x] Generate search plans
 - [x] Implement JSearch API client
 - [x] Validate cursor-based pagination
-- [ ] Implement jobs API as a LangChain tool
-- [ ] Enable model-driven tool calling
-- [ ] Handle automatic pagination and duplicate postings
-- [ ] Filter irrelevant postings
-- [ ] Enforce API request budget
-- [ ] Broaden insufficient searches (maximum two retries)
-- [ ] Handle API errors and rate limits
+- [x] Implement jobs API as a LangChain tool
+- [x] Enable model-driven tool calling
+- [x] Handle automatic pagination and duplicate postings
+- [x] Filter irrelevant postings
+- [x] Enforce API request budget
+- [x] Broaden insufficient searches (maximum two retries)
+- [x] Handle API errors and rate limits
 
 ### Phase 4 - Market Analysis
 - [ ] Extract relevant information using an LLM

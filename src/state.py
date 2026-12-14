@@ -23,6 +23,11 @@ class AgentState(TypedDict, total=False):
     questions: list[str]
     clarification_rounds: int
 
+    # Job search
+    jobs_api_calls: int
+    search_history: Annotated[list[dict], add]
+    search_cursors: dict[str, str | None]
+
     clarification_history: Annotated[
         list[ClarificationExchange], add
     ]
@@ -56,6 +61,9 @@ def create_initial_state(raw_request: str) -> AgentState:
         raise ValueError("Hiring request cannot be empty")
 
     return AgentState(
+        jobs_api_calls=0,
+        search_history=[],
+        search_cursors={},
         raw_request=raw_request.strip(),
         request=HiringRequest(),
         needs_clarification=False,
