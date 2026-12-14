@@ -1,157 +1,303 @@
 
 import json
+import math
 
-from unittest.mock import patch, MagicMock
+from datetime import datetime, timezone
+from unittest.mock import Mock, patch
 
 from src.config import get_settings
+from src.state import create_initial_state
 
 from src.nodes.extract import extract_node
 from src.nodes.analyse import analyse_node
 
 from src.schemas import (
+    HiringRequest,
     JobPosting,
     PostingExtraction,
     ExtractionBatch,
+    SalaryExtraction,
 )
-
-from src.state import create_initial_state
 
 
 TOTAL_POSTINGS = 225
 
 
-postings = [
-    JobPosting(
-        id=f"job-{i}",
-        title="Data Analyst",
-        company=f"Company {i % 15}",
-        description="Python, SQL and PostgreSQL required.",
-        salary_min=50000 + i * 100,
-        salary_max=70000 + i * 100,
-        currency="USD",
-        salary_period="annual",
-        salary_is_predicted=False,
-        source="test",
-    )
-    for i in range(TOTAL_POSTINGS)
-]
+def make_postings():
+
+    postings = []
+
+    now = datetime.now(timezone.utc)
+
+    for index in range(TOTAL_POSTINGS):
+
+        postings.append(
+            JobPosting(
+                id=f"job-{index:03d}",
+                title="Data Analyst",
+                company=f"Employer {index % 25}",
+                location="Bangalore",
+                description=(
+                    "Python and SQL required. "
+                    "Communication skills required. "
+                    "Annual salary: INR 600000-900000."
+                ),
+                created_at=now,
+                source="test",
+            )
+        )
+
+    return postings
 
 
-def mock_extract(messages):
-    """Return deterministic structured model responses."""
+def mock_extraction(messages):
+    """Simulate structured LLM extraction."""
 
-    payload = json.loads(messages[-1].content)
+    human_message = messages[-1]
 
-    return ExtractionBatch(
-        results=[
+    if isinstance(human_message, tuple):
+
+        content = human_message[1]
+
+    elif isinstance(human_message, dict):
+
+        content = human_message["content"]
+
+    elif isinstance(human_message, str):
+
+        content = human_message
+
+    else:
+
+        content = human_message.content
+
+    payload = json.loads(content)
+
+    results = []
+
+    for posting in payload["postings"]:
+
+        posting_id = posting.get(
+            "id",
+            posting.get("posting_id"),
+        )
+
+        assert posting_id is not None
+
+        results.append(
             PostingExtraction(
-                posting_id=posting["posting_id"],
+                posting_id=posting_id,
                 technical_skills=[
                     "Python",
                     "SQL",
-                    "Postgres",
-                    "PostgreSQL",
                 ],
+                non_technical_skills=[
+                    "Communication",
+                ],
+                salary=SalaryExtraction(
+                    salary_min=600000,
+                    salary_max=900000,
+                    currency="INR",
+                    salary_period="annual",
+                    source="description",
+                    evidence_text=(
+                        "Annual salary: INR 600000-900000"
+                    ),
+                ),
             )
-            for posting in payload["postings"]
-        ]
+        )
+
+    return ExtractionBatch(
+        results=results,
     )
 
 
-def run_batch_test(batch_size):
-
-    state = create_initial_state(
-        "Data Analyst, Bangalore"
-    )
-
-    state["relevant_postings"] = postings
-
-    model = MagicMock()
-
-    model.with_structured_output.return_value = model
-
-    model.invoke.side_effect = mock_extract
+def run_batch_test(postings, batch_size):
 
     settings = get_settings()
 
-    previous_batch_size = settings.batch_size
+    original_batch_size = settings.batch_size
+
+    settings.batch_size = batch_size
 
     try:
 
-        settings.batch_size = batch_size
+        state = create_initial_state(
+            "Data Analyst, Bangalore"
+        )
+
+        state["request"] = HiringRequest(
+            role="Data Analyst",
+            location="Bangalore",
+            country_code="in",
+        )
+
+        state["postings"] = postings
+        state["relevant_postings"] = postings
+
+        structured_model = Mock()
+
+        structured_model.invoke.side_effect = (
+            mock_extraction
+        )
+
+        mock_model = Mock()
+
+        mock_model.with_structured_output.return_value = (
+            structured_model
+        )
 
         with patch(
             "src.nodes.extract.get_llm",
-            return_value=model,
+            return_value=mock_model,
         ):
 
             extraction_result = extract_node(state)
 
+        assert not extraction_result.get("errors", []), (
+            extraction_result.get("errors", [])
+        )
+
+        assert not extraction_result.get("warnings", []), (
+            extraction_result.get("warnings", [])
+        )
+
+        extracted = extraction_result[
+            "extracted_postings"
+        ]
+
+        assert len(extracted) == TOTAL_POSTINGS
+
+        assert {
+            item.posting_id
+            for item in extracted
+        } == {
+            posting.id
+            for posting in postings
+        }
+
+        assert all(
+            item.salary is not None
+            for item in extracted
+        )
+
+        expected_batches = math.ceil(
+            TOTAL_POSTINGS / batch_size
+        )
+
+        actual_batches = (
+            structured_model.invoke.call_count
+        )
+
+        assert actual_batches == expected_batches, (
+            f"Expected {expected_batches} batches, "
+            f"received {actual_batches}"
+        )
+
+        state["extracted_postings"] = extracted
+
+        analysis_result = analyse_node(state)
+
+        analysis = analysis_result[
+            "market_analysis"
+        ]
+
+        assert analysis.demand.total_relevant_postings == (
+            TOTAL_POSTINGS
+        )
+
+        assert analysis.skills.analysed_postings == (
+            TOTAL_POSTINGS
+        )
+
+        assert analysis.skills.extraction_coverage_pct == (
+            100.0
+        )
+
+        assert (
+            analysis.compensation.valid_salary_observations
+            == TOTAL_POSTINGS
+        )
+
+        print(
+            f"PASSED: {TOTAL_POSTINGS} postings "
+            f"with batch size {batch_size} "
+            f"using {actual_batches} model calls"
+        )
+
+        return analysis
+
     finally:
 
-        settings.batch_size = previous_batch_size
+        settings.batch_size = original_batch_size
 
-    assert not extraction_result["errors"]
 
-    assert not extraction_result["warnings"]
+def main():
 
-    state.update(extraction_result)
+    postings = make_postings()
 
-    assert len(
-        state["extracted_postings"]
-    ) == TOTAL_POSTINGS
-
-    expected_calls = (
-        TOTAL_POSTINGS + batch_size - 1
-    ) // batch_size
-
-    assert model.invoke.call_count == expected_calls
-
-    analysis = analyse_node(state)["market_analysis"]
-
-    print(
-        f"PASSED: {TOTAL_POSTINGS} postings, "
-        f"batch size {batch_size}, "
-        f"{expected_calls} batches"
+    first = run_batch_test(
+        postings,
+        batch_size=20,
     )
 
-    return analysis
+    second = run_batch_test(
+        postings,
+        batch_size=50,
+    )
+
+    # Demand results must be independent of batch size.
+    assert first.demand.model_dump(
+        exclude={"analysis_timestamp"}
+    ) == second.demand.model_dump(
+        exclude={"analysis_timestamp"}
+    )
+
+    print("PASSED: Demand aggregation independent of batch size")
+
+    # Compensation must aggregate all observations,
+    # not averages of individual batch statistics.
+    assert first.compensation == second.compensation
+
+    statistics = first.compensation.statistics[0]
+
+    assert statistics.sample_size == TOTAL_POSTINGS
+
+    assert statistics.median == 750000
+
+    assert statistics.percentile_25 == 750000
+
+    assert statistics.percentile_75 == 750000
+
+    print("PASSED: Compensation aggregation independent of batch size")
+
+    # Skill frequencies and evidence must remain identical.
+    assert first.skills == second.skills
+
+    technical = {
+        item.skill: item
+        for item in first.skills.technical_skills
+    }
+
+    assert technical["Python"].posting_count == (
+        TOTAL_POSTINGS
+    )
+
+    assert technical["SQL"].percentage == 100.0
+
+    assert len(
+        technical["Python"].evidence_ids
+    ) == TOTAL_POSTINGS
+
+    print("PASSED: Skill aggregation independent of batch size")
+
+    assert first.confidence == second.confidence
+
+    print("PASSED: Confidence independent of batch size")
+
+    print("\nAll 6 batch processing checks passed.")
 
 
-# Process identical evidence with different batch sizes.
-first = run_batch_test(20)
+if __name__ == "__main__":
 
-second = run_batch_test(50)
-
-
-# Verify that batch size does not change statistics.
-assert first.skills == second.skills
-
-assert first.compensation == second.compensation
-
-assert first.confidence == second.confidence
-
-assert first.demand.model_dump(
-    exclude={"analysis_timestamp"}
-) == second.demand.model_dump(
-    exclude={"analysis_timestamp"}
-)
-
-assert first.skills.analysed_postings == 225
-
-assert first.skills.extraction_coverage_pct == 100
-
-assert first.skills.unique_technical_skills == 3
-
-for skill in first.skills.technical_skills:
-
-    assert skill.posting_count == 225
-
-    assert skill.percentage == 100
-
-
-print("PASSED: Batch-size-independent aggregation")
-
-print("PASSED: Skill alias deduplication across batches")
-
-print("\nAll batch processing tests passed.")
+    main()

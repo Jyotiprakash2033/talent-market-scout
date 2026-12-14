@@ -140,6 +140,18 @@ def validate_report(report: MarketReport) -> None:
 
         identifiers = set(skill.evidence_ids)
 
+        if len(identifiers) != len(skill.evidence_ids):
+
+            raise ValueError(
+                "Duplicate skill evidence identifiers"
+            )
+
+        if skill.posting_count > analysis.skills.analysed_postings:
+
+            raise ValueError(
+                "Skill count exceeds analysed postings"
+            )
+
         if not identifiers.issubset(evidence_ids):
             raise ValueError(
                 "Unknown skill evidence identifier"

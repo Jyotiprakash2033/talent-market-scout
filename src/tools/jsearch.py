@@ -4,7 +4,7 @@ from pydantic import ValidationError
 
 from src.config import get_settings
 from src.schemas import JobPosting
-
+from src.utils.api_retry import ProviderResponseError
 
 def normalize_period(value: str | None) -> str:
     """Convert provider salary periods into internal values."""
@@ -81,6 +81,7 @@ class JSearchClient:
 
         self.timeout = settings.request_timeout
 
+
     def search(
         self,
         query: str,
@@ -100,6 +101,7 @@ class JSearchClient:
             params["cursor"] = cursor
 
         with httpx.Client(timeout=self.timeout) as client:
+
             response = client.get(
                 self.url,
                 headers=self.headers,
@@ -108,40 +110,94 @@ class JSearchClient:
 
             response.raise_for_status()
 
-            payload = response.json()
+            try:
+
+                payload = response.json()
+
+            except ValueError:
+
+                raise ProviderResponseError(
+                    "Provider returned invalid JSON."
+                ) from None
+
+        if not isinstance(payload, dict):
+
+            raise ProviderResponseError(
+                "Invalid provider response structure."
+            )
 
         if payload.get("status") != "OK":
-            raise ValueError("Unexpected JSearch API status")
+
+            raise ProviderResponseError(
+                "Unexpected JSearch API status."
+            )
 
         data = payload.get("data")
 
         if not isinstance(data, dict):
-            raise ValueError("Invalid JSearch response")
 
-        jobs = data.get("jobs", [])
+            raise ProviderResponseError(
+                "Invalid JSearch response data."
+            )
+
+        jobs = data.get("jobs")
 
         if not isinstance(jobs, list):
-            raise ValueError("Invalid jobs response")
+
+            raise ProviderResponseError(
+                "Invalid jobs response."
+            )
 
         postings = []
         warnings = []
 
         for job in jobs:
+
             if not isinstance(job, dict):
-                warnings.append("Invalid posting skipped")
+
+                warnings.append(
+                    "Invalid posting skipped."
+                )
+
                 continue
 
             try:
-                postings.append(normalize_job(job))
 
-            except (ValidationError, TypeError, ValueError):
+                postings.append(
+                    normalize_job(job)
+                )
+
+            except (
+                ValidationError,
+                TypeError,
+                ValueError,
+            ):
+
                 warnings.append(
-                    "A malformed posting was skipped"
+                    "A malformed posting was skipped."
+                )
+
+        next_cursor = data.get("cursor")
+
+        if next_cursor is not None:
+
+            if not isinstance(next_cursor, str):
+
+                warnings.append(
+                    "Invalid pagination cursor ignored."
+                )
+
+                next_cursor = None
+
+            else:
+
+                next_cursor = (
+                    next_cursor.strip() or None
                 )
 
         return {
             "postings": postings,
-            "cursor": data.get("cursor"),
+            "cursor": next_cursor,
             "warnings": warnings,
             "request_count": 1,
         }

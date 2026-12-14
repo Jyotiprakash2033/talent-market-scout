@@ -14,6 +14,8 @@ from src.schemas import (
     SalaryExtraction,
 )
 from src.state import AgentState
+from src.utils.salary_validation import validate_salary_values
+from src.utils.structured_recovery import recover_batch
 
 
 MAX_DESCRIPTION_LENGTH = 12000
@@ -25,53 +27,68 @@ def normalize_evidence(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+
 def validate_salary_evidence(
     salary: SalaryExtraction,
     posting: JobPosting,
 ) -> bool:
-    """Check basic validity and source-text grounding."""
 
     if salary.salary_min is None and salary.salary_max is None:
         return False
 
-    values = [
-        value
-        for value in [
-            salary.salary_min,
-            salary.salary_max,
-        ]
-        if value is not None
-    ]
-
-    if any(
-        not math.isfinite(value) or value <= 0
-        for value in values
+    for amount in (
+        salary.salary_min,
+        salary.salary_max,
     ):
-        return False
+
+        if amount is not None:
+
+            if not math.isfinite(amount) or amount <= 0:
+                return False
 
     if (
         salary.salary_min is not None
         and salary.salary_max is not None
         and salary.salary_min > salary.salary_max
     ):
+
         return False
 
     if salary.source == "title":
+
         source_text = posting.title
 
+    elif salary.source == "description":
+
+        source_text = (
+            posting.description[:MAX_DESCRIPTION_LENGTH]
+        )
+
     else:
-        source_text = posting.description[
-            :MAX_DESCRIPTION_LENGTH
-        ]
+
+        return False
 
     evidence = normalize_evidence(
         salary.evidence_text
     )
 
-    if not evidence:
+    normalized_source = normalize_evidence(
+        source_text
+    )
+
+    # Stage 1: Verify that the quotation exists.
+    if not evidence or evidence not in normalized_source:
         return False
 
-    return evidence in normalize_evidence(source_text)
+    # Stage 2: Verify the extracted salary fields.
+    return validate_salary_values(
+        evidence_text=salary.evidence_text,
+        salary_min=salary.salary_min,
+        salary_max=salary.salary_max,
+        currency=salary.currency,
+        salary_period=salary.salary_period,
+    )
+
 
 
 def clean_skills(skills: list[str]) -> list[str]:
@@ -96,111 +113,117 @@ def clean_skills(skills: list[str]) -> list[str]:
     return cleaned
 
 
-def extract_node(state: AgentState) -> dict:
-    """Extract market information from relevant postings."""
+
+def extract_node(
+    state: AgentState,
+) -> dict:
 
     settings = get_settings()
 
-    postings = state.get("relevant_postings", [])
+    postings = state.get(
+        "relevant_postings",
+        [],
+    )
 
-    extracted = []
-    warnings = []
-    errors = []
+    extracted: list[PostingExtraction] = []
+
+    warnings: list[str] = []
 
     if not postings:
+
         return {
             "extracted_postings": [],
             "warnings": [
                 "No relevant postings available for extraction."
             ],
-            "status": "processing",
         }
 
-    model = get_llm().with_structured_output(
-        ExtractionBatch
+    structured_llm = (
+        get_llm().with_structured_output(
+            ExtractionBatch
+        )
     )
 
-    batch_size = settings.batch_size
+    posting_map = {
+        posting.id: posting
+        for posting in postings
+    }
 
-    for start in range(0, len(postings), batch_size):
+    def invoke_batch(
+        batch: list[JobPosting],
+    ) -> list[PostingExtraction]:
 
-        batch = postings[start:start + batch_size]
-
-        batch_number = start // batch_size + 1
-
-        context = {
-            "postings": [
-                {
-                    "posting_id": job.id,
-                    "title": job.title,
-                    "description": job.description[
+        payload = [
+            {
+                "posting_id": posting.id,
+                "title": posting.title,
+                "description": (
+                    posting.description[
                         :MAX_DESCRIPTION_LENGTH
-                    ],
-                }
-                for job in batch
-            ]
-        }
-
-        try:
-            result = model.invoke([
-                SystemMessage(
-                    content=EXTRACTION_SYSTEM_PROMPT
+                    ]
                 ),
-                HumanMessage(
-                    content=json.dumps(
-                        context,
+            }
+            for posting in batch
+        ]
+
+        response = structured_llm.invoke(
+            [
+                (
+                    "system",
+                    EXTRACTION_SYSTEM_PROMPT,
+                ),
+                (
+                    "human",
+                    json.dumps(
+                        {"postings": payload},
                         ensure_ascii=False,
-                    )
+                    ),
                 ),
-            ])
+            ]
+        )
 
-            if not isinstance(result, ExtractionBatch):
-                raise ValueError(
-                    "Invalid structured extraction response"
-                )
-
-        except Exception as error:
-
-            errors.append(
-                f"Extraction batch {batch_number} failed: "
-                f"{type(error).__name__}"
+        validated = (
+            ExtractionBatch.model_validate(
+                response
             )
+        )
 
-            continue
+        return validated.results
 
-        valid_postings = {
-            job.id: job
-            for job in batch
-        }
+    for start in range(
+        0,
+        len(postings),
+        settings.batch_size,
+    ):
 
-        seen_ids = set()
+        batch = postings[
+            start:start + settings.batch_size
+        ]
 
-        for item in result.results:
+        batch_number = (
+            start // settings.batch_size
+        ) + 1
 
-            posting_id = item.posting_id
+        recovery = recover_batch(
+            items=batch,
+            invoke=invoke_batch,
+            input_id=lambda posting: posting.id,
+            result_id=lambda result: result.posting_id,
+            max_retries=settings.llm_max_retries,
+        )
 
-            if posting_id not in valid_postings:
+        warnings.extend(
+            f"Extraction batch {batch_number}: {warning}"
+            for warning in recovery.warnings
+        )
 
-                warnings.append(
-                    "Unknown posting ID returned "
-                    "by extraction model."
-                )
+        for result in recovery.results:
 
-                continue
+            posting = posting_map[
+                result.posting_id
+            ]
 
-            if posting_id in seen_ids:
-
-                warnings.append(
-                    "Duplicate posting extraction ignored."
-                )
-
-                continue
-
-            seen_ids.add(posting_id)
-
-            posting = valid_postings[posting_id]
-
-            salary = item.salary
+            salary = result.salary
 
             if salary is not None:
 
@@ -208,48 +231,43 @@ def extract_node(state: AgentState) -> dict:
                     salary,
                     posting,
                 ):
+
                     warnings.append(
-                        f"Invalid salary evidence rejected "
-                        f"for {posting_id}."
+                        "Rejected invalid salary evidence "
+                        f"for posting {posting.id}."
                     )
 
                     salary = None
 
-            extracted.append(
-                PostingExtraction(
-                    posting_id=posting_id,
-                    technical_skills=clean_skills(
-                        item.technical_skills
-                    ),
-                    non_technical_skills=clean_skills(
-                        item.non_technical_skills
-                    ),
-                    salary=salary,
-                )
+            technical_skills = clean_skills(
+                result.technical_skills
             )
 
-        missing_ids = (
-            set(valid_postings) - seen_ids
-        )
+            non_technical_skills = clean_skills(
+                result.non_technical_skills
+            )
 
-        if missing_ids:
-
-            warnings.append(
-                f"Batch {batch_number}: "
-                f"{len(missing_ids)} postings "
-                f"missing extraction results."
+            extracted.append(
+                result.model_copy(
+                    update={
+                        "technical_skills":
+                            technical_skills,
+                        "non_technical_skills":
+                            non_technical_skills,
+                        "salary": salary,
+                    }
+                )
             )
 
     if len(extracted) < len(postings):
 
         warnings.append(
-            f"Extraction coverage: {len(extracted)} "
-            f"of {len(postings)} relevant postings."
+            f"Extraction completed for "
+            f"{len(extracted)} of "
+            f"{len(postings)} relevant postings."
         )
 
     return {
         "extracted_postings": extracted,
         "warnings": warnings,
-        "errors": errors,
-        "status": "processing",
     }

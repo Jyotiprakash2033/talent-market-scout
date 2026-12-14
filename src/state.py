@@ -48,6 +48,7 @@ class AgentState(TypedDict, total=False):
     # Data collection
     postings: list[JobPosting]
     relevant_postings: list[JobPosting]
+    relevance_cache: dict[str, bool]
 
     # Execution notes
     assumptions: Annotated[list[str], add]
@@ -89,6 +90,7 @@ def create_initial_state(raw_request: str) -> AgentState:
         search_retry_count=0,
         postings=[],
         relevant_postings=[],
+        relevance_cache={},
         assumptions=[],
         warnings=[],
         errors=[],

@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timedelta, timezone
 
-import httpx
+from src.utils.api_retry import execute_with_retry
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from src.config import get_settings
@@ -24,6 +24,7 @@ def query_key(query) -> str:
     ])
 
 
+
 def fetch_node(state: AgentState) -> dict:
     """Collect job postings using controlled tool calling."""
 
@@ -40,7 +41,6 @@ def fetch_node(state: AgentState) -> dict:
 
     model = get_llm().bind_tools([search_jobs])
 
-    # Reserve some API calls for search expansion.
     round_number = state.get("search_retry_count", 0)
 
     total_budget = settings.max_jobs_api_calls_per_run
@@ -66,12 +66,13 @@ def fetch_node(state: AgentState) -> dict:
             )
         )
     ):
+
         available = {}
 
         for query in plan.queries:
+
             key = query_key(query)
 
-            # A known query with no cursor is exhausted.
             if key in cursors and not cursors[key]:
                 continue
 
@@ -97,61 +98,134 @@ def fetch_node(state: AgentState) -> dict:
             "remaining_api_calls": round_budget - calls,
         }
 
-        # Let the model select the next search.
-        try:
-            response = model.invoke([
-                SystemMessage(content=FETCH_SYSTEM_PROMPT),
-                HumanMessage(content=json.dumps(context)),
-            ])
-
-        except Exception as error:
-            errors.append(
-                f"Search selection failed: {type(error).__name__}"
-            )
-            break
-
-        tool_calls = response.tool_calls
-
-        if (
-            len(tool_calls) != 1
-            or tool_calls[0]["name"] != "search_jobs"
-        ):
-            warnings.append(
-                "Model did not generate one valid search call."
-            )
-            break
-
-        args = tool_calls[0]["args"]
-
-        # Match model arguments against the approved plan.
         selected_key = None
         selected_query = None
+        args = {}
 
-        for key, query in available.items():
+        # Recover malformed or unapproved model selections
+        # without executing arbitrary search arguments.
+        for attempt in range(
+            settings.llm_max_retries + 1
+        ):
 
-            if (
-                str(args.get("title", "")).strip().casefold()
-                == query.title.strip().casefold()
-                and
-                str(args.get("location", "")).strip().casefold()
-                == query.location.strip().casefold()
-                and
-                str(args.get("country_code", "")).lower()
-                == query.country_code.lower()
-            ):
-                selected_key = key
-                selected_query = query
-                break
+            selection_context = dict(context)
 
+            if attempt > 0:
+
+                selection_context["correction"] = (
+                    "The previous tool selection was invalid. "
+                    "Copy title, location, country_code and "
+                    "cursor exactly from one available query."
+                )
+
+            try:
+
+                response = model.invoke([
+                    SystemMessage(
+                        content=FETCH_SYSTEM_PROMPT
+                    ),
+                    HumanMessage(
+                        content=json.dumps(
+                            selection_context
+                        )
+                    ),
+                ])
+
+                tool_calls = getattr(
+                    response,
+                    "tool_calls",
+                    [],
+                ) or []
+
+                if (
+                    len(tool_calls) != 1
+                    or tool_calls[0].get("name")
+                    != "search_jobs"
+                ):
+
+                    warnings.append(
+                        f"Search selection attempt "
+                        f"{attempt + 1}: invalid tool call."
+                    )
+
+                    continue
+
+                candidate = tool_calls[0].get(
+                    "args",
+                    {},
+                )
+
+                if not isinstance(candidate, dict):
+
+                    warnings.append(
+                        "Invalid search argument format."
+                    )
+
+                    continue
+
+                for key, query in available.items():
+
+                    if (
+                        str(candidate.get("title", ""))
+                        .strip().casefold()
+                        == query.title.strip().casefold()
+                        and
+                        str(candidate.get("location", ""))
+                        .strip().casefold()
+                        == query.location.strip().casefold()
+                        and
+                        str(candidate.get("country_code", ""))
+                        .strip().lower()
+                        == query.country_code.lower()
+                    ):
+
+                        selected_key = key
+                        selected_query = query
+                        args = candidate
+
+                        break
+
+                if selected_query is not None:
+                    break
+
+                warnings.append(
+                    f"Search selection attempt "
+                    f"{attempt + 1}: model selected a "
+                    f"query outside the search plan."
+                )
+
+            except Exception as error:
+
+                warnings.append(
+                    f"Search selection attempt "
+                    f"{attempt + 1} failed "
+                    f"({type(error).__name__})."
+                )
+
+        # If model selection remains unsuccessful, execute
+        # an approved query rather than abandon acquisition.
         if selected_query is None:
-            warnings.append(
-                "Model selected a query outside the search plan."
+
+            selected_key, selected_query = next(
+                iter(available.items())
             )
-            break
+
+            args = {
+                "title": selected_query.title,
+                "location": selected_query.location,
+                "country_code": selected_query.country_code,
+                "cursor": cursors.get(selected_key),
+            }
+
+            warnings.append(
+                "Search selection fallback used an "
+                "approved query from the search plan."
+            )
 
         expected_cursor = cursors.get(selected_key)
 
         if args.get("cursor") != expected_cursor:
+
             warnings.append(
                 "Invalid pagination cursor was corrected."
             )
@@ -163,57 +237,116 @@ def fetch_node(state: AgentState) -> dict:
             "cursor": expected_cursor,
         }
 
-        # Count attempted requests, including failures.
-        calls += 1
+        # Retry the same approved tool call within the
+        # remaining search-round budget.
+        outcome = execute_with_retry(
+            invoke=lambda: search_jobs.invoke(safe_args),
+            remaining_budget=round_budget - calls,
+            max_retries=settings.api_max_retries,
+        )
 
-        try:
-            result = search_jobs.invoke(safe_args)
+        # Count successful and failed invocation attempts.
+        calls += outcome.attempts
 
-        except httpx.HTTPStatusError as error:
+        query_details = {
+            "title": selected_query.title,
+            "location": selected_query.location,
+            "country_code": selected_query.country_code,
+            "days": selected_query.days,
+        }
 
-            status = error.response.status_code
-
-            errors.append(
-                f"Jobs API returned HTTP {status}."
-            )
+        for failure in outcome.failures:
 
             history.append({
-                "title": selected_query.title,
-                "location": selected_query.location,
+                **query_details,
                 "status": "failed",
-                "http_status": status,
+                **failure,
             })
 
-            if status in {401, 403, 429}:
+        if outcome.data is None:
+
+            last_failure = (
+                outcome.failures[-1]
+                if outcome.failures
+                else {}
+            )
+
+            http_status = last_failure.get("http_status")
+
+            if http_status is not None:
+
+                errors.append(
+                    f"Jobs API returned HTTP {http_status} "
+                    f"after {outcome.attempts} attempt(s)."
+                )
+
+            else:
+
+                errors.append(
+                    "Jobs API request failed after "
+                    f"{outcome.attempts} attempt(s): "
+                    f"{last_failure.get('error', 'Unknown error')}."
+                )
+
+            if outcome.stop_acquisition:
+
+                warnings.append(
+                    "Job acquisition stopped because of an "
+                    "authentication failure or rate limit."
+                )
+
+                break
+
+            # Preserve the cursor if the round budget
+            # prevented further transient retries.
+            # A later expansion may retry this query.
+            if (
+                last_failure.get("retryable")
+                and calls >= round_budget
+                and outcome.attempts
+                < settings.api_max_retries + 1
+            ):
+
+                warnings.append(
+                    "Transient jobs API failure reached "
+                    "the current search-round budget."
+                )
+
                 break
 
             cursors[selected_key] = None
+
             continue
 
-        except Exception as error:
+        result = outcome.data
 
-            errors.append(
-                f"Jobs API failure: {type(error).__name__}"
+        if outcome.failures:
+
+            warnings.append(
+                "Jobs API request recovered after "
+                f"{len(outcome.failures)} failed attempt(s)."
             )
 
-            history.append({
-                "title": selected_query.title,
-                "location": selected_query.location,
-                "status": "failed",
-                "error": type(error).__name__,
-            })
+        warnings.extend(
+            result.get("warnings", [])
+        )
 
-            cursors[selected_key] = None
-            continue
+        new_postings = []
 
-        warnings.extend(result.get("warnings", []))
+        for item in result["postings"]:
 
-        new_postings = [
-            JobPosting.model_validate(item)
-            for item in result["postings"]
-        ]
+            try:
 
-        # Enforce the configured posting date window.
+                new_postings.append(
+                    JobPosting.model_validate(item)
+                )
+
+            except (ValueError, TypeError):
+
+                warnings.append(
+                    "Malformed tool posting skipped."
+                )
+
         cutoff = datetime.now(timezone.utc) - timedelta(
             days=selected_query.days
         )
@@ -227,6 +360,7 @@ def fetch_node(state: AgentState) -> dict:
             if created is not None:
 
                 if created.tzinfo is None:
+
                     created = created.replace(
                         tzinfo=timezone.utc
                     )
@@ -244,31 +378,30 @@ def fetch_node(state: AgentState) -> dict:
 
         new_cursor = result.get("cursor")
 
-        # Prevent repeated cursor loops.
         if new_cursor == expected_cursor:
             new_cursor = None
 
         cursors[selected_key] = new_cursor
 
         history.append({
-            "title": selected_query.title,
-            "location": selected_query.location,
-            "country_code": selected_query.country_code,
-            "days": selected_query.days,
+            **query_details,
             "retrieved": len(new_postings),
             "within_date_filter": len(recent_postings),
             "new_unique_postings": (
                 len(postings) - previous_count
             ),
+            "attempt": outcome.attempts,
             "status": "success",
         })
 
     if calls >= total_budget:
+
         warnings.append(
             "Jobs API request budget exhausted."
         )
 
     if len(postings) < plan.target_postings:
+
         warnings.append(
             f"Collected {len(postings)} unique postings "
             f"against a target of {plan.target_postings}."

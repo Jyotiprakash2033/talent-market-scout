@@ -1,4 +1,6 @@
 
+import logging
+
 from threading import Lock
 from uuid import uuid4
 
@@ -11,6 +13,8 @@ from src.api.schemas import (
 )
 from src.graph import graph
 from src.state import create_initial_state
+
+logger = logging.getLogger(__name__)
 
 
 class RunNotFoundError(Exception):
@@ -140,17 +144,18 @@ class AgentService:
                 result,
             )
 
-        except Exception:
+        except Exception as error:
 
-            # Avoid exposing internal exceptions
-            # or credentials through API responses.
+            logger.error(
+                "Agent execution failed for thread %s (%s)",
+                thread_id,
+                type(error).__name__,
+            )
+
             response = RunResponse(
                 thread_id=thread_id,
                 status="failed",
-                errors=[
-                    "Agent execution failed. "
-                    "Check backend logs and configuration."
-                ],
+                errors=["Agent execution failed."],
             )
 
         return self._store_response(response)

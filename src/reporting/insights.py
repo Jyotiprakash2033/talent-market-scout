@@ -1,7 +1,7 @@
 
-from src.analysis.confidence import (
-    assess_individual_skill,
-)
+from datetime import timedelta, UTC
+
+from src.analysis.confidence import assess_individual_skill
 
 from src.schemas import (
     HiringRequest,
@@ -23,7 +23,6 @@ def build_demand_insights(
 ) -> list[MarketInsight]:
 
     demand = analysis.demand
-
     confidence = analysis.confidence.demand.level
 
     evidence_ids = sorted({
@@ -69,8 +68,6 @@ def build_demand_insights(
     # Recency findings.
     if demand.postings_with_date:
 
-        from datetime import timedelta, timezone
-
         cutoff = (
             demand.analysis_timestamp
             - timedelta(days=7)
@@ -87,7 +84,7 @@ def build_demand_insights(
 
             if created.tzinfo is None:
                 created = created.replace(
-                    tzinfo=timezone.utc
+                    tzinfo=UTC
                 )
 
             if (
@@ -288,10 +285,14 @@ def build_skill_insights(
                 category="skills",
                 title="Insufficient skill evidence",
                 finding=(
-                    "No usable skill observations were "
-                    "available. Skill requirements "
-                    "cannot be reliably inferred from "
-                    "the collected evidence."
+                    "No relevant postings were successfully "
+                    "analysed for skill requirements."
+                    if skills.analysed_postings == 0
+                    else
+                    "No usable skill observations were identified "
+                    "in the successfully analysed postings. "
+                    "Skill requirements cannot be reliably inferred "
+                    "from the collected evidence."
                 ),
                 confidence="Low",
                 evidence_count=0,
@@ -325,7 +326,7 @@ def build_brief_summary(
     request: HiringRequest,
     analysis: MarketAnalysis,
 ) -> str:
-    """Generate a three-sentence market summary."""
+    """Generate a three-sentence evidence-based summary."""
 
     demand = analysis.demand
     compensation = analysis.compensation
@@ -342,12 +343,45 @@ def build_brief_summary(
 
     location = request.location or "requested market"
 
+    overall_confidence = (
+        analysis.confidence.overall.level.lower()
+    )
+
+    # Explicit fallback when no relevant evidence exists.
+    if demand.total_relevant_postings == 0:
+
+        return (
+            f"No relevant postings were retrieved for "
+            f"{role} in {location} within the "
+            f"configured search limits. "
+            f"Available evidence is insufficient to "
+            f"assess hiring demand, compensation "
+            f"or skill requirements. "
+            f"Overall report confidence is low, "
+            f"and the absence of collected postings "
+            f"does not establish an absence of "
+            f"market demand."
+        )
+
+    posting_label = (
+        "posting"
+        if demand.total_relevant_postings == 1
+        else "postings"
+    )
+
+    employer_label = (
+        "employer"
+        if demand.unique_employers == 1
+        else "employers"
+    )
+
     sentence_one = (
         f"The collected sample for {role} in "
         f"{location} contains "
         f"{demand.total_relevant_postings} relevant "
-        f"postings across {demand.unique_employers} "
-        f"identifiable employers."
+        f"{posting_label} across "
+        f"{demand.unique_employers} identifiable "
+        f"{employer_label}."
     )
 
     top_skills = skills.technical_skills[:3]
@@ -364,6 +398,13 @@ def build_brief_summary(
             f"requirements include {names}."
         )
 
+    elif skills.analysed_postings == 0:
+
+        sentence_two = (
+            "No postings were successfully analysed "
+            "for skill requirements."
+        )
+
     else:
 
         sentence_two = (
@@ -371,14 +412,31 @@ def build_brief_summary(
             "is unavailable."
         )
 
-    if compensation.statistics:
+    currency_count = len(
+        compensation.statistics
+    )
+
+    if currency_count == 1:
+
+        currency = (
+            compensation.statistics[0].currency
+        )
 
         sentence_three = (
-            f"Comparable compensation evidence is "
-            f"available in {len(compensation.statistics)} "
-            f"currency group(s), with "
-            f"{analysis.confidence.overall.level.lower()} "
-            f"overall report confidence."
+            f"Comparable compensation evidence "
+            f"is available in {currency}, with "
+            f"{overall_confidence} overall "
+            f"report confidence."
+        )
+
+    elif currency_count > 1:
+
+        sentence_three = (
+            f"Comparable compensation evidence "
+            f"is available in {currency_count} "
+            f"separate currency groups, with "
+            f"{overall_confidence} overall "
+            f"report confidence."
         )
 
     else:
@@ -387,11 +445,7 @@ def build_brief_summary(
             "Comparable employer-disclosed compensation "
             "is unavailable, limiting salary guidance; "
             f"overall report confidence is "
-            f"{analysis.confidence.overall.level.lower()}."
+            f"{overall_confidence}."
         )
 
-    return " ".join([
-        sentence_one,
-        sentence_two,
-        sentence_three,
-    ])
+    return f"{sentence_one} {sentence_two} {sentence_three}"
