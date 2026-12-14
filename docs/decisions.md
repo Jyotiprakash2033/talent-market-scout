@@ -1,4 +1,3 @@
-
 # Engineering Decisions
 
 This document records important technical decisions made during
@@ -67,9 +66,9 @@ Status: Accepted
 ### Decision
 
 Use Python 3.12 for the core agent and FastAPI for the
-planned backend.
+backend.
 
-Use Next.js, React and TypeScript for the planned frontend.
+Use Next.js, React and TypeScript for the frontend.
 
 Maintain a standalone command-line interface.
 
@@ -103,8 +102,13 @@ These technologies also align with the target engineering role.
 The Python core agent and command-line interface are
 implemented and validated.
 
-FastAPI and Next.js integration remain planned for
-the application interface phase.
+FastAPI and Next.js integration are implemented. The backend
+exposes run creation, clarification resumption, status, report
+and download endpoints. The frontend supports request entry,
+clarification, market analysis, evidence inspection and exports.
+
+The frontend production build, ESLint and TypeScript checks
+passed. The core agent remains independently executable.
 
 
 ## ADR-003: Jobs Data Provider
@@ -223,6 +227,13 @@ The model is accessed through a shared model factory.
 Model configuration is loaded from environment-backed
 application settings.
 
+Live testing encountered transient service failures and rate
+limits. Bounded recovery retained valid results; an earlier
+ambiguous run completed without successful extraction. The final
+ambiguous sample recovered from provider errors and analysed all
+50 relevant postings. Centralised LLM rate limiting and retry
+backoff remain future improvements.
+
 The language model does not independently calculate
 final market statistics or generate numerical salary
 recommendations.
@@ -275,7 +286,14 @@ Ambiguous request detection, interruption and same-thread
 resumption were successfully tested during core development.
 
 Final report checkpoint restoration has also passed
-end-to-end integration testing.
+end-to-end integration testing. Both CLI and API use native
+interrupts and same-thread resumption. The API maintains a
+thread registry and per-session locks to reject concurrent
+resume requests and invalid execution states.
+
+The final ambiguous CLI sample required one clarification round.
+The web clarification flow was validated with controlled fixtures;
+a full live browser clarification run was not repeated.
 
 ### Trade-offs
 
@@ -315,8 +333,12 @@ validated SearchPlan.
 Application code controls allowed arguments, continuation
 cursors, request budgets and HTTP execution.
 
-Invalid or unsupported tool arguments are not executed
-without application-level validation.
+Invalid or unsupported tool arguments are rejected before
+execution. Model selection is retried within a bounded attempt
+limit with corrective feedback. If attempts are exhausted,
+the application selects an approved query from the current plan.
+The normal path remains model-driven. Cursor corrections and
+provider failures are recorded in run notes.
 
 Retrieved postings are converted into a consistent
 JobPosting schema.
@@ -331,7 +353,8 @@ jobs API execution passed.
 - Additional model calls may increase latency and cost.
 - Generated search arguments may require correction.
 - Tool execution requires explicit resource limits.
-- Transient HTTP failure recovery requires further work.
+- Transient HTTP failures are retried within the shared API budget.
+- Approved-query fallback reduces model dependence when selection fails.
 
 
 ## ADR-007: Hybrid Market Analysis
@@ -425,7 +448,11 @@ debugging and validating aggregation.
 Aggregate the underlying observations rather than
 averaging batch-level medians, quartiles or percentages.
 
-Preserve valid results when individual batches fail.
+Preserve valid results when individual batches fail. Structured
+response recovery validates identifiers, rejects duplicate and
+unknown records, and retries only unresolved identifiers, with
+up to two retries by default. Relevance decisions are cached
+across expansion rounds to avoid reclassifying known postings.
 
 ### Validation
 
@@ -515,8 +542,10 @@ completion with partial evidence.
 Live production runs exceeded the minimum relevant
 posting threshold.
 
-Dedicated regression testing of pagination and the
-revised collection termination condition remains pending.
+Pagination, bounded acquisition and termination routing have
+passed controlled regression tests. Both final live samples
+used one expansion and seven jobs API calls, producing 37
+and 50 relevant postings respectively.
 
 ### Trade-offs
 
@@ -575,7 +604,11 @@ presenting estimated compensation as observed pay.
 ### Implementation
 
 Salary evidence extracted from posting titles and
-descriptions is checked against the source text.
+descriptions is checked against the source text. The quoted
+evidence must match a source substring, and deterministic parsing
+checks explicit currency, payment period and numerical bounds
+against the extracted values. Ambiguous or inconsistent evidence
+is rejected rather than converted into an unsupported estimate.
 
 Valid observations are normalised to annual values.
 
@@ -617,8 +650,17 @@ salary recommendations.
 
 ### Known Limitations
 
-Exact numerical verification of extracted salary values
-against quoted source evidence requires improvement.
+Deterministic numerical validation is implemented and covered
+by 29 salary evidence tests. Contextual interpretation remains
+a limitation: a matching substring may omit surrounding qualifiers,
+and source pages have not been independently verified.
+
+The final Bangalore sample contains three comparable INR
+observations and the Austin sample contains two comparable USD
+observations. Both have Low compensation confidence. The samples
+include seniority variation, and both Austin salary observations
+come from the same employer. Neither report recommends a
+numerical hiring budget.
 
 Salary evidence and original values are retained during
 processing, but complete original evidence text is not
@@ -765,8 +807,11 @@ certainty about actual hiring difficulty.
 All three classifications and insufficient-evidence
 handling passed controlled tests.
 
-Live Bangalore reports produced a Competitive outlook
-with reasons grounded in the collected sample.
+The final Bangalore report produced a Competitive outlook.
+The final Austin report produced Hard to fill, based on 50
+relevant postings, 45 employers and 60.71% recent activity
+among dated postings. Both are directional sample-based
+classifications, not measurements of candidate scarcity.
 
 ### Trade-offs
 
@@ -842,8 +887,10 @@ Both formats use UTF-8 encoding.
 - Final report assembly tests: 10 passed.
 - Final end-to-end integration tests: 10 passed.
 
-Three production CLI executions successfully generated
-both report formats.
+Earlier live CLI executions successfully generated both formats.
+The two final submission samples passed schema, evidence, count,
+execution-budget and JSON/Markdown consistency verification.
+All 87 relevant posting references contain source URLs.
 
 ### Trade-offs
 
@@ -942,8 +989,15 @@ submission sample reports.
 - Mocked model tests do not validate semantic extraction accuracy.
 - Evaluation datasets require maintenance.
 
-The required final submission samples will be generated
-using the completed implementation after reliability testing.
+The two required live submission samples have been generated
+and verified. Across both samples, 112 postings were collected,
+87 were relevant and all 87 were successfully analysed.
+
+Twenty-seven distinct offline test suites passed across the
+reliability and targeted regression runs. Not all suites were
+rerun after the final intake and search selection patch.
+The 225-posting test used synthetic data and mocked extraction.
+No labelled semantic accuracy benchmark has been completed.
 
 
 ## ADR-016: Jobs API Budget Management
@@ -1017,9 +1071,11 @@ sample runs, demonstrations and live interviews.
 
 ### Remaining Work
 
-Dedicated transient API retry testing, revised fetch-loop
-regression testing and persistent monthly quota tracking
-remain pending.
+Transient API retry and revised fetch-loop regression tests
+have passed. Retryable failures use bounded exponential backoff
+within the existing request budget; authentication and rate-limit
+responses stop further collection. Persistent monthly quota
+tracking remains unimplemented.
 
 
 ## ADR-017: Checkpoint Deserialisation Security
@@ -1075,8 +1131,8 @@ normalisation and frequency calculation.
 Maintain an explicit alias mapping for commonly
 encountered skill names.
 
-Count each canonical skill at most once per posting
-within its skill category.
+Count each canonical skill at most once per posting and
+assign a consistent category across the report.
 
 Calculate skill percentages using successfully
 analysed postings as the denominator and report
@@ -1097,8 +1153,11 @@ statistics reproducible and independently verifiable.
 Use case-insensitive canonical skill matching and
 explicit aliases for known naming variations.
 
-Keep technical and non-technical skill distributions
-separate.
+Keep technical and non-technical skill distributions separate.
+Known categories take precedence; otherwise category is resolved
+by the majority of unique posting observations, with a
+deterministic technical-category tie break. Evidence identifiers
+are merged before counting.
 
 Preserve distinct technologies rather than merging
 skills solely because their names are similar.
@@ -1117,8 +1176,10 @@ All nine skill analysis tests passed, covering:
 - Empty datasets.
 - Distinct technology preservation.
 
-Large-dataset testing confirmed consistent skill
-aggregation across different batch sizes.
+Large-dataset testing confirmed consistent skill aggregation
+across different batch sizes. Fourteen additional normalisation
+checks passed, including cross-category consistency. Both final
+reports passed the mutually exclusive skill category check.
 
 ### Trade-offs
 
@@ -1126,7 +1187,8 @@ aggregation across different batch sizes.
 - Unknown aliases may remain separate.
 - Skill categorisation and extraction accuracy depend
   on the language model.
-- Cross-posting category inconsistencies may remain.
+- Deterministic category resolution prevents duplicate category
+  counts but does not guarantee semantic category accuracy.
 - Partial extraction may introduce sampling bias.
 
 Skill frequency does not establish whether a skill
@@ -1143,22 +1205,92 @@ ADR-010 is the authoritative compensation normalisation
 decision.
 
 
+## ADR-020: Bounded Recovery and Relevance Caching
+
+Status: Accepted
+
+### Decision
+
+Recover valid structured responses without restarting the entire
+workflow. Cache resolved relevance decisions by posting ID.
+
+### Implementation
+
+- Validate returned identifiers and retry only unresolved records.
+- Preserve valid extraction results if recovery is exhausted.
+- Record unresolved relevance and extraction coverage.
+- Use bounded exponential backoff for transient jobs API failures.
+- Count attempted HTTP requests against the shared API budget.
+- Reject malformed provider payloads and skip invalid records.
+- Revalidate vague clarification responses and normalise duplicated
+  seniority prefixes in role names.
+
+### Validation
+
+Controlled recovery, relevance cache, retry, provider response,
+intake and limited-evidence tests passed. Both final live samples
+achieved complete extraction coverage. The final ambiguous sample
+also demonstrated approved-query fallback and transient model
+failure recovery.
+
+### Trade-offs
+
+Recovery does not guarantee provider availability. Model retries
+can increase request pressure; centralised model pacing is not
+implemented. Unresolved relevance records may reduce coverage.
+An initial search planning failure can still terminate a run.
+
+
+## ADR-021: Application Session Management
+
+Status: Accepted
+
+### Decision
+
+Expose the existing graph through a FastAPI service without
+replicating orchestration or market analysis in the frontend.
+Use a single-process in-memory session registry and per-thread
+locks for local execution.
+
+### Rationale
+
+This keeps CLI and web execution consistent and supports native
+clarification while avoiding premature database infrastructure.
+
+### Implementation and Validation
+
+The API supports run creation, same-thread clarification resumption,
+status retrieval, report access and JSON/Markdown downloads. It
+validates input, rejects conflicting resume requests and returns
+safe error responses. Controlled API and clarification-session
+regression tests passed. Frontend lint, type checking and production
+build passed.
+
+### Trade-offs
+
+Sessions do not survive process restarts or share state across
+workers. Authentication, session expiration, persistent storage
+and public deployment controls are not implemented. The application
+is intended for local assessment use.
+
+
 ## Open Decisions
 
 ### Reliability
 
 - Final batch size and token budget calibration.
-- Bounded recovery for incomplete structured model responses.
-- Relevance classification caching strategy.
-- Stronger numerical salary evidence validation.
-- Transient API failure recovery strategy.
+- Centralised LLM rate limiting and retry backoff.
+- Model fallback and initial search planning recovery.
+- Stronger contextual salary provenance and source verification.
+- Labelled semantic extraction and relevance evaluations.
+- Persistent monthly jobs API quota tracking.
+- Parallel batch execution and search plan approval.
 
 ### Application Interface
 
-- Backend execution and concurrency strategy.
-- Persistent checkpoint storage.
+- Persistent checkpoint storage and session expiration.
 - Authentication and usage controls for public deployment.
-- Deployment platform.
+- Deployment platform and multi-worker execution.
 
-These decisions will be updated following implementation
-and empirical validation.
+These improvements are deferred beyond the current assessment
+implementation. The existing application remains runnable locally.

@@ -1,4 +1,3 @@
-
 # Talent Market Scout
 
 A human-in-the-loop AI agent for researching talent markets
@@ -38,7 +37,10 @@ deterministic statistical calculations.
 - Evidence-based confidence assessment.
 - Hiring recommendations and directional hiring outlook.
 - Validated JSON and Markdown reports.
-- Interactive command-line interface.
+- Interactive command-line interface and web dashboard.
+- FastAPI endpoints for starting, resuming and exporting runs.
+- Bounded structured-output recovery, relevance caching and approved-query fallback.
+- Transient jobs API retry handling and numerical salary evidence validation.
 - Configurable API request budgets.
 - Partial-evidence reporting and limitation disclosure.
 
@@ -129,11 +131,8 @@ reduces unsupported statistical claims.
 | Local interface | CLI |
 | Report formats | JSON and Markdown |
 | Testing | Python assertions, Pytest |
-
-Planned application interface:
-
-- FastAPI backend
-- Next.js, React and TypeScript frontend
+| Backend | FastAPI |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
 
 
 ## Project Structure
@@ -142,6 +141,7 @@ Planned application interface:
 talent-market-scout/
 ├── src/
 │   ├── analysis/
+│   ├── api/
 │   ├── nodes/
 │   ├── prompts/
 │   ├── reporting/
@@ -153,12 +153,17 @@ talent-market-scout/
 │   ├── llm.py
 │   ├── schemas.py
 │   └── state.py
+├── frontend/
+├── samples/
+│   ├── clear_request/
+│   └── ambiguous_request/
 ├── scripts/
 ├── docs/
 │   ├── architecture.md
 │   ├── decisions.md
 │   ├── evaluation.md
-│   └── requirements.md
+│   ├── requirements.md
+│   └── technical-writeup.md
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -168,6 +173,9 @@ talent-market-scout/
 
 | Directory | Responsibility |
 | --- | --- |
+| src/api | Backend routes and session management |
+| frontend | Interactive web dashboard |
+| samples | Two verified live report pairs |
 | src/nodes | Agent workflow nodes |
 | src/tools | External jobs API integration |
 | src/prompts | Language model instructions |
@@ -186,6 +194,7 @@ talent-market-scout/
 - Git
 - Google Gemini API key
 - JSearch API key from OpenWeb Ninja
+- Node.js 22 and pnpm 11 for the optional web interface (tested with Node.js 22.23.5 and pnpm 11.13.1)
 
 External API usage is subject to provider quotas and
 applicable charges.
@@ -257,6 +266,67 @@ Refer to .env.example for the complete supported
 configuration.
 
 
+### 5. Run the Web Application (Optional)
+
+The CLI works independently of the web interface. For the dashboard,
+start the backend from the repository root with the virtual environment
+activated.
+
+Windows PowerShell:
+
+```powershell
+$env:LANGGRAPH_STRICT_MSGPACK="true"
+python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+Linux or macOS:
+
+```bash
+LANGGRAPH_STRICT_MSGPACK=true python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, from the repository root:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd dev
+```
+
+On Linux or macOS, use `cp .env.example .env.local` and `pnpm`
+instead of `pnpm.cmd`.
+
+The frontend configuration should contain:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+```
+
+Open http://localhost:3000. The backend health endpoint is
+http://127.0.0.1:8000/health and interactive API documentation is
+http://127.0.0.1:8000/docs.
+
+Submit a hiring request, answer clarification questions if requested,
+and inspect the resulting market report, evidence and downloads.
+The backend uses in-memory sessions; keep it running during clarification.
+Credentials belong only in the root `.env`, never in frontend configuration.
+
+### Backend API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Health check |
+| POST | `/api/runs` | Start a run with a hiring request |
+| POST | `/api/runs/{id}/resume` | Submit clarification answers |
+| GET | `/api/runs/{id}` | Retrieve run status |
+| GET | `/api/runs/{id}/report` | Retrieve the completed report |
+| GET | `/api/runs/{id}/download?format=json` | Download JSON (`markdown` also supported) |
+
+Run locally with a single backend worker. The current application has no
+authentication or persistent session storage and is not intended for
+unrestricted public hosting without additional safeguards.
+
 ## Usage
 
 ### Interactive Mode
@@ -293,17 +363,16 @@ python -m src.cli --request "Engineer, Texas"
 The agent pauses and asks clarification questions when
 essential hiring requirements are ambiguous.
 
-Illustrative interaction:
+Interaction from the final live sample:
 
 ```text
 Request: Engineer, Texas
 
 Clarification:
-- What type of engineering role are you hiring for?
-- Are you targeting a particular city in Texas?
+- What job role are you looking to hire for?
 
 Response:
-Senior Software Engineer in Austin, Texas.
+Senior Software Engineer in Austin, Texas, United States. Any work arrangement is acceptable. Use USD for compensation.
 ```
 
 The workflow resumes using the same thread identifier.
@@ -347,6 +416,8 @@ The agent supports configurable execution limits.
 | Initial posting date window | 30 days |
 | Batch size | 20 postings |
 | Request timeout | 30 seconds |
+| Jobs API retries | 2 |
+| Structured LLM recovery retries | 2 |
 
 Search expansion may introduce relevant title variants
 and extend the local posting date window.
@@ -394,7 +465,9 @@ The report calculates:
 - Employer-disclosed salary coverage.
 - Comparable salary observation counts.
 
-Different currencies are analysed separately.
+Different currencies are analysed separately rather than converted.
+Extracted salary evidence is checked against source text and parsed
+numerical values, currency and pay period before acceptance.
 
 Estimated and unverified provider salaries are excluded
 from employer-disclosed salary statistics.
@@ -408,8 +481,8 @@ when compensation evidence is insufficient.
 Skills are extracted from job postings and mapped to
 canonical names using explicit normalisation rules.
 
-Each canonical skill is counted at most once per posting
-within its category.
+Each canonical skill is counted at most once per posting.
+Category conflicts are resolved consistently before aggregation.
 
 Skill frequencies use successfully analysed postings
 as their denominator.
@@ -450,6 +523,43 @@ It does not directly measure available candidate supply
 or predict actual time-to-hire.
 
 
+## Sample Reports
+
+The repository includes two genuine live runs generated on 14 December
+2026 using Gemini and JSearch. They can be reviewed without API keys.
+
+| Sample | JSON | Markdown |
+| --- | --- | --- |
+| Data Analyst, Bangalore | [JSON](samples/clear_request/report.json) | [Report](samples/clear_request/report.md) |
+| Engineer, Texas (clarified to Senior Software Engineer, Austin) | [JSON](samples/ambiguous_request/report.json) | [Report](samples/ambiguous_request/report.md) |
+
+| Metric | Clear request | Ambiguous request |
+| --- | ---: | ---: |
+| Collected postings | 57 | 55 |
+| Relevant postings | 37 | 50 |
+| Identifiable employers | 36 | 45 |
+| Successfully analysed | 37 | 50 |
+| Extraction coverage | 100% | 100% |
+| Clarification rounds | 0 | 1 |
+| Jobs API calls | 7 | 7 |
+| Search expansions | 1 | 1 |
+| Comparable salary observations | 3 | 2 |
+| Salary disclosure | 8.11% | 4.00% |
+| Hiring outlook | Competitive | Hard to fill |
+| Overall confidence | Low | Low |
+
+Both report pairs passed schema validation, evidence consistency,
+JSON/Markdown consistency, execution budgets and clarification history
+checks. All 87 relevant postings have source URLs recorded; source page
+contents were not independently verified. Both runs missed the preferred
+100-posting collection target but exceeded the minimum relevant threshold.
+The clear sample was generated before the final tool-selection recovery patch.
+
+The low compensation confidence reflects sparse disclosures and differences
+in seniority. Both comparable Austin observations are from one employer.
+The agent therefore withholds numerical hiring budget recommendations.
+The saved reports are historical sample outputs, not current market benchmarks.
+
 ## Testing
 
 Run the controlled component tests from the repository root.
@@ -458,11 +568,32 @@ Run the controlled component tests from the repository root.
 python -m scripts.test_routing
 python -m scripts.test_report
 python -m scripts.test_exporters
+python -m scripts.test_clarification_sessions
+python -m scripts.test_search_selection
+python -m scripts.test_salary_validation
+python -m scripts.test_batch_processing
+python -m scripts.test_api_retry
+python -m scripts.test_extraction_recovery
+python -m scripts.test_relevance_cache
+python -m scripts.test_api
+python -m scripts.test_api_reports
 ```
 
 These tests validate conditional routing, report
 composition, evidence consistency and export behaviour.
 
+
+For frontend validation, run from `frontend/` after installing dependencies:
+
+```powershell
+pnpm.cmd exec eslint .
+pnpm.cmd exec tsc --noEmit
+pnpm.cmd build
+```
+
+Use `pnpm` on Linux or macOS. These checks and the production build
+passed during development. A fresh repository-wide regression run after
+the final reliability patch remains part of the delivery audit.
 
 ### Live Integration Test
 
@@ -489,6 +620,17 @@ requests and consumes provider quota.
 
 
 ### Current Validation Results
+
+Across development and reliability validation, 27 distinct offline test
+suites passed. Targeted regression tests were rerun after the final
+intake and search-selection fixes. This is a cumulative result, not a
+claim that all 27 suites were rerun together after the last patch.
+
+Additional coverage includes 29 numerical salary validation checks,
+structured recovery, relevance caching, API retry budgets, backend run
+isolation and clarification session behaviour. A live clear-request
+browser run and mocked browser clarification/resumption were verified;
+live clarification was verified via CLI.
 
 | Component | Result |
 | --- | --- |
@@ -531,19 +673,26 @@ Detailed results and outstanding tests are documented in
   between executions.
 - Salary disclosure and data coverage vary across markets.
 - Advertised compensation may differ from actual pay.
-- Exact numerical verification of extracted salary
-  evidence requires further improvement.
+- Salary evidence is numerically validated against extracted quotes,
+  but contextual interpretation and independent source verification
+  remain limited; original quotes are not exported in full.
 - Incomplete structured model responses may reduce
   available evidence.
 - Skill alias coverage is incomplete.
-- Repeated relevance classification may produce
-  inconsistent decisions.
-- Dedicated transient API recovery requires further work.
+- Relevance caching reduces repeated classification within a run,
+  but model decisions can still differ between runs.
+- Bounded retries recover some transient failures; provider outages
+  and rate limits can still lead to incomplete reports or failed runs.
+- Centralised LLM pacing and persistent quota management are not implemented.
 - Sequential batch processing may increase latency.
 - Confidence thresholds are heuristic.
 - Job postings measure employer demand, not candidate supply.
 - Hiring outlook is directional rather than predictive.
 - In-memory checkpoints do not survive application restarts.
+- The local web application does not provide authentication or shared
+  state across backend workers.
+- Broader labelled semantic evaluation and adversarial-input testing
+  remain outstanding.
 - External API quotas constrain achievable sample size.
 
 
@@ -566,20 +715,18 @@ Detailed results and outstanding tests are documented in
 - [System Architecture](docs/architecture.md)
 - [Engineering Decisions](docs/decisions.md)
 - [Testing and Evaluation](docs/evaluation.md)
+- [Technical Write-up](docs/technical-writeup.md)
 
 
 ## Development Status
 
-The core agent, market analysis pipeline, report generation
-and command-line interface are implemented and validated.
+The core agent, market analysis pipeline, report generation, CLI and
+local web application are implemented. Representative reliability tests
+and both required live sample runs have passed. The final repository
+and secret audit, public-access verification, demo recording and
+submission remain separate delivery tasks.
 
-Current development priorities:
-
-- Web application interface.
-- Additional reliability and regression testing.
-- Stronger salary evidence verification.
-- Bounded recovery from incomplete model responses.
-- Final sample runs and technical documentation.
-
-Refer to the [Development Roadmap](ROADMAP.md)
-for implementation progress.
+Optional deployment, search plan approval, parallel LangGraph Send
+processing, persistent checkpoints and long-term preferences are deferred.
+See the [Development Roadmap](ROADMAP.md) for implementation progress
+and [Testing and Evaluation](docs/evaluation.md) for remaining validation.

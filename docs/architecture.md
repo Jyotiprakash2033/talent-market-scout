@@ -1,8 +1,8 @@
-
 # System Architecture
 
-Status: Core agent implemented and validated.
-Application interface under development.
+Status: Core agent and full-stack application implemented.
+Offline regression and live sample validation completed.
+Demo recording and final submission pending.
 
 ## 1. Design Overview
 
@@ -21,8 +21,9 @@ confidence assessment, report generation and validation.
 The system separates agent orchestration, external data
 collection, market analysis, reporting and application interfaces.
 
-The core workflow can currently be executed through a
-command-line interface without requiring a web application.
+The core workflow is accessible through a command-line
+interface and a Next.js dashboard backed by FastAPI.
+Both interfaces use the same graph and reporting pipeline.
 
 
 ## 2. High-Level Architecture
@@ -32,8 +33,8 @@ flowchart TD
     User[Customer Success Manager]
 
     CLI[Command Line Interface]
-    UI[Next.js Frontend - Planned]
-    API[FastAPI Backend - Planned]
+    UI[Next.js Frontend]
+    API[FastAPI Backend]
 
     Graph[LangGraph Agent]
     LLM[Google Gemini]
@@ -83,8 +84,8 @@ flowchart TD
 | Checkpointing | LangGraph MemorySaver | Implemented |
 | Reporting | JSON and Markdown | Implemented |
 | Local interface | CLI | Implemented |
-| Backend | FastAPI | Planned |
-| Frontend | Next.js, React, TypeScript | Planned |
+| Backend | FastAPI | Implemented |
+| Frontend | Next.js, React, TypeScript | Implemented |
 
 The frontend and backend remain separate from the core agent
 so that the workflow can be executed and tested independently.
@@ -193,6 +194,7 @@ postings, extracted information and final reports.
 | jobs_api_calls | int | Attempted jobs API requests |
 | postings | list[JobPosting] | Collected unique postings |
 | relevant_postings | list[JobPosting] | Postings accepted by relevance filtering |
+| relevance_cache | dict[str, bool] | Cached resolved relevance decisions by posting ID |
 | extracted_postings | list[PostingExtraction] | Structured per-posting observations |
 | market_analysis | MarketAnalysis or None | Combined market statistics |
 | report | MarketReport or None | Validated final report |
@@ -264,6 +266,9 @@ final report's run notes.
 
 The current implementation uses in-memory checkpointing.
 State is not preserved across application restarts.
+The API uses a session registry and per-thread locks to reject
+concurrent resume requests. The local service is single-process
+and does not provide authentication or durable session storage.
 
 
 ## 7. Data Collection
@@ -280,13 +285,20 @@ The model selects search arguments within the constraints
 of the current SearchPlan.
 
 The application validates the selected arguments and
-controls the actual HTTP request.
+controls the actual HTTP request. Invalid selections are retried
+within a bounded attempt budget. If selection fails repeatedly,
+the application uses an approved query from the current plan.
+Transient HTTP failures receive bounded exponential backoff;
+authentication failures and rate limits stop further collection.
+Every attempted HTTP request consumes the shared request budget.
 
 ```mermaid
 flowchart TD
     Plan[Search Plan] --> LLM[Model Selects Tool]
     LLM --> Validate[Validate Tool Arguments]
-    Validate --> Tool[search_jobs Tool]
+    Validate -->|Approved| Tool[search_jobs Tool]
+    Validate -->|Invalid or unavailable| Recover[Bounded retries and approved-query fallback]
+    Recover --> Tool
     Tool --> Client[JSearch Client]
     Client --> API[JSearch API]
     API --> Normalise[Normalise JobPosting Records]
@@ -456,8 +468,11 @@ or salary period do not contribute to midpoint statistics.
 Median and middle 50% are calculated from the combined
 valid annualised salary observations.
 
-Exact numeric verification of extracted salary evidence
-remains an area for improvement.
+Extracted salary evidence must appear in the original posting
+text and pass deterministic checks for numeric values, currency,
+period and range consistency. Ambiguous or invalid observations
+are rejected. This does not independently establish employer
+provenance or resolve every contextual salary ambiguity.
 
 ### Skill Analysis
 
@@ -473,7 +488,9 @@ as their denominator.
 Extraction coverage is reported separately.
 
 Technical and non-technical skill distributions are
-maintained independently.
+maintained independently. Expanded aliases and deterministic
+category resolution prevent the same canonical skill from
+appearing in both distributions.
 
 ### Confidence Assessment
 
@@ -530,7 +547,10 @@ Application-level validation checks returned identifiers
 and rejects duplicate or unknown extraction records.
 
 Valid results from completed batches are retained if
-other batches fail.
+other batches fail. Missing or invalid structured results are
+retried within a bounded recovery budget, targeting unresolved
+posting IDs. Resolved relevance decisions are cached across
+search expansions; unresolved postings remain eligible for retry.
 
 Aggregations are calculated from the combined underlying
 observations rather than individual batch statistics.
@@ -664,15 +684,15 @@ python -m src.cli --request "Data Analyst, Bangalore"
 python -m src.cli --request "Data Analyst, Bangalore" --output outputs/test-run
 ```
 
-### Planned Web Interface
+### Implemented Web Interface
 
-The planned application consists of a Next.js frontend
+The application consists of a Next.js frontend
 and a FastAPI backend.
 
-The backend will expose the existing graph without
+The backend exposes the existing graph without
 duplicating the market analysis logic.
 
-Planned API endpoints:
+Implemented API endpoints:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -683,7 +703,7 @@ Planned API endpoints:
 | GET | /api/runs/{id}/report | Retrieve the structured report |
 | GET | /api/runs/{id}/download | Download a report |
 
-The frontend will support:
+The frontend supports:
 
 - Hiring request submission.
 - Processing state.
@@ -691,9 +711,19 @@ The frontend will support:
 - Completed market report.
 - Failure messages and recovery guidance.
 - Report downloads.
+- Demand, compensation and skill visualizations.
+- Searchable evidence registry and detailed run notes.
 
-The core agent will remain executable without
-the frontend or backend.
+The core agent remains executable without
+the frontend or backend. The API supports native pause and resume
+using the same thread ID, validates inputs and exposes completed
+reports and downloads. Unknown sessions and invalid execution
+transitions return appropriate HTTP errors.
+
+Local frontend linting, TypeScript checks and production build
+passed. Mocked API and browser clarification tests passed; native
+clarification was also demonstrated in a genuine CLI run. A final
+live browser clarification run has not been verified.
 
 
 ## 13. Failure Handling
@@ -705,15 +735,16 @@ where meaningful analysis remains possible.
 | --- | --- |
 | API authentication failure | Stop further collection and record the error |
 | API rate limit | Stop further collection and use available evidence |
-| API timeout or transient failure | Record failure; dedicated retry recovery remains pending |
+| API timeout or transient failure | Bounded exponential backoff within the shared request budget |
+| Invalid model-selected search query | Retry selection, then use an approved plan query |
 | Empty results | Attempt bounded search expansion |
 | Insufficient relevant postings | Generate a limited-evidence report |
 | API budget exhausted | Proceed using available evidence |
 | Missing salary data | Withhold unsupported salary statistics and recommendations |
 | Invalid salary evidence | Reject the extracted salary observation |
 | Unknown model-generated posting ID | Reject the invalid identifier |
-| Missing extraction results | Preserve valid results and report incomplete coverage |
-| Malformed structured output | Record processing failure where handled |
+| Missing extraction results | Retry unresolved IDs, preserve valid results and report incomplete coverage |
+| Malformed structured output | Bounded structured recovery in extraction, relevance and intake where implemented |
 | Vague user response | Revalidate and request further clarification |
 | Clarification limit reached | Terminate with a failed execution status |
 | Large posting collection | Process using configurable batches |
@@ -726,8 +757,12 @@ prevent uncontrolled collection loops.
 Warnings, errors and limitations are preserved in
 the final report when report generation succeeds.
 
-Dedicated recovery for incomplete model responses
-and transient API failures requires further testing.
+Recovery for incomplete model responses and transient API
+failures is covered by offline regression tests. Live samples
+also demonstrated recovery from temporary Gemini errors and
+invalid query selection. Centralized LLM pacing and model fallback
+are not implemented; provider outages can still prevent extraction.
+Initial search planning failures may terminate a run.
 
 Partial results must not be presented as comprehensive
 market measurements.
@@ -766,15 +801,41 @@ for authentication or authorisation.
 
 ## 15. Known Design Limitations
 
+### Final Validation Summary
+
+Across development, 27 distinct offline suites passed, with
+targeted suites rerun after the final intake and search selection
+changes. Both genuine CLI submission samples passed automated
+schema, evidence-reference and export consistency checks.
+
+| Metric | Clear request | Ambiguous request |
+| --- | --- | --- |
+| Collected postings | 57 | 55 |
+| Relevant and analysed postings | 37 | 50 |
+| Clarification rounds | 0 | 1 |
+| Jobs API calls | 7 | 7 |
+| Search expansions | 1 | 1 |
+| Comparable salary observations | 3 | 2 |
+| Overall confidence | Low | Low |
+
+Both runs achieved complete extraction coverage and source URL
+coverage, but neither reached the preferred collection target of
+100. Source URL presence does not establish semantic accuracy or
+independent verification of the salary disclosures. The clear
+sample predates the final search selection recovery patch.
+
+### Remaining Limitations
+
 - Jobs API coverage may not represent the entire market.
 - Search result ordering and availability may vary.
 - Duplicate detection may not identify every syndicated posting.
-- Repeated relevance classification may produce inconsistent decisions.
+- Relevance decisions are cached per run, but model classification can still be inaccurate.
 - Model responses can omit or return incorrect posting identifiers.
 - Skill alias coverage is incomplete.
 - LLM extraction may misclassify technical or non-technical skills.
 - Salary statistics may be affected by disclosure bias.
-- Exact numerical grounding of extracted salary values needs improvement.
+- Salary validation is conservative; contextual provenance and independent source verification remain limited.
+- Salary samples may include seniority variation and concentrated employer representation.
 - One-sided or incomplete salary observations reduce benchmark coverage.
 - Previously discarded older postings are not recovered automatically.
 - Sequential model calls may increase total execution latency.
@@ -782,6 +843,7 @@ for authentication or authorisation.
 - Job postings measure employer demand, not candidate supply.
 - Hiring outlook does not establish actual hiring difficulty.
 - In-memory checkpoints do not survive application restarts.
+- Centralized LLM rate limiting and persistent monthly quota enforcement are not implemented.
 
 These limitations are documented rather than concealed
 through estimated or invented market evidence.
@@ -791,12 +853,10 @@ through estimated or invented market evidence.
 
 ### Reliability Improvements
 
-- Bounded recovery for incomplete structured model responses.
-- Relevance classification caching.
-- Stronger numerical validation of extracted salary evidence.
-- Dedicated transient API failure and retry handling.
-- Expanded skill normalisation coverage.
-- Additional regression and semantic extraction evaluations.
+- Centralized LLM request pacing and retry backoff.
+- Stronger salary provenance tracking and contextual validation.
+- Additional skill alias coverage and labelled semantic extraction evaluations.
+- Broader failure and adversarial input testing.
 
 ### Application Improvements
 

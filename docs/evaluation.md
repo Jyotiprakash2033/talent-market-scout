@@ -1,8 +1,8 @@
-
 # Testing and Evaluation
 
-Status: Core integration validated.
-Reliability testing and final submission evaluation in progress.
+Status: Core and application integration validated.
+Reliability regression testing and both required live samples completed.
+Final repository audit and demonstration recording remain pending.
 
 ## 1. Objectives
 
@@ -54,7 +54,9 @@ Test interactions between graph nodes and services.
 External API responses are mocked where appropriate
 to keep integration tests reproducible.
 
-Backend endpoint testing remains pending.
+Backend endpoint, report download, retry and clarification-session tests
+have passed using controlled fixtures. Browser clarification was tested
+with a mock backend; final live clarification was verified through the CLI.
 
 ### LLM Evaluations
 
@@ -342,7 +344,8 @@ that cannot be reproduced from collected data.
 - Generate statistical findings using deterministic Python.
 - Associate extracted observations with posting identifiers.
 - Reject unknown and duplicate model-generated identifiers.
-- Verify quoted salary evidence against original posting text.
+- Verify quoted salary evidence against original posting text and
+  deterministically check extracted numeric values, currency and period.
 - Exclude invalid or incomplete comparable salary observations.
 - Separate employer-disclosed and provider-estimated salaries.
 - Calculate skill frequencies from per-posting evidence.
@@ -369,18 +372,17 @@ invent numerical market statistics.
 
 ### Remaining Grounding Work
 
-- Independently verify extracted salary values against
-  the numerical content of quoted evidence.
-- Evaluate skill extraction precision and recall.
+Numerical salary validation and bounded structured-output recovery are
+implemented and covered by regression tests. The remaining work is:
+
+- Independently verify original source-page salary disclosures and context.
+- Evaluate skill extraction precision and recall on a broader labelled dataset.
 - Evaluate malicious or misleading posting descriptions.
-- Review the semantic accuracy of final live samples.
-- Strengthen handling of incomplete model responses.
+- Review semantic relevance and extraction accuracy across live samples.
+- Retain original salary quotations in exported evidence for easier auditing.
 
-Schema validation alone is not sufficient to establish
-factual correctness.
-
-Hiring outlook must not claim directly measured
-candidate scarcity or time-to-hire.
+Schema validation alone is not sufficient to establish factual correctness.
+Hiring outlook must not claim directly measured candidate scarcity or time-to-hire.
 
 
 ## 8. Confidence Evaluation
@@ -469,8 +471,9 @@ results for significant evaluation runs.
 Compare results against previous baselines before
 accepting changes that may affect report quality.
 
-Dedicated regression tests remain necessary for
-recent pagination and collection termination revisions.
+Dedicated fetch recovery, routing, provider response and search-selection
+regressions have passed. Exhaustive pagination-cycle and collection
+termination coverage is not claimed.
 
 Systematic prompt-version tracking is not yet implemented.
 
@@ -481,13 +484,13 @@ Systematic prompt-version tracking is not yet implemented.
 | --- | --- | --- |
 | Core graph routing tests | 100% pass | Passed for current controlled cases |
 | Numerical calculation tests | 100% pass | Passed for current controlled cases |
-| Valid structured output after recovery | 100% of acceptance cases | Recovery evaluation pending |
+| Valid structured output after recovery | 100% of acceptance cases | Controlled recovery tests passed; live recovery observed; exhaustion remains possible |
 | Maximum search expansion attempts | 2 | Validated |
 | Unsupported numerical claims | 0 in reviewed reports | Final semantic review pending |
-| Interrupt and resume tests | 100% pass | Initial cases passed |
+| Interrupt and resume tests | 100% pass | Controlled session tests and final live CLI sample passed |
 | Skill extraction F1 score | At least 0.85 | Not yet measured |
-| Evidence identifier validity | 100% | Passed for validated report fixtures and integration run |
-| Unhandled exceptions in defined edge cases | 0 | Dedicated failure testing pending |
+| Evidence identifier validity | 100% | Passed for controlled fixtures and both final sample reports |
+| Unhandled exceptions in defined edge cases | 0 | Defined recovery cases passed; comprehensive failure coverage not established |
 
 These are acceptance targets rather than claims of
 general production reliability.
@@ -501,62 +504,39 @@ after establishing a broader evaluation baseline.
 
 ## 11. Required Sample Runs
 
-Final submission samples will be generated using the
-completed implementation after reliability testing.
-
-Previous development outputs are not designated as
-final submission samples.
+Both submission samples were generated from actual JSearch and Gemini
+execution on 2026-12-14, not synthetic fixtures. Both were verified locally
+using Pydantic, report validation and Markdown re-rendering without API calls.
 
 ### Sample 1: Clear Request
 
 Input: Data Analyst, Bangalore
 
-Status: Final clean run pending.
+Status: Completed and verified.
 
-Expected behaviour:
-
-- Proceed without clarification.
-- Retrieve real job postings.
-- Analyse available market evidence.
-- Generate JSON and Markdown reports.
-- Preserve assumptions and observed limitations.
-
-Planned output:
-
-- samples/data-analyst-bangalore/report.json
-- samples/data-analyst-bangalore/report.md
-
-Multiple development runs have already demonstrated
-successful report generation for this request.
+- No clarification required.
+- 57 collected postings; 37 relevant and analysed postings.
+- Output: `samples/clear_request/report.json` and `samples/clear_request/report.md`.
+- This run predates the final intake and search-selection corrections.
 
 ### Sample 2: Ambiguous Request
 
 Input: Engineer, Texas
 
-Status: Final clean run pending.
+Status: Completed and verified after earlier failed attempts.
 
-Expected behaviour:
+The agent asked: What job role are you looking to hire for?
 
-- Identify ambiguity.
-- Pause and ask relevant questions.
-- Resume using the same execution thread.
-- Search using clarified requirements.
-- Generate JSON and Markdown reports.
-- Preserve actual clarification questions and answers.
+Answer: Senior Software Engineer in Austin, Texas, United States. Any work
+arrangement is acceptable. Use USD for compensation.
 
-Planned output:
+- One clarification round; same-thread resumption.
+- 55 collected postings; 50 relevant and analysed postings.
+- Output: `samples/ambiguous_request/report.json` and `samples/ambiguous_request/report.md`.
+- Final run includes the intake normalisation and approved-query fallback fixes.
 
-- samples/engineer-texas/report.json
-- samples/engineer-texas/report.md
-
-Initial interruption and resumption behaviour has
-been validated during core development.
-
-A complete final live report for the ambiguous
-request remains pending.
-
-Both final samples must be generated from actual
-execution rather than synthetic test fixtures.
+Both reports retain execution warnings, assumptions, supporting identifiers
+and source URLs. Detailed results and limitations are recorded in section 12.
 
 
 ## 12. Evaluation Results
@@ -579,8 +559,8 @@ execution rather than synthetic test fixtures.
 These are initial service connectivity results,
 not guarantees of ongoing service availability.
 
-Revised pagination behaviour requires additional
-regression validation.
+Subsequent provider-response and fetch-recovery regression tests passed;
+these do not establish exhaustive pagination coverage.
 
 
 ### 12.2 Functional Test Results
@@ -595,7 +575,7 @@ Status definitions:
 | --- | --- | --- |
 | T01 | Passed | Clear Data Analyst request proceeded without clarification |
 | T02 | Passed | Engineer, Texas triggered clarification |
-| T03 | Not run | Dedicated missing-location case pending |
+| T03 | Passed | Controlled intake tests cover missing essential fields, including location |
 | T04 | Passed | Vague responses triggered further clarification in initial testing |
 | T05 | Passed | Interrupted graph resumed using the same thread |
 | T06 | Passed | Insufficient relevant postings triggered expansion |
@@ -607,13 +587,13 @@ Status definitions:
 | T12 | Passed | Invalid and reversed salary ranges excluded |
 | T13 | Passed | Postgres and PostgreSQL aggregated |
 | T14 | Passed | Repeated skills counted once per posting |
-| T15 | Partial | Empty-evidence report and routing passed independently; full mocked empty-search run pending |
-| T16 | Not run | Dedicated timeout recovery pending |
-| T17 | Partial | Conditional rate-limit termination validated; mocked HTTP failure test pending |
-| T18 | Partial | Invalid or incomplete responses detected; bounded recovery pending |
+| T15 | Partial | Empty-evidence reporting and routing tested independently; full empty-search integration not established |
+| T16 | Passed | Mocked transport timeout and bounded HTTP retry recovery tested |
+| T17 | Passed | HTTP 429 stop behaviour and conditional termination tested |
+| T18 | Passed | Controlled structured recovery and missing/invalid identifier handling tested; exhaustion remains possible |
 | T19 | Not run | Prompt-injection evaluation pending |
-| T20 | Not run | Application-level invalid run handling pending |
-| T21 | Partial | Unique thread identifiers used; dedicated isolation and concurrency tests pending |
+| T20 | Passed | Backend invalid run handling tested |
+| T21 | Passed | Independent sessions and concurrent resume protection tested in controlled cases |
 | T22 | Passed | JSON and Markdown content and file exports validated |
 | T23 | Passed | Unsupported salary recommendations withheld in controlled and live tests |
 | T24 | Passed | Estimated and unverified salaries excluded from disclosed statistics |
@@ -621,12 +601,14 @@ Status definitions:
 | T26 | Passed | Incorrect supporting evidence counts rejected |
 | T27 | Passed | Insufficient evidence produced a cautious Low-confidence outlook |
 | T28 | Passed | Currency mismatch prevented unsupported salary recommendations |
-| T29 | Partial | Bounded clarification logic implemented; dedicated limit test requires confirmation |
+| T29 | Passed | Controlled clarification limit and session tests passed |
 | T30 | Passed | Conditional routing and bounded live integration validated |
-| T31 | Partial | Partial extraction aggregation validated; dedicated recovery testing pending |
+| T31 | Passed | Recovery retains valid results and retries missing identifiers; partial reporting tested |
 | T32 | Passed | Complete MarketReport restored from checkpointed state |
 
-The results reflect the current documented test cases.
+Of the 32 functional scenarios, 30 are Passed, one is Partial (T15),
+and one is Not run (T19). These are scenario-level statuses, not
+a count of individual assertions or test suites.
 
 A Passed status does not imply comprehensive validation
 of every possible variation of the scenario.
@@ -754,7 +736,8 @@ The revised identifier uses title, location and
 country code to preserve provider pagination progress
 across expanded date windows.
 
-Dedicated pagination regression testing remains pending.
+Provider response and fetch recovery tests now cover malformed responses,
+cursor handling and bounded execution; exhaustive pagination is not claimed.
 
 Later market analysis testing also identified premature
 collection termination when the preferred raw posting
@@ -766,8 +749,8 @@ retrieval during bounded expansion.
 Further live runs exceeded the minimum relevant
 posting threshold.
 
-A dedicated test for the specific premature termination
-scenario remains pending.
+Routing and fetch recovery tests passed. A dedicated exhaustive test of
+all raw-target termination variations is not established.
 
 Additional observations:
 
@@ -778,9 +761,11 @@ Additional observations:
 - Previously discarded older postings are not automatically
   recovered during date expansion.
 - Reclassifying existing postings can produce inconsistent
-  relevance decisions.
+  relevance decisions. Per-run relevance caching now avoids
+  reclassifying resolved posting identifiers.
 - Skill alias coverage remains incomplete.
-- Transient API failure recovery requires further work.
+- Transient jobs API recovery is implemented and tested; provider
+  outages and exhausted model retries can still reduce evidence.
 
 
 ### 12.7 Information Extraction and Market Analysis
@@ -806,8 +791,9 @@ Controlled tests validated salary evidence rejection,
 salary range consistency, skill deduplication,
 statistical calculations and missing data handling.
 
-Bounded recovery from incomplete structured extraction
-responses remains pending.
+Bounded recovery from incomplete structured extraction responses is
+implemented. Valid results are retained, only missing identifiers are
+retried, and unresolved coverage is disclosed after retry exhaustion.
 
 
 ### 12.8 Large Dataset and Live Market Analysis
@@ -870,7 +856,7 @@ skill alias coverage.
 The raw collection condition and several skill aliases
 were subsequently revised.
 
-Dedicated regression validation remains pending.
+Subsequent relevance-cache and skill-normalisation regression tests passed.
 
 
 ### 12.9 Final Report Generation
@@ -1015,8 +1001,8 @@ Invalid identifiers were not accepted as evidence.
 The graph completed using available information
 rather than failing the entire report.
 
-Bounded recovery remains necessary to reduce
-avoidable evidence loss.
+Bounded recovery was subsequently implemented to reduce avoidable
+evidence loss. Earlier development results remain unchanged here.
 
 Total jobs API requests across these three
 development executions: 18.
@@ -1093,41 +1079,148 @@ created and checked.
 The core agent is functionally complete.
 
 
-### 12.12 Current Evaluation Status
+### 12.12 Reliability and Application Regression Results
 
-Completed:
+All 27 distinct offline regression suites passed across the reliability
+phase and subsequent targeted fixes. This is a cumulative result, not a
+claim that all suites were rerun together after the last patch.
 
-- Core agent routing.
-- Initial request interpretation and clarification testing.
-- Initial model-driven jobs API integration.
-- Bounded search expansion and request budgets.
-- Controlled numerical calculation tests.
-- Skill normalisation and evidence aggregation.
-- Large-dataset processing with mocked model responses.
-- Deterministic confidence evaluation.
-- Report composition and validation.
-- Hiring recommendations and outlook generation.
-- JSON and Markdown export validation.
-- Live CLI executions.
-- Final core graph integration and checkpoint restoration.
+| Area | Suites |
+| --- | --- |
+| Analysis and reporting | test_analysis, test_compensation, test_confidence, test_demand, test_skills, test_insights, test_recommendations, test_report, test_report_schema, test_exporters |
+| Acquisition and routing | test_api_retry, test_fetch_recovery, test_jsearch_responses, test_routing, test_search_selection |
+| Extraction and reliability | test_batch_processing, test_extraction_recovery, test_extraction_schema, test_structured_recovery, test_salary_validation, test_relevance_cache, test_skill_normalization, test_limited_evidence |
+| Intake and application | test_intake_reliability, test_clarification_sessions, test_api, test_api_reports |
 
-Remaining:
+The batch-processing regression initially required fixture updates for the
+current structured message and salary-evidence interfaces. After correction,
+all six checks passed, including the 225-posting test at batch sizes 20 and 50.
 
-- Dedicated regression tests for revised pagination
-  and collection termination.
-- Bounded recovery for incomplete model responses.
-- Relevance classification caching.
-- Stronger numerical salary evidence verification.
-- Transient API failure and timeout recovery.
-- Dedicated malicious-input evaluation.
-- Broader semantic extraction evaluation.
-- Backend and frontend integration testing.
-- Final clean clear-request sample.
-- Final clean ambiguous-request sample.
-- Final submission acceptance review.
+Following the final intake and search-selection patches, seven targeted
+suites passed 73 checks: search selection (10), intake reliability (13),
+clarification sessions (14), fetch recovery (8), routing (7), report (10)
+and limited evidence (11).
 
-Core integration success does not constitute
-final acceptance of the complete application.
+| Application check | Result |
+| --- | --- |
+| Python dependency check and compilation | Passed |
+| Frontend ESLint | Passed |
+| TypeScript checking | Passed |
+| Next.js production build | Passed |
+| API sessions, report endpoints and downloads | Passed with controlled fixtures |
+| Browser report display | Passed in development |
+| Browser clarification and resume | Passed with mock backend |
+| Final live clarification and resume | Passed through CLI |
+
+### 12.13 Final Live Sample Results
+
+Date: 2026-12-14. Model: gemini-3.5-flash-lite. Provider: JSearch.
+Default production configuration: target 100, minimum relevant 30,
+maximum jobs API calls 10, maximum expansions 2, batch size 20.
+Strict checkpoint deserialisation enabled.
+
+| Metric | Clear request | Ambiguous request |
+| --- | ---: | ---: |
+| Collected unique postings | 57 | 55 |
+| Relevant postings | 37 | 50 |
+| Identifiable employers | 36 | 45 |
+| Successfully analysed postings | 37 | 50 |
+| Extraction coverage | 100% | 100% |
+| Clarification rounds | 0 | 1 |
+| Jobs API calls | 7 | 7 |
+| Search expansions | 1 | 1 |
+| Postings within seven days | 10 | 17 |
+| Valid posting date coverage | 67.57% | 56.00% |
+| Comparable salary observations | 3 | 2 |
+| Employer-disclosed salary coverage | 8.11% | 4.00% |
+| Salary currency | INR | USD |
+| Annual median midpoint | 800,000 | 222,252.50 |
+| 25th percentile | 700,000 | 194,821.25 |
+| 75th percentile | 1,400,000 | 249,683.75 |
+| Overall confidence | Low | Low |
+| Hiring outlook | Competitive | Hard to fill |
+| Source URLs present | 37/37 | 50/50 |
+
+The two runs produced 112 collected and 87 relevant postings in total
+across the separate samples, with 87 accepted structured extractions and
+14 jobs API calls. These totals exclude earlier development and failed runs.
+Neither run reached the preferred raw collection target of 100; both exceeded
+the minimum relevant evidence threshold within the request budget.
+
+#### Leading technical skills
+
+| Bangalore Data Analyst | Frequency | Austin Senior Software Engineer | Frequency |
+| --- | ---: | --- | ---: |
+| SQL | 70.27% | Java | 38.00% |
+| Python | 54.05% | Python | 32.00% |
+| Power BI | 45.95% | Kubernetes | 30.00% |
+| Microsoft Excel | 35.14% | TypeScript | 30.00% |
+| Tableau | 29.73% | AWS | 28.00% |
+
+#### Recovery observed during live testing
+
+An earlier ambiguous run failed to acquire postings because seniority was
+repeated in the role and model-selected queries did not match the approved
+plan. Intake normalisation and bounded selection retries with an approved
+query fallback were added and regression-tested.
+
+A subsequent run collected 38 postings, of which 32 were relevant, but
+extraction exhausted retries during Gemini 503 and 429 errors. No skills
+or salaries were invented. This incomplete report was superseded by the
+successful final sample. The provider dashboard showed peak RPM of 16/15
+and peak daily usage of 108/500 for the model over the displayed 28-day
+period; this is not proof of daily quota exhaustion. Centralised LLM rate
+limiting and backoff remain future work.
+
+The final clear run recovered from temporary model errors. The final
+ambiguous run recovered from rejected model-selected queries using the
+approved-query fallback, corrected a pagination cursor, reused 33 cached
+relevance decisions during expansion and recovered from transient model
+errors. All 50 relevant postings were analysed. Four salary extractions
+were rejected in the clear run and 18 in the ambiguous run.
+
+#### Export verification
+
+Both exported samples passed all eight local checks: Pydantic schema,
+report evidence integrity, JSON/Markdown consistency, minimum relevant
+threshold, API and expansion budgets, complete extraction coverage,
+clarification history and mutually exclusive skill categories. All 87
+supporting evidence records contained source URLs. URL presence does not
+establish that the links are still accessible or that the source claims
+have been independently verified.
+
+#### Compensation and relevance audit
+
+The accepted annual salary midpoints were:
+
+| Market | Employer and role | Midpoint |
+| --- | --- | ---: |
+| Bangalore | BimaKavach, Data Analyst | INR 800,000 |
+| Bangalore | Emergent Labs, Analytics Intern | INR 600,000 |
+| Bangalore | TRANSFORMPLUS, Data Analyst + Capital Market Lead | INR 2,000,000 |
+| Austin | Procore, Senior Software Engineer (Backend) | USD 167,390 |
+| Austin | Procore, Senior Principal Software Engineer (Ruby) | USD 277,115 |
+
+Median and quartile calculations match these exported observations.
+The Bangalore sample spans intern and lead roles; the Austin salary sample
+includes a principal role and comes from a single employer. This limits
+role comparability and employer diversity. Original source-page salary
+claims have not been independently checked. Both reports correctly withhold
+numerical hiring-budget recommendations because compensation confidence
+is Low. The Austin outlook reflects observed employer competition, not
+measured candidate scarcity.
+
+### 12.14 Current Evaluation Status
+
+Completed: core workflow and application integration, bounded recovery,
+relevance caching, numeric salary validation, skill normalisation regression,
+27 cumulative offline suites, both required live samples and automated
+verification of all four report files.
+
+Remaining: broader labelled semantic evaluation, malicious-input evaluation,
+independent source verification, systematic latency/token/cost benchmarking,
+centralised model rate limiting, final repository audit and demonstration
+recording. Final submission acceptance has not yet been claimed.
 
 
 ## 13. Known Evaluation Limitations
@@ -1142,8 +1235,10 @@ final acceptance of the complete application.
   model accuracy at that scale.
 - Skill relevance can depend on context.
 - Skill normalisation aliases remain incomplete.
-- Exact numerical salary extraction accuracy has not
-  been comprehensively evaluated.
+- Deterministic numeric salary validation has passed controlled tests,
+  but semantic salary context and independent source-page accuracy have
+  not been comprehensively evaluated.
+- Salary samples include seniority variation and employer concentration.
 - Salary disclosure bias limits compensation findings.
 - Confidence thresholds are heuristic.
 - Retrieved posting counts are not complete market totals.

@@ -1,4 +1,3 @@
-
 # Development Roadmap
 
 ## Goal
@@ -66,12 +65,12 @@ a structured report with supporting evidence.
 - [x] Export reports as JSON and Markdown
 
 ### Phase 6 - Application Interface
-- [ ] Expose agent through backend endpoints
-- [ ] Build hiring request interface
-- [ ] Support clarification and resume workflow
-- [ ] Display market insights and evidence
-- [ ] Enable report downloads
-- [ ] Validate frontend and backend integration
+- [x] Expose agent through backend endpoints
+- [x] Build hiring request interface
+- [x] Support clarification and resume workflow
+- [x] Display market insights and evidence
+- [x] Enable report downloads
+- [x] Validate frontend and backend integration
 
 ### Phase 7 - Testing and Evaluation
 
@@ -87,37 +86,68 @@ a structured report with supporting evidence.
 - [x] Validate live end-to-end core execution
 - [x] Validate final report checkpoint restoration
 
-#### Remaining Reliability Improvements
-- [ ] Test missing information and repeated vague responses
-- [ ] Test clarification limit and graceful termination
-- [ ] Test insufficient and empty search results end to end
-- [ ] Add pagination and collection termination regression tests
-- [ ] Prevent repeated relevance classification of existing postings
-- [ ] Add bounded recovery for incomplete model responses
-- [ ] Strengthen numerical salary evidence verification
-- [ ] Improve skill alias coverage
-- [ ] Test API timeouts, failures and rate limits
-- [ ] Test malformed structured model output
+#### Reliability Improvements
+- [x] Test missing information and repeated vague responses
+- [x] Test clarification limit and graceful termination
+- [x] Test insufficient and empty search results end to end
+- [x] Add pagination and collection termination regression tests
+- [x] Prevent repeated relevance classification of existing postings
+- [x] Add bounded recovery for incomplete model responses
+- [x] Strengthen numerical salary evidence verification
+- [x] Improve skill alias coverage
+- [x] Test API timeouts, failures and rate limits
+- [x] Test malformed structured model output
 - [ ] Test misleading instructions in job descriptions
-- [ ] Test independent execution state isolation
-- [ ] Evaluate extraction accuracy using labelled fixtures
-- [ ] Validate report statistics against source evidence
-- [ ] Check final reports for unsupported claims
-- [ ] Run final application regression tests
+- [x] Test independent execution state isolation
+- [ ] Evaluate extraction accuracy using a broader labelled dataset
+- [ ] Independently validate report statistics against source evidence
+- [x] Complete semantic review of final reports for unsupported claims
+- [x] Implement bounded tool selection recovery and approved-query fallback
+- [x] Validate 27 offline regression suites across development and reliability testing
+- [x] Validate frontend linting, TypeScript checks and production build
+- [x] Run targeted regression tests after final reliability changes
+- [x] Run final repository-wide regression checks before delivery
+
+Representative reliability scenarios have been validated.
+Remaining evaluation tasks concern broader semantic accuracy,
+adversarial inputs and independent source verification.
 
 ### Phase 8 - Delivery
-- [ ] Complete README and setup instructions
-- [ ] Verify dependency and environment configuration
-- [ ] Record fresh clear-request sample run
-- [ ] Record fresh ambiguous-request sample run
-- [ ] Review both sample reports and clarification history
-- [ ] Document known limitations
-- [ ] Complete one-page architecture and technical write-up
-- [ ] Record two-to-three-minute demo walkthrough
-- [ ] Verify public repository accessibility
-- [ ] Check repository for secrets and confidential documents
+- [x] Complete README and setup instructions
+- [x] Verify dependency and environment configuration
+- [x] Record fresh clear-request sample run
+- [x] Record fresh ambiguous-request sample run
+- [x] Review both sample reports and clarification history
+- [x] Document known limitations
+- [x] Prepare one-page architecture and technical write-up
+- [x] Prepare demo walkthrough script and recording guide
+- [x] Record two-to-three-minute demo walkthrough
+- [x] Verify public repository accessibility
+- [x] Check repository for secrets and confidential documents
 - [ ] Deploy application if feasible (optional)
-- [ ] Complete final submission review
+- [x] Complete final documentation synchronisation
+- [x] Commit and push final implementation and sample reports
+- [x] Complete final submission review
+
+#### Final Sample Results
+
+| Metric | Clear request | Ambiguous request |
+| --- | ---: | ---: |
+| Collected postings | 57 | 55 |
+| Relevant postings | 37 | 50 |
+| Successfully analysed postings | 37 | 50 |
+| Extraction coverage | 100% | 100% |
+| Clarification rounds | 0 | 1 |
+| Jobs API calls | 7 | 7 |
+| Search expansions | 1 | 1 |
+
+Both samples passed automated schema validation, evidence
+consistency checks, export consistency checks and execution
+budget validation.
+
+Extraction coverage does not establish semantic extraction
+accuracy. Compensation confidence remains Low in both samples
+because of limited comparable salary evidence.
 
 ## Optional Improvements
 
@@ -131,6 +161,10 @@ To be considered after the core workflow is stable.
 - Persistent user preferences using LangGraph Store
 - Additional jobs data providers
 - Persistent API quota tracking
+- Centralised LLM rate limiting and retry backoff
+- Stronger salary provenance tracking
+- Improved seniority matching and compensation comparability
+- Authentication and usage controls for public deployment
 
 ## Three-Day Schedule
 
@@ -163,4 +197,5 @@ Mandatory deliverables take priority over optional enhancements.
 - docs/architecture.md - System design and implementation
 - docs/decisions.md - Engineering decisions and trade-offs
 - docs/evaluation.md - Test results and known evaluation limitations
+- docs/technical-writeup.md - Technical approach and engineering summary
 - README.md - Setup, usage and project overview

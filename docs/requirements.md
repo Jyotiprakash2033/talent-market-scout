@@ -1,8 +1,8 @@
-
 # Project Requirements
 
-Status: Core functionality implemented.
-Reliability validation and submission preparation in progress.
+Status: Core agent and web application implemented.
+Representative reliability tests and both live sample runs completed.
+Final repository audit and submission deliverables remain in progress.
 
 ## 1. Problem Statement
 
@@ -255,8 +255,9 @@ Both formats must represent the same validated report.
 - Preserve usable partial evidence when appropriate.
 - Communicate failures and limitations clearly.
 
-Dedicated recovery and regression testing must be
-completed before claiming comprehensive reliability.
+Representative recovery and regression testing has been completed.
+Comprehensive reliability across all provider failures and inputs
+has not been established.
 
 
 ### NFR-02: Accuracy and Evidence Grounding
@@ -330,7 +331,8 @@ evidence quality or report correctness.
 
 A command-line interface is sufficient for core execution.
 
-A minimal web interface is a recommended enhancement.
+A web interface is implemented using FastAPI and Next.js,
+including clarification, report inspection and downloads.
 
 
 ## 5. Technical Constraints
@@ -370,6 +372,8 @@ provider's terms of use.
 | Configuration | Pydantic Settings |
 | Checkpointing | MemorySaver |
 | Local interface | CLI |
+| Backend | FastAPI |
+| Frontend | Next.js, React, TypeScript |
 | Report formats | JSON and Markdown |
 
 The selected web application technologies are
@@ -402,11 +406,11 @@ not mandatory assessment requirements.
 
 ### Recommended Enhancements
 
-- Minimal web interface supporting clarification.
-- Live application deployment.
-- Search plan approval or editing before retrieval.
-- Parallel batch analysis using LangGraph Send.
-- Bounded structured output recovery or model fallback.
+- Minimal web interface supporting clarification — implemented.
+- Live application deployment — deferred.
+- Search plan approval or editing before retrieval — deferred.
+- Parallel batch analysis using LangGraph Send — deferred.
+- Bounded structured output recovery — implemented; model fallback deferred.
 
 These enhancements should be prioritised after
 establishing a working core implementation.
@@ -423,9 +427,10 @@ currency and other reusable hiring settings.
 - Token and cost tracking.
 - Persistent checkpoint storage.
 - Broader extraction evaluation datasets.
-- Improved salary evidence verification.
-- Relevance classification caching.
-- Persistent provider quota tracking.
+- Numerical salary evidence verification — implemented for supported formats; broader semantic verification remains open.
+- Relevance classification caching — implemented.
+- Persistent provider quota tracking — deferred.
+- Centralised LLM rate limiting and retry backoff — deferred.
 
 These are project-specific improvements rather than
 additional mandatory assessment requirements.
@@ -460,6 +465,12 @@ additional mandatory assessment requirements.
   than calibrated statistical confidence intervals.
 - External API availability and usage limits may affect results.
 - In-memory checkpoints do not survive application restarts.
+- The local API uses process-local sessions and has no authentication.
+- Salary samples may mix seniority levels and concentrate observations
+  within one employer.
+- Source URLs and structural evidence checks do not independently verify
+  the original salary disclosures or skill extractions.
+- Mixed currencies are kept separate rather than converted to one currency.
 
 Known limitations must remain visible in generated
 reports and project documentation.
@@ -512,28 +523,28 @@ docs/evaluation.md.
 
 ## 9. Implementation Coverage
 
-Status as of completion of Phase 5.
+Status as of Phase 8 submission preparation (14 December 2026).
 
 | Requirement | Status | Validation |
 | --- | --- | --- |
 | FR-01: Hiring request | Implemented | Controlled and live tests |
-| FR-02: Clarification | Implemented | Initial interrupt and resume tests |
+| FR-02: Clarification | Implemented | Native interrupt/resume, session tests and final live ambiguous CLI run |
 | FR-03: Search planning | Implemented | Controlled and live tests |
-| FR-04: Data collection | Implemented | Live integration tests |
+| FR-04: Data collection | Implemented | Live acquisition, pagination, retry and tool-selection tests; semantic relevance remains imperfect |
 | FR-05: Demand analysis | Implemented | Controlled and live tests |
-| FR-05: Compensation analysis | Implemented | Controlled tests; extraction verification pending |
+| FR-05: Compensation analysis | Implemented | Controlled numerical and salary evidence tests; independent source verification pending |
 | FR-05: Skill analysis | Implemented | Controlled and live tests |
 | FR-05: Large-dataset batching | Implemented | 225-posting mocked model tests |
 | FR-06: Market brief | Implemented | Final report integration tests |
 | FR-06: Hiring recommendations | Implemented | Controlled and live tests |
 | FR-06: Hiring outlook | Implemented | Controlled classification tests |
-| FR-06: JSON and Markdown exports | Implemented | Controlled and live export tests |
-| NFR-01: Reliability | Partial | Dedicated recovery testing pending |
+| FR-06: JSON and Markdown exports | Implemented | Controlled tests and both final sample consistency checks |
+| NFR-01: Reliability | Implemented with limitations | Bounded recovery, API retries, caching and fallback tests; provider outages remain possible |
 | NFR-02: Accuracy | Partial | Broader semantic evaluation pending |
-| NFR-03: Maintainability | In progress | Core modular implementation complete |
-| NFR-04: Security | Partial | Core safeguards implemented |
-| NFR-05: Performance | Partial | Batching and API budgets validated |
-| NFR-06: Usability | Core implemented | CLI operational; web interface planned |
+| NFR-03: Maintainability | Implemented; final review pending | Modular implementation, regression scripts and engineering documentation |
+| NFR-04: Security | Partial | Local safeguards and session locks implemented; final secret audit and public deployment controls pending |
+| NFR-05: Performance | Partial | Batching and API budgets validated; latency, token benchmarking and centralised model throttling pending |
+| NFR-06: Usability | Implemented | CLI and web dashboard operational; API tests and frontend build passed; live browser clarification not independently verified |
 
 All mandatory framework and graph architecture
 requirements have been implemented.
@@ -544,13 +555,20 @@ testing, including final report checkpoint restoration.
 This does not establish full reliability or
 submission acceptance.
 
+The 27 offline test suites passed across development and targeted
+regression runs. This is not a fresh full-suite execution after the
+last patch. Both final live samples passed automated report verification.
+Together they contain 87 relevant and successfully analysed postings
+from 112 collected postings, using 14 jobs API requests.
+
 The following remain pending:
 
-- Dedicated reliability and regression testing.
-- Numerical verification of extracted salary evidence.
-- Broader evaluation of extraction quality.
-- Web application implementation.
-- Final submission samples and deliverables.
+- Broader labelled relevance and extraction evaluation, including
+  malicious-input cases and independent source verification.
+- Final repository and secret-history audit.
+- Final documentation review and public repository push.
+- Recording and publishing the demo walkthrough.
+- Final submission.
 
 
 ## 10. Submission Deliverables
@@ -573,7 +591,8 @@ The repository must be public and accessible.
 API credentials and confidential assessment materials
 must not be included.
 
-Status: In progress.
+Status: Local implementation and samples complete; final documentation,
+repository audit, push and public accessibility verification pending.
 
 
 ### D-02: Two Real Sample Runs
@@ -592,8 +611,8 @@ Expected behaviour:
 
 Required files:
 
-- samples/data-analyst-bangalore/report.json
-- samples/data-analyst-bangalore/report.md
+- samples/clear_request/report.json
+- samples/clear_request/report.md
 
 #### Ambiguous Request
 
@@ -610,8 +629,8 @@ Expected behaviour:
 
 Required files:
 
-- samples/engineer-texas/report.json
-- samples/engineer-texas/report.md
+- samples/ambiguous_request/report.json
+- samples/ambiguous_request/report.md
 
 Both samples must be generated using real execution
 rather than synthetic evaluation fixtures.
@@ -619,7 +638,14 @@ rather than synthetic evaluation fixtures.
 Previous development runs are not designated as
 final submission samples.
 
-Status: Final clean runs pending.
+Status: Completed and automatically verified.
+
+The clear sample contains 37 relevant postings from 57 collected;
+the ambiguous sample contains 50 relevant postings from 55 collected.
+Both achieved 100% extraction coverage, used seven jobs API calls
+and one search expansion each. The clear sample predates the last
+search-selection patch. Coverage does not establish semantic accuracy.
+The ambiguous sample preserved one actual clarification exchange.
 
 
 ### D-03: Technical Write-Up
@@ -634,7 +660,8 @@ Prepare a concise one-page technical write-up covering:
 
 Accepted formats include Markdown, Google Docs or PDF.
 
-Status: Pending.
+Status: Draft prepared for docs/technical-writeup.md; local file and
+final one-page presentation still to be confirmed.
 
 
 ### D-04: Demo Walkthrough
@@ -652,7 +679,7 @@ Provide an accessible recording link.
 A separate recording showing the agent running
 may be included as an optional demonstration.
 
-Status: Pending.
+Status: Recording guide prepared; recording and accessible link pending.
 
 
 ### D-05: Optional Deployment
@@ -662,7 +689,8 @@ application is deployed.
 
 Deployment is recommended but not mandatory.
 
-Status: Planned.
+Status: Deferred; local application is implemented, but no public
+deployment has been verified.
 
 
 ## 11. Final Submission Acceptance
@@ -679,6 +707,11 @@ The project is submission-ready when:
 - The public repository contains no secrets.
 - The confidential assessment document is excluded.
 - Required submission links are available.
+
+Current status: the mandatory core implementation and both sample
+exports are complete. Final submission acceptance is not yet claimed
+because repository security, public accessibility, the write-up file
+and the demo recording still require confirmation.
 
 The implementation should also be understandable enough
 to explain and demonstrate during a live technical interview.
