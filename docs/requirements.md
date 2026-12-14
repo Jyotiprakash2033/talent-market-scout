@@ -1,198 +1,696 @@
 
 # Project Requirements
 
+Status: Core functionality implemented.
+Reliability validation and submission preparation in progress.
+
 ## 1. Problem Statement
 
-Customer success teams need to understand the talent market before
-launching recruitment campaigns. Manually researching job demand,
-compensation and required skills is time-consuming and often lacks
-consistent supporting evidence.
+Customer success teams need to understand the talent market
+before launching recruitment campaigns.
 
-The Talent Market Scout Agent aims to automate this research and
-produce a structured, evidence-backed market brief.
+Manually researching job demand, compensation and required
+skills is time-consuming and often lacks consistent
+supporting evidence.
+
+The Talent Market Scout Agent aims to automate this research
+and produce a structured, evidence-backed market brief that
+supports recruitment planning and client communication.
+
 
 ## 2. Target Users
 
+Primary users:
+
 - Customer success managers
 - Recruitment and staffing teams
+
+Secondary users:
+
 - Hiring managers
+- Recruitment campaign planners
+
 
 ## 3. Functional Requirements
 
 ### FR-01: Hiring Request
 
-- Accept a job role and geographical location.
-- Support optional details such as seniority, work mode and currency.
-- Identify missing or ambiguous information.
+- Accept a natural-language hiring request.
+- Identify the requested job role and geographical location.
+- Support optional details such as seniority, work mode,
+  currency and additional hiring constraints.
+- Identify missing or ambiguous essential information.
+- Store interpreted requirements in typed graph state.
+- Preserve the original user request.
+
 
 ### FR-02: Human-in-the-Loop Clarification
 
-- Ask 1-3 targeted questions when a request is ambiguous.
-- Pause execution until the user responds.
-- Resume the same execution with the updated information.
+- Ask one to three targeted questions when a request
+  is ambiguous.
+- Pause execution using LangGraph's native interrupt mechanism.
+- Preserve execution state using a checkpointer.
+- Resume the same execution thread with the user's answers.
+- Revalidate the updated hiring requirements.
 - Skip clarification when the request is sufficiently clear.
 - Handle incomplete or vague clarification responses.
+- Bound repeated clarification attempts.
+- Preserve questions and answers for the final report.
+
+Essential hiring requirements must not be silently invented.
+
 
 ### FR-03: Search Planning
 
-Generate a search plan containing:
+Generate a structured search plan containing:
 
-- Job title and relevant title variants
-- Geographical scope
-- Posting date range
-- Target number of postings
+- Primary job title.
+- Relevant job title variants.
+- Geographical scope.
+- Posting date range.
+- Target number of postings.
+
+Search parameters must remain consistent with the
+interpreted hiring requirements.
+
+Any assumptions affecting the search should be recorded.
+
 
 ### FR-04: Job Data Collection
 
-- Retrieve real job postings through a public jobs API.
-- Allow the language model to invoke the API through tool calling.
-- Filter irrelevant postings and remove duplicates.
-- Broaden insufficient searches, with a maximum of two retries.
-- Continue with available data when the retry limit is reached.
+- Retrieve real job postings through a permitted public jobs API.
+- Expose the jobs API as a LangChain tool bound to the model.
+- Allow the model to select search arguments.
+- Validate tool arguments before API execution.
+- Normalise provider responses into a consistent posting schema.
+- Retain available source identifiers and source URLs.
+- Support pagination where available.
+- Remove duplicate postings.
+- Filter postings against the requested role and location.
+- Respect explicit seniority and work-mode requirements.
+- Broaden insufficient searches with a maximum of two
+  additional search attempts.
+- Continue with available evidence when search limits
+  are reached.
+- Disclose insufficient evidence in the final report.
+
+Collection targets are preferred evidence targets,
+not guaranteed retrieval counts.
+
+Automatic search expansion must not silently change
+essential hiring requirements.
+
 
 ### FR-05: Market Analysis
+
+Use a language model to interpret retrieved job postings
+and extract relevant market information.
+
+Use deterministic calculations where numerical
+reproducibility is required.
 
 Analyse collected postings across three dimensions.
 
 #### Demand
 
-- Number of relevant postings
-- Posting recency
-- Top hiring employers
+- Number of relevant postings.
+- Posting recency.
+- Number of identifiable hiring employers.
+- Top hiring employers.
+- Common observed job titles.
+- Available employer and posting date coverage.
+
+Posting counts must represent the collected sample rather
+than unsupported estimates of the entire labour market.
 
 #### Compensation
 
-- Median salary
-- Middle 50% salary range
-- Percentage of postings disclosing compensation
-- Normalisation to a consistent currency and pay period
+- Median comparable salary.
+- Middle 50% salary range.
+- Percentage of postings disclosing compensation.
+- Number of comparable salary observations.
+- Normalisation to a consistent pay period.
+- Comparison within a consistent currency.
+- Distinction between employer-disclosed and estimated
+  compensation.
+- Exclusion of invalid or non-comparable observations.
+
+Where multiple currencies are present, the implementation
+may analyse them separately rather than introduce
+unsupported currency conversions.
+
+Missing compensation must not be replaced with invented
+salary observations.
+
+Insufficient evidence must be disclosed.
 
 #### Skills
 
-- Most frequently requested skills
-- Normalisation of skill names and aliases
-- Count each skill at most once per posting
+- Most frequently requested skills.
+- Technical and non-technical skill requirements.
+- Normalisation of skill names and spelling variants.
+- Per-posting skill deduplication.
+- Supporting posting counts.
+- Skill frequencies and extraction coverage.
 
-Support batch processing when analysing more than 200 postings.
+Repeated mentions of the same canonical skill must not
+artificially increase its frequency.
+
+#### Batch Processing
+
+Support batch processing when analysing collections
+containing more than 200 postings.
+
+Merge structured per-posting observations across batches.
+
+Calculate global statistics from the combined evidence,
+rather than averaging batch-level medians or percentages.
+
 
 ### FR-06: Market Brief
 
-Generate a structured report containing:
+Generate a validated structured market report containing
+the following sections.
 
-- A concise market summary
-- Insights with supporting posting counts
-- Confidence levels: High, Medium or Low
-- Recommended job title, salary band and skills
-- Hiring outlook: Favourable, Competitive or Hard to fill
-- A reason supporting the hiring outlook
-- Clarification history, assumptions and limitations
+#### Brief Summary
 
-Provide the report in both JSON and Markdown formats.
+- Two to three sentences describing the observed market
+  for the requested role and location.
+- Important findings and major evidence limitations.
+
+#### Market Insights
+
+- Findings covering demand, compensation and skills.
+- A confidence level for every insight.
+- The number of supporting postings or observations.
+- Traceable supporting evidence identifiers.
+
+Supported confidence levels:
+
+- High
+- Medium
+- Low
+
+Confidence thresholds must be defined, justified and
+applied consistently.
+
+#### Hiring Recommendations
+
+Provide practical recommendations covering:
+
+- Suggested job title and positioning.
+- Salary band or compensation positioning.
+- Skills to prioritise in the job description.
+
+When comparable salary evidence is insufficient,
+withhold unsupported numerical recommendations and
+explain what additional evidence is required.
+
+#### Hiring Outlook
+
+Return exactly one of the following classifications:
+
+- Favourable
+- Competitive
+- Hard to fill
+
+Include a concise supporting reason.
+
+Disclose the limitations of estimating hiring difficulty
+from job posting data.
+
+#### Run Notes
+
+Preserve:
+
+- Original hiring request.
+- Clarification questions and answers.
+- Assumptions made during execution.
+- Number of postings collected and analysed.
+- Search history and expansion attempts.
+- Jobs API request counts.
+- Warnings, errors and limitations.
+
+#### Output Formats
+
+Provide the market brief in:
+
+- Structured JSON.
+- Readable Markdown.
+
+Both formats must represent the same validated report.
+
 
 ## 4. Non-Functional Requirements
 
 ### NFR-01: Reliability
 
-- Handle API timeouts, rate limits and failures.
+- Handle API timeouts, rate limits and failures gracefully.
 - Handle missing or inconsistent salary information.
 - Handle empty and insufficient search results.
-- Avoid unbounded retry loops.
+- Handle large posting collections.
+- Handle vague requests and clarification responses.
+- Detect invalid or incomplete model outputs.
+- Avoid unbounded clarification, retrieval and retry loops.
+- Preserve usable partial evidence when appropriate.
+- Communicate failures and limitations clearly.
 
-### NFR-02: Accuracy
+Dedicated recovery and regression testing must be
+completed before claiming comprehensive reliability.
 
-- Base market insights on retrieved job postings.
+
+### NFR-02: Accuracy and Evidence Grounding
+
+- Base market findings on retrieved job postings.
 - Avoid fabricated statistics and unsupported claims.
+- Calculate numerical statistics reproducibly.
 - Clearly communicate insufficient evidence.
-- Maintain traceability between insights and source data.
+- Maintain traceability between findings and source data.
+- Validate supporting evidence identifiers and counts.
+- Disclose salary normalisation assumptions.
+- Distinguish extraction coverage from extraction accuracy.
+- Avoid presenting directional hiring outlooks as measured
+  candidate scarcity or confirmed hiring difficulty.
+
+Structural validation alone is not sufficient to
+establish factual accuracy.
+
 
 ### NFR-03: Maintainability
 
 - Use modular components with clear responsibilities.
-- Maintain typed state and validated output schemas.
+- Maintain typed graph state and validated schemas.
+- Separate provider-specific integrations from analysis.
 - Keep prompts separate from business logic where practical.
-- Provide reproducible setup instructions.
+- Maintain meaningful engineering decision records.
+- Provide reproducible setup and execution instructions.
+- Support independent component and integration testing.
+- Use meaningful version-control commit messages.
+
 
 ### NFR-04: Security
 
 - Store API credentials in environment variables.
-- Never commit secrets to the repository.
+- Provide a secret-free environment configuration example.
+- Never commit credentials or API keys.
 - Treat external job descriptions as untrusted input.
+- Validate model-selected tool arguments.
+- Restrict unauthorised external tool execution.
 - Avoid unnecessary collection of personal information.
+- Protect checkpointed execution state.
+- Do not commit confidential assessment materials.
 
-### NFR-05: Performance
+Any public deployment must additionally consider
+authentication, access controls and API usage limits.
+
+
+### NFR-05: Performance and Resource Management
 
 - Manage context window limitations through batching.
-- Limit unnecessary API and LLM calls.
+- Limit unnecessary API and language model calls.
 - Use bounded search expansion.
+- Apply request timeouts.
+- Track jobs API consumption per execution.
+- Respect provider quotas and rate limits.
+- Use mocked responses for repeatable tests where practical.
+
+Performance optimisation must not compromise
+evidence quality or report correctness.
+
 
 ### NFR-06: Usability
 
 - Provide a straightforward hiring request interface.
-- Clearly communicate clarification requests.
-- Present market findings in a readable format.
-- Allow users to export the generated report.
+- Clearly display clarification questions.
+- Allow users to resume interrupted execution.
+- Present findings in a readable format.
+- Explain evidence confidence and limitations.
+- Allow users to export generated reports.
+- Provide meaningful failure messages.
+
+A command-line interface is sufficient for core execution.
+
+A minimal web interface is a recommended enhancement.
+
 
 ## 5. Technical Constraints
 
+### Mandatory Requirements
+
 - LangGraph StateGraph with a typed state schema.
-- LangChain tools bound to a language model.
-- Native LangGraph interrupt and resume mechanism.
-- Checkpointing for paused execution.
+- Explicit graph nodes and execution transitions.
 - Conditional edges for clarification and search expansion.
-- Pydantic models for structured output.
+- Native LangGraph interrupt() mechanism.
+- Native Command(resume=...) mechanism.
+- Checkpointing that preserves paused execution.
+- Same-thread resumption following clarification.
+- Jobs API exposed as a LangChain @tool bound to the model.
 - Real job data from a permitted public API.
-- No off-the-shelf labour market product as the core solution.
+- Pydantic models for structured report output.
+- No off-the-shelf labour-market or salary product as
+  the core solution.
+
+The structured brief must not depend on parsing
+unrestricted free-text model output.
+
+Data collection must comply with the selected
+provider's terms of use.
+
+### Selected Implementation Technologies
+
+| Component | Technology |
+| --- | --- |
+| Core language | Python 3.12 |
+| Agent orchestration | LangGraph |
+| Model integration | LangChain |
+| Language model | Google Gemini |
+| Jobs provider | JSearch by OpenWeb Ninja |
+| HTTP client | HTTPX |
+| Structured validation | Pydantic |
+| Configuration | Pydantic Settings |
+| Checkpointing | MemorySaver |
+| Local interface | CLI |
+| Report formats | JSON and Markdown |
+
+The selected web application technologies are
+FastAPI, Next.js, React and TypeScript.
+
+These web technologies are implementation choices,
+not mandatory assessment requirements.
+
 
 ## 6. Scope
 
 ### Core Scope
 
-- Hiring request validation
-- Human-in-the-loop interaction
-- Job search and data collection
-- Market analysis
-- Structured report generation
-- Error handling and testing
+- Hiring request interpretation and validation.
+- Human-in-the-loop interaction.
+- Stateful interruption and resumption.
+- Search planning.
+- Model-driven jobs API tool calling.
+- Job search, pagination and deduplication.
+- Posting relevance assessment.
+- Bounded search expansion.
+- Batched information extraction.
+- Demand, compensation and skill analysis.
+- Evidence-based confidence assessment.
+- Structured report generation.
+- Hiring recommendations and outlook.
+- JSON and Markdown exports.
+- Graceful error handling.
+- Core testing and evaluation.
 
-### Planned Enhancements
+### Recommended Enhancements
 
-- Web-based user interface
-- Live deployment
-- Search plan approval
-- Parallel batch analysis
-- Structured output recovery
-- Token and cost tracking
+- Minimal web interface supporting clarification.
+- Live application deployment.
+- Search plan approval or editing before retrieval.
+- Parallel batch analysis using LangGraph Send.
+- Bounded structured output recovery or model fallback.
+
+These enhancements should be prioritised after
+establishing a working core implementation.
+
+### Stretch Goal
+
+- Long-term user preference memory using LangGraph Store.
+
+Potential remembered preferences include compensation
+currency and other reusable hiring settings.
+
+### Additional Engineering Improvements
+
+- Token and cost tracking.
+- Persistent checkpoint storage.
+- Broader extraction evaluation datasets.
+- Improved salary evidence verification.
+- Relevance classification caching.
+- Persistent provider quota tracking.
+
+These are project-specific improvements rather than
+additional mandatory assessment requirements.
 
 ### Out of Scope
 
-- Candidate sourcing and screening
-- Resume ranking
-- Automated job advertisement publishing
-- Applicant tracking system integration
-- Direct measurement of candidate availability
+- Candidate sourcing and screening.
+- Resume ranking.
+- Automated job advertisement publishing.
+- Applicant tracking system integration.
+- Direct measurement of candidate availability.
+- Guaranteed predictions of hiring difficulty.
+- Comprehensive labour market census.
+- Automated recruitment decisions.
+
 
 ## 7. Assumptions and Limitations
 
 - Retrieved postings represent a sample of the market,
   not necessarily all available vacancies.
+- Search coverage depends on the selected jobs API.
 - Salary disclosure varies across employers and locations.
+- Advertised compensation may differ from actual pay.
+- Salary annualisation requires working-period assumptions.
+- Different currencies are analysed separately unless
+  a reliable conversion method is introduced.
+- LLM relevance and extraction decisions may contain errors.
 - Job postings measure employer demand, not candidate supply.
-- Hiring difficulty is an estimate based on available evidence.
-- Data coverage depends on the selected jobs API.
+- Hiring difficulty is a directional assessment based on
+  available evidence.
+- Confidence thresholds are engineering heuristics rather
+  than calibrated statistical confidence intervals.
 - External API availability and usage limits may affect results.
+- In-memory checkpoints do not survive application restarts.
+
+Known limitations must remain visible in generated
+reports and project documentation.
+
 
 ## 8. Acceptance Criteria
 
-The core system is considered complete when:
+### Core Functional Acceptance
+
+The core system is considered functionally complete when:
 
 - A clear request completes without unnecessary clarification.
 - An ambiguous request pauses and resumes correctly.
-- Real job postings are retrieved through model-driven tool calls.
+- The graph uses typed state and explicit conditional routing.
+- Real job postings are retrieved through model-driven tools.
 - Duplicate postings are excluded from market calculations.
 - Insufficient results trigger bounded search expansion.
+- Search expansion terminates after at most two attempts.
 - Large datasets are processed in batches.
-- Salary statistics are reproducible from collected data.
+- Salary statistics are reproducible from valid observations.
+- Skill frequencies use normalised per-posting observations.
 - Reports conform to the defined output schema.
-- Every insight includes a confidence level and evidence count.
-- Common failure scenarios are handled without crashing.
+- Every insight includes confidence and evidence counts.
+- Exactly one hiring outlook is returned with a reason.
+- Clarification history and assumptions are preserved.
+- Missing evidence is disclosed rather than invented.
 - JSON and Markdown reports are generated successfully.
+
+### Reliability Acceptance
+
+Final reliability acceptance additionally requires
+validation of representative edge cases:
+
+- Missing or ambiguous hiring information.
+- Vague clarification responses.
+- Empty and insufficient search results.
+- API timeouts, rate limits and errors.
+- Invalid or incomplete structured model responses.
+- Missing or inconsistent compensation.
+- Unknown or inconsistent evidence identifiers.
+- Checkpoint interruption and restoration.
+- Large-dataset aggregation.
+
+The application must avoid misleading reports and
+uncontrolled execution when encountering these conditions.
+
+Current evaluation results are maintained in
+docs/evaluation.md.
+
+
+## 9. Implementation Coverage
+
+Status as of completion of Phase 5.
+
+| Requirement | Status | Validation |
+| --- | --- | --- |
+| FR-01: Hiring request | Implemented | Controlled and live tests |
+| FR-02: Clarification | Implemented | Initial interrupt and resume tests |
+| FR-03: Search planning | Implemented | Controlled and live tests |
+| FR-04: Data collection | Implemented | Live integration tests |
+| FR-05: Demand analysis | Implemented | Controlled and live tests |
+| FR-05: Compensation analysis | Implemented | Controlled tests; extraction verification pending |
+| FR-05: Skill analysis | Implemented | Controlled and live tests |
+| FR-05: Large-dataset batching | Implemented | 225-posting mocked model tests |
+| FR-06: Market brief | Implemented | Final report integration tests |
+| FR-06: Hiring recommendations | Implemented | Controlled and live tests |
+| FR-06: Hiring outlook | Implemented | Controlled classification tests |
+| FR-06: JSON and Markdown exports | Implemented | Controlled and live export tests |
+| NFR-01: Reliability | Partial | Dedicated recovery testing pending |
+| NFR-02: Accuracy | Partial | Broader semantic evaluation pending |
+| NFR-03: Maintainability | In progress | Core modular implementation complete |
+| NFR-04: Security | Partial | Core safeguards implemented |
+| NFR-05: Performance | Partial | Batching and API budgets validated |
+| NFR-06: Usability | Core implemented | CLI operational; web interface planned |
+
+All mandatory framework and graph architecture
+requirements have been implemented.
+
+Core functionality has passed end-to-end integration
+testing, including final report checkpoint restoration.
+
+This does not establish full reliability or
+submission acceptance.
+
+The following remain pending:
+
+- Dedicated reliability and regression testing.
+- Numerical verification of extracted salary evidence.
+- Broader evaluation of extraction quality.
+- Web application implementation.
+- Final submission samples and deliverables.
+
+
+## 10. Submission Deliverables
+
+### D-01: Public GitHub Repository
+
+Required contents:
+
+- Clean and modular source code.
+- Meaningful commit history.
+- README.md.
+- Reproducible setup instructions.
+- Execution instructions.
+- Known limitations.
+- Secret-free .env.example.
+- Two real sample runs.
+
+The repository must be public and accessible.
+
+API credentials and confidential assessment materials
+must not be included.
+
+Status: In progress.
+
+
+### D-02: Two Real Sample Runs
+
+Store the final sample reports in samples/.
+
+#### Clear Request
+
+Input: Data Analyst, Bangalore
+
+Expected behaviour:
+
+- Proceed without unnecessary clarification.
+- Retrieve real postings.
+- Generate a complete market report.
+
+Required files:
+
+- samples/data-analyst-bangalore/report.json
+- samples/data-analyst-bangalore/report.md
+
+#### Ambiguous Request
+
+Input: Engineer, Texas
+
+Expected behaviour:
+
+- Identify ambiguity.
+- Pause and ask targeted questions.
+- Resume with actual user answers.
+- Retrieve postings for the clarified request.
+- Generate a complete market report.
+- Preserve clarification questions and answers.
+
+Required files:
+
+- samples/engineer-texas/report.json
+- samples/engineer-texas/report.md
+
+Both samples must be generated using real execution
+rather than synthetic evaluation fixtures.
+
+Previous development runs are not designated as
+final submission samples.
+
+Status: Final clean runs pending.
+
+
+### D-03: Technical Write-Up
+
+Prepare a concise one-page technical write-up covering:
+
+- Graph architecture and state design.
+- Reasons for the selected architecture.
+- Human-in-the-loop interruption and resumption.
+- Observed failure modes and limitations.
+- Improvements with additional development time.
+
+Accepted formats include Markdown, Google Docs or PDF.
+
+Status: Pending.
+
+
+### D-04: Demo Walkthrough
+
+Prepare a two-to-three-minute screen recording covering:
+
+- Agent graph and state.
+- Important source code components.
+- Key engineering decisions.
+- Human-in-the-loop behaviour.
+- Known limitations where relevant.
+
+Provide an accessible recording link.
+
+A separate recording showing the agent running
+may be included as an optional demonstration.
+
+Status: Pending.
+
+
+### D-05: Optional Deployment
+
+Provide an accessible live application link if the
+application is deployed.
+
+Deployment is recommended but not mandatory.
+
+Status: Planned.
+
+
+## 11. Final Submission Acceptance
+
+The project is submission-ready when:
+
+- Mandatory technical requirements are implemented.
+- Core integration and representative reliability tests pass.
+- Both required real sample runs are generated and reviewed.
+- README and environment setup instructions are reproducible.
+- Known limitations are documented honestly.
+- The one-page technical write-up is complete.
+- The demo walkthrough is complete and accessible.
+- The public repository contains no secrets.
+- The confidential assessment document is excluded.
+- Required submission links are available.
+
+The implementation should also be understandable enough
+to explain and demonstrate during a live technical interview.
+
+Optional enhancements must not delay completion of
+mandatory submission deliverables.
+
+Detailed implementation decisions are maintained in
+docs/decisions.md.
+
+Architecture is documented in docs/architecture.md.
+
+Validation results are maintained in docs/evaluation.md.
+
+Development milestones are tracked in ROADMAP.md.

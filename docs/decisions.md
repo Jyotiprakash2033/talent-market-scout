@@ -12,20 +12,30 @@ Status:
 - Proposed: Requires validation.
 - Superseded: Replaced by a later decision.
 
+An accepted decision does not necessarily indicate that every
+associated implementation task has been completed.
+
+
 ## ADR-001: Agent Orchestration
 
 Status: Accepted
 
 ### Decision
+
 Use LangGraph StateGraph with an explicit typed state.
 
+Implement the workflow as a single stateful agent with
+controlled execution and conditional routing.
+
 ### Alternatives
+
 - Linear LangChain pipeline
 - Custom Python state machine
 - Unrestricted autonomous agent
 - Multi-agent architecture
 
 ### Rationale
+
 The workflow requires conditional routing, human intervention,
 checkpointing and controlled search expansion.
 
@@ -35,9 +45,19 @@ the assessment requirements.
 A single stateful agent is sufficient for the current problem.
 
 ### Trade-offs
+
 - More initial setup than a linear pipeline.
 - Requires careful management of state transitions.
 - Avoids unnecessary multi-agent communication overhead.
+
+### Implementation
+
+The graph contains explicit intake, clarification, planning,
+collection, filtering, expansion, extraction, analysis,
+report generation and failure-handling nodes.
+
+Both conditional routing decisions have been implemented
+and validated.
 
 
 ## ADR-002: Programming Language and Frameworks
@@ -45,21 +65,27 @@ A single stateful agent is sufficient for the current problem.
 Status: Accepted
 
 ### Decision
-Use Python for the core agent and FastAPI for the backend.
+
+Use Python 3.12 for the core agent and FastAPI for the
+planned backend.
 
 Use Next.js, React and TypeScript for the planned frontend.
 
+Maintain a standalone command-line interface.
+
 ### Alternatives
+
 - Python with Streamlit
 - Full-stack TypeScript
 - Command-line interface only
 
 ### Rationale
+
 Python provides a mature ecosystem for LLM integration,
 data processing and agent orchestration.
 
-FastAPI provides typed request validation and separates the
-agent from the application interface.
+FastAPI provides typed request validation and separates
+the agent from the application interface.
 
 Next.js provides flexibility for building an interactive
 market research interface.
@@ -67,10 +93,18 @@ market research interface.
 These technologies also align with the target engineering role.
 
 ### Trade-offs
+
 - Separate frontend and backend environments.
 - Additional integration and deployment effort.
 - A simpler interface remains a fallback if time is limited.
 
+### Implementation Status
+
+The Python core agent and command-line interface are
+implemented and validated.
+
+FastAPI and Next.js integration remain planned for
+the application interface phase.
 
 
 ## ADR-003: Jobs Data Provider
@@ -85,6 +119,7 @@ in the assessment and provided structured job search data.
 ### Problem
 
 Adzuna account approval remained pending during development.
+
 Waiting for approval risked delaying the core implementation
 and required live sample runs.
 
@@ -105,13 +140,15 @@ additional providers can be integrated later.
 ### Rationale
 
 - Working API access without waiting for Adzuna approval.
-- Validated job search coverage for India and the United States.
+- Validated search connectivity for India and the United States.
 - Availability of job descriptions, employer names,
   posting dates and source URLs.
 - Cursor-based pagination.
 - Free-tier quota sufficient for controlled development.
 
 ### Validation Results
+
+Initial connectivity tests:
 
 - Bangalore search: HTTP 200, 10 postings.
 - Austin search: HTTP 200, 10 postings.
@@ -120,9 +157,12 @@ additional providers can be integrated later.
 - No overlapping posting IDs in the pagination test.
 - Posting normalisation completed successfully.
 
+Subsequent live agent executions successfully generated
+complete market reports from JSearch data.
+
 ### Trade-offs
 
-- Free-tier limit of 200 requests per month.
+- Development plan limited to 200 requests per month.
 - Search results may contain geographically irrelevant jobs.
 - Structured salary fields were missing in all 20 postings
   examined during initial connectivity tests.
@@ -138,7 +178,6 @@ authentication and cursor-based pagination.
 
 Separate the provider-specific HTTP client from the
 LangChain tool and downstream analysis components.
-
 
 
 ## ADR-004: LLM Provider and Model
@@ -168,6 +207,7 @@ ChatGoogleGenerativeAI integration.
 - Mock tool calling passed.
 - Live jobs API tool calling passed.
 - Request interpretation and relevance filtering passed.
+- Information extraction completed in live agent runs.
 
 ### Trade-offs
 
@@ -176,6 +216,16 @@ ChatGoogleGenerativeAI integration.
 - Structured output failures require bounded recovery.
 - Model extraction errors may affect downstream statistics.
 
+### Implementation
+
+The model is accessed through a shared model factory.
+
+Model configuration is loaded from environment-backed
+application settings.
+
+The language model does not independently calculate
+final market statistics or generate numerical salary
+recommendations.
 
 
 ## ADR-005: Human-in-the-Loop and Checkpointing
@@ -183,26 +233,54 @@ ChatGoogleGenerativeAI integration.
 Status: Accepted
 
 ### Decision
+
 Use LangGraph interrupt() and Command(resume=...)
 with thread-based checkpointing.
 
-Start with an in-memory checkpointer.
+Use an in-memory MemorySaver checkpointer for the
+initial implementation.
+
+Limit clarification to three rounds by default.
 
 ### Alternatives
+
 - Restart the entire workflow after clarification
 - Manually persist and reconstruct execution state
 - Database-backed checkpointing from the beginning
 
 ### Rationale
+
 Native interrupts allow execution to pause and resume
 without restarting the entire graph.
 
 In-memory checkpointing is sufficient for initial
 development and local demonstrations.
 
+### Implementation
+
+The clarification node returns targeted questions through
+a native LangGraph interrupt.
+
+The application resumes execution with the same thread ID.
+
+Clarification questions and answers are retained in state
+and included in the final report.
+
+Unresolved essential requirements cause execution to fail
+after the configured clarification limit.
+
+### Validation
+
+Ambiguous request detection, interruption and same-thread
+resumption were successfully tested during core development.
+
+Final report checkpoint restoration has also passed
+end-to-end integration testing.
+
 ### Trade-offs
+
 - In-memory state is lost after application restarts.
-- Multiple backend workers cannot safely share local state.
+- Multiple backend workers do not share local checkpoint state.
 - Persistent storage may be required for deployment.
 
 
@@ -211,25 +289,49 @@ development and local demonstrations.
 Status: Accepted
 
 ### Decision
+
 Expose the jobs API as a LangChain tool bound to the model.
 
 The model selects search arguments while application code
 validates and executes the tool calls.
 
 ### Alternatives
+
 - Direct API calls using fixed search parameters
 - Unrestricted model-controlled API access
 
 ### Rationale
+
 Different hiring requests require different search strategies.
 
 Model-driven tool calling provides flexibility while
 application-level validation ensures predictable execution.
 
+### Implementation
+
+The model selects search arguments within the current
+validated SearchPlan.
+
+Application code controls allowed arguments, continuation
+cursors, request budgets and HTTP execution.
+
+Invalid or unsupported tool arguments are not executed
+without application-level validation.
+
+Retrieved postings are converted into a consistent
+JobPosting schema.
+
+### Validation
+
+Both mock tool calling and live model-selected
+jobs API execution passed.
+
 ### Trade-offs
+
 - Additional model calls may increase latency and cost.
 - Generated search arguments may require correction.
-- Tool execution must enforce pagination, timeout and retry limits.
+- Tool execution requires explicit resource limits.
+- Transient HTTP failure recovery requires further work.
 
 
 ## ADR-007: Hybrid Market Analysis
@@ -237,38 +339,58 @@ application-level validation ensures predictable execution.
 Status: Accepted
 
 ### Decision
-Use the LLM for semantic extraction and Python functions
-for numerical calculations.
+
+Use the LLM for semantic interpretation and extraction.
+
+Use deterministic Python functions for numerical aggregation,
+confidence assessment and final report composition.
 
 ### LLM Responsibilities
+
+- Hiring request interpretation
+- Search planning and tool argument selection
 - Posting relevance assessment
-- Skill extraction
-- Unstructured information interpretation
-- Qualitative market interpretation
+- Technical and non-technical skill extraction
+- Unstructured compensation interpretation
+- Contextual job requirement extraction
 
 ### Python Responsibilities
-- Deduplication
+
+- Posting deduplication
 - Posting and employer counts
-- Skill frequency aggregation
-- Salary normalisation
+- Posting recency calculations
+- Skill normalisation and frequency aggregation
+- Salary normalisation and disclosure calculations
 - Median and quartile calculations
 - Confidence threshold evaluation
+- Market summary and insight composition
+- Hiring recommendations and outlook
+- Report and evidence validation
 
 ### Alternatives
+
 - Perform all analysis using an LLM
 - Perform all analysis using rule-based extraction
+- Allow unrestricted LLM-generated report prose
 
 ### Rationale
+
 Language models handle variations in natural language well,
 but numerical calculations need to be reproducible.
 
 Separating extraction from aggregation reduces the risk
 of hallucinated market statistics.
 
+Generating final findings directly from calculated statistics
+prevents the report layer from inventing new numerical claims.
+
 ### Trade-offs
+
 - Requires additional intermediate schemas.
 - Extraction errors can still affect downstream statistics.
 - Normalisation rules require maintenance.
+- Template-based reports may have less linguistic variety
+  than freely generated prose.
 
 
 ## ADR-008: Batch Processing
@@ -276,32 +398,58 @@ of hallucinated market statistics.
 Status: Accepted
 
 ### Decision
+
 Process postings in batches using configurable batch sizes.
 
-Initially use sequential execution and merge structured
-per-posting extraction results.
+Use sequential execution and merge structured per-posting
+extraction results.
+
+The default batch size is 20 postings.
 
 ### Alternatives
+
 - Process all postings in one model request
 - Parallel processing using LangGraph Send
 - Process each posting individually
 
 ### Rationale
+
 Batching controls context usage and reduces the risk
 of truncated model responses.
 
 Sequential processing provides a simpler baseline for
 debugging and validating aggregation.
 
-### Trade-offs
-- Sequential execution may increase total latency.
-- Smaller batches increase the number of model calls.
-- Parallel execution requires additional rate-limit handling.
-
 ### Important Constraint
+
 Aggregate the underlying observations rather than
 averaging batch-level medians, quartiles or percentages.
 
+Preserve valid results when individual batches fail.
+
+### Validation
+
+Processed 225 synthetic postings using mocked
+structured model responses.
+
+| Batch Size | Batches | Result |
+| --- | --- | --- |
+| 20 | 12 | Passed |
+| 50 | 5 | Passed |
+
+Both configurations produced consistent demand,
+compensation, skill and confidence statistics.
+
+This validates application batching and aggregation
+behaviour rather than live extraction accuracy at
+this dataset size.
+
+### Trade-offs
+
+- Sequential execution may increase total latency.
+- Smaller batches increase the number of model calls.
+- Parallel execution requires additional rate-limit handling.
+- Final batch size calibration remains open.
 
 
 ## ADR-009: Search Expansion Strategy
@@ -313,7 +461,7 @@ Status: Accepted
 Use bounded search expansion when the number of relevant
 postings is insufficient.
 
-Use the following default configuration:
+Default configuration:
 
 - Preferred collection target: 100 postings.
 - Minimum relevant posting threshold: 30.
@@ -340,23 +488,20 @@ Controlled expansion improves evidence coverage without
 allowing unbounded execution or silently changing
 hiring requirements.
 
-### Trade-offs
-
-- Broader searches may introduce irrelevant postings.
-- Additional searches consume API quota.
-- Older postings may reduce evidence freshness.
-- Some requests will remain evidence-limited.
-
 ### Implementation
 
 Provider search identifiers use title, location and
 country code independently of local date filters.
 
-The date window is currently enforced locally rather
-than transmitted to the provider.
+The date window is enforced locally rather than
+transmitted to the provider.
 
 Previously discarded older postings are not automatically
 recovered during search expansion.
+
+Reaching the preferred raw posting target must not
+prevent further expansion when relevant evidence is
+insufficient and execution budget remains.
 
 ### Validation
 
@@ -367,9 +512,18 @@ A third expansion attempt was successfully blocked.
 Integrated testing confirmed bounded execution and
 completion with partial evidence.
 
-Revised pagination behaviour requires regression testing.
+Live production runs exceeded the minimum relevant
+posting threshold.
 
+Dedicated regression testing of pagination and the
+revised collection termination condition remains pending.
 
+### Trade-offs
+
+- Broader searches may introduce irrelevant postings.
+- Additional searches consume API quota.
+- Older postings may reduce evidence freshness.
+- Some requests will remain evidence-limited.
 
 
 ## ADR-010: Compensation Normalisation
@@ -381,13 +535,15 @@ Status: Accepted
 Represent complete salary ranges using their midpoints.
 
 Normalise comparable compensation observations to
-annual values using the following factors:
+annual values using documented annualisation factors.
 
-- Hourly: 2080
-- Daily: 260
-- Weekly: 52
-- Monthly: 12
-- Annual: 1
+| Period | Factor |
+| --- | ---: |
+| Hourly | 2080 |
+| Daily | 260 |
+| Weekly | 52 |
+| Monthly | 12 |
+| Annual | 1 |
 
 Calculate median and middle 50% using inclusive
 linear interpolation for percentiles.
@@ -400,9 +556,6 @@ provider-estimated salary information.
 
 Exclude estimated and unverified provider salaries
 from employer-disclosed salary statistics.
-
-Preserve original salary information and supporting
-evidence.
 
 ### Alternatives
 
@@ -419,14 +572,22 @@ reproducible and independently verifiable.
 Separating salary provenance reduces the risk of
 presenting estimated compensation as observed pay.
 
-### Trade-offs
+### Implementation
 
-- Annualisation assumes standard full-time working hours.
-- Advertised compensation may differ from actual pay.
-- Midpoints hide variation within individual salary ranges.
-- One-sided ranges cannot contribute to midpoint statistics.
-- Low disclosure may prevent reliable recommendations.
-- Different currencies cannot be directly compared.
+Salary evidence extracted from posting titles and
+descriptions is checked against the source text.
+
+Valid observations are normalised to annual values.
+
+Observations with unknown currency, unknown salary period
+or incomplete ranges are excluded from comparable
+midpoint statistics.
+
+Employer-disclosed salary coverage is reported separately
+from comparable salary sample size.
+
+Numerical hiring recommendations require at least
+Medium compensation confidence.
 
 ### Validation
 
@@ -442,14 +603,29 @@ All nine compensation analysis tests passed, covering:
 - Empty datasets.
 - Single-value percentiles.
 
+Live runs correctly withheld unsupported numerical
+salary recommendations.
+
+### Trade-offs
+
+- Annualisation assumes standard full-time working hours.
+- Advertised compensation may differ from actual pay.
+- Midpoints hide variation within individual salary ranges.
+- One-sided ranges cannot contribute to midpoint statistics.
+- Low disclosure may prevent reliable recommendations.
+- Different currencies cannot be directly compared.
+
 ### Known Limitations
 
-Exact numerical verification against extracted salary
-evidence requires further improvement.
+Exact numerical verification of extracted salary values
+against quoted source evidence requires improvement.
+
+Salary evidence and original values are retained during
+processing, but complete original evidence text is not
+currently included in the exported report.
 
 Missing compensation must not be replaced with
 invented values.
-
 
 
 ## ADR-011: Confidence and Evidence
@@ -466,14 +642,40 @@ Evaluate demand, compensation and skills independently.
 Consider both supporting observation counts and
 evidence coverage.
 
-For compensation, calculate confidence separately
-for each currency group using comparable observations.
-
-For individual skills, consider the number of
-supporting postings and extraction coverage.
-
 Use the weakest major evidence category to determine
 overall report confidence.
+
+### Implementation
+
+Thresholds are implemented in src/analysis/confidence.py.
+
+| Analysis | High: Count | High: Coverage | Medium: Count | Medium: Coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Demand | 50 | 80% | 15 | 50% |
+| Compensation | 20 | 40% | 5 | 15% |
+| Skills | 50 | 90% | 15 | 70% |
+| Individual skill | 20 | 90% | 5 | 70% |
+
+Both count and coverage requirements must be satisfied
+for a confidence level.
+
+Otherwise, the next lower level is evaluated.
+
+Coverage is defined independently for each category:
+
+- Demand: minimum of employer and posting date coverage.
+- Compensation: comparable observations in the currency
+  group divided by total relevant postings.
+- Skills: successfully analysed postings divided by
+  total relevant postings.
+- Individual skill: overall extraction coverage, combined
+  with the number of postings mentioning that skill.
+
+Missing comparable compensation evidence reduces
+overall report confidence to Low.
+
+Each confidence assessment includes its level,
+supporting evidence count, coverage and reason.
 
 ### Rationale
 
@@ -483,24 +685,22 @@ evidence when the underlying data is incomplete.
 Deterministic thresholds make confidence assignments
 reproducible and independently verifiable.
 
+### Validation
+
+All nine confidence analysis tests passed.
+
+Live runs also demonstrated conservative confidence
+assignments when salary evidence was limited.
+
 ### Trade-offs
 
-Confidence thresholds are heuristic and have not
-been statistically calibrated.
-
-Overall confidence may be conservative when one
-evidence category is incomplete.
-
-Confidence does not represent a statistical confidence
-interval or a measurement of candidate availability.
-
-### Implementation
-
-Thresholds are defined in src/analysis/confidence.py.
-
-Each confidence assessment includes its level,
-supporting evidence count, coverage and reason.
-
+- Thresholds are heuristic and have not been
+  statistically calibrated.
+- Overall confidence may be conservative when one
+  evidence category is incomplete.
+- Confidence measures evidence support and completeness,
+  not the probability that a claim is correct.
+- Confidence does not measure candidate availability.
 
 
 ## ADR-012: Hiring Outlook
@@ -508,31 +708,78 @@ supporting evidence count, coverage and reason.
 Status: Accepted
 
 ### Decision
-Generate a directional hiring outlook using available
-demand, compensation and employer competition indicators.
 
-Return one of:
+Generate a directional hiring outlook using observed
+posting volume, identifiable employers and recent
+posting activity.
+
+Return exactly one of:
+
 - Favourable
 - Competitive
 - Hard to fill
 
-Include a supporting reason and disclose limitations.
+Include a supporting reason, confidence level
+and explicit limitations.
+
+Compensation and skill evidence inform separate hiring
+recommendations rather than the current outlook classifier.
 
 ### Alternatives
+
 - Treat posting volume as a direct measure of hiring difficulty
 - Use an external labour market scoring product
+- Allow the LLM to assign an unrestricted outlook
+
+### Implementation
+
+The classification rules are implemented in
+src/reporting/outlook.py.
+
+| Classification | Condition |
+| --- | --- |
+| Competitive, Low confidence | Demand confidence is Low |
+| Hard to fill | At least 50 relevant postings, 25 identifiable employers and 50% recent activity |
+| Favourable | At most 5 identifiable employers and less than 25% recent activity |
+| Competitive | Remaining cases |
+
+The recent activity ratio is calculated as postings
+published within seven days divided by postings
+with valid dates.
+
+The insufficient-evidence rule is evaluated first.
+
+All other classifications have a maximum confidence
+of Medium.
 
 ### Rationale
+
 Job postings provide evidence of employer demand but
 do not directly measure available candidate supply.
 
-The outlook should support decision-making without
-claiming certainty about actual hiring difficulty.
+The outlook should support planning without claiming
+certainty about actual hiring difficulty.
+
+### Validation
+
+All three classifications and insufficient-evidence
+handling passed controlled tests.
+
+Live Bangalore reports produced a Competitive outlook
+with reasons grounded in the collected sample.
 
 ### Trade-offs
+
 - Cannot reliably estimate time-to-hire.
 - Cannot measure candidate scarcity directly.
-- Low-evidence markets may produce uncertain estimates.
+- Limited retrieved evidence may not represent competition
+  throughout the wider market.
+- Thresholds are provisional engineering heuristics
+  rather than an empirically calibrated prediction model.
+
+Competitive is a cautious planning default when
+evidence is insufficient, not a confirmed measurement
+of market competitiveness.
 
 
 ## ADR-013: Structured Output and Export
@@ -540,26 +787,71 @@ claiming certainty about actual hiring difficulty.
 Status: Accepted
 
 ### Decision
-Generate the final market brief using Pydantic schemas.
+
+Generate the final market brief using a Pydantic
+MarketReport schema.
 
 Treat validated JSON as the canonical report format
-and render Markdown from the same data.
+and render Markdown from the same MarketReport object.
 
 ### Alternatives
+
 - Generate free-form Markdown directly
 - Generate JSON and Markdown independently
 - Parse structured fields from free-text model responses
 
 ### Rationale
+
 Schema validation ensures consistent report structure.
 
 Rendering both formats from the same validated data
 prevents inconsistencies between outputs.
 
+### Implementation
+
+The report contains:
+
+- Brief market summary.
+- Demand, compensation and skill insights.
+- Supporting evidence counts and confidence levels.
+- Hiring recommendations.
+- One directional hiring outlook.
+- Detailed supporting statistics.
+- Clarification history and run notes.
+- Assumptions, warnings, errors and limitations.
+- Supporting posting references.
+
+Cross-field validation checks evidence identifiers,
+counts, required categories and consistency between
+analysis results and run notes.
+
+The report node sets completed status only after
+successful report assembly and validation.
+
+JSON and Markdown exporters are executed by the
+application layer after graph completion.
+
+Both formats use UTF-8 encoding.
+
+### Validation
+
+- Report schema tests: 8 passed.
+- Market insight tests: 9 passed.
+- Recommendation and outlook tests: 10 passed.
+- Report exporter tests: 9 passed.
+- Final report assembly tests: 10 passed.
+- Final end-to-end integration tests: 10 passed.
+
+Three production CLI executions successfully generated
+both report formats.
+
 ### Trade-offs
+
 - Requires explicit schema definitions.
-- Malformed model outputs require recovery handling.
 - Structural validity does not guarantee factual accuracy.
+- Report grounding depends on upstream extraction quality.
+- Markdown is a human-readable representation rather
+  than a complete replacement for the canonical JSON.
 
 
 ## ADR-014: Security and Secret Management
@@ -567,13 +859,27 @@ prevents inconsistencies between outputs.
 Status: Accepted
 
 ### Decision
+
 Store API credentials in environment variables.
 
-Keep external API calls and model credentials on the backend.
+Keep external API calls and model credentials within
+the Python application or backend.
 
 Treat retrieved job descriptions as untrusted input.
 
+### Implementation
+
+- Validate hiring requests and tool arguments.
+- Restrict model-selected tool execution.
+- Reject unknown model-generated posting identifiers.
+- Use unique thread identifiers for graph execution.
+- Escape external text when rendering Markdown.
+- Restrict rendered source links to HTTP and HTTPS.
+- Exclude credentials and confidential assessment
+  documents from the public repository.
+
 ### Rationale
+
 The application interacts with external services and
 processes third-party text.
 
@@ -581,12 +887,16 @@ Retrieved content must not be allowed to override
 agent instructions or trigger unauthorised tool calls.
 
 ### Trade-offs
+
 - Requires input validation and restricted tool interfaces.
+- Prompt-based safeguards do not guarantee immunity
+  to malicious external content.
+- Markdown escaping does not replace frontend sanitisation.
 - Public deployment requires additional access controls
   and usage limits.
 
-No API keys or confidential assessment documents
-will be committed to the public repository.
+Unique thread identifiers alone do not provide
+authentication or authorisation.
 
 
 ## ADR-015: Testing and Evaluation
@@ -594,6 +904,7 @@ will be committed to the public repository.
 Status: Accepted
 
 ### Decision
+
 Combine deterministic unit tests, graph integration tests
 and LLM output evaluations.
 
@@ -601,16 +912,38 @@ Use controlled test fixtures for repeatable testing and
 separate live API runs for end-to-end verification.
 
 ### Rationale
+
 Conventional tests can validate calculations and state
 transitions but cannot fully measure LLM output quality.
 
 Evaluation should cover extraction accuracy, evidence
 grounding, structured output and failure recovery.
 
+### Implementation
+
+Test independent analysis and reporting components
+without consuming external API quota.
+
+Use mocked model responses for large-dataset processing
+and deterministic aggregation tests.
+
+Use reduced API budgets for live integration tests.
+
+Record observed results and known limitations in
+docs/evaluation.md.
+
+Separate synthetic test reports from actual
+submission sample reports.
+
 ### Trade-offs
+
 - Live API tests are affected by changing market data.
 - Model outputs may vary between executions.
+- Mocked model tests do not validate semantic extraction accuracy.
 - Evaluation datasets require maintenance.
+
+The required final submission samples will be generated
+using the completed implementation after reliability testing.
 
 
 ## ADR-016: Jobs API Budget Management
@@ -619,20 +952,56 @@ Status: Accepted
 
 ### Context
 
-The JSearch Basic plan provides 200 requests per month
-with a hard quota limit and an hourly rate limit of 1,000.
+The JSearch Basic plan used during development provides
+200 requests per month with a hard quota limit and
+an hourly rate limit of 1,000.
 
 Repeated development tests, pagination and search expansion
 can consume the available quota unnecessarily.
 
 ### Decision
 
-- Limit jobs API calls to 10 per agent run.
-- Initially request one page per API call.
-- Track API requests across pagination and search expansion.
-- Stop collection when the target or request budget is reached.
-- Use saved responses and mock fixtures for repeatable tests.
-- Continue analysis with partial data when the budget is exhausted.
+- Limit jobs API calls to 10 per agent run by default.
+- Request one page per API call.
+- Track attempted API requests across pagination and expansion.
+- Use a preferred raw collection target of 100 postings.
+- Use a minimum relevant posting threshold of 30.
+- Continue analysis with partial evidence when collection
+  limits are reached.
+
+### Implementation
+
+The total request budget is shared across the initial
+search and up to two expansion rounds.
+
+| Round | Default Cumulative API Budget |
+| --- | ---: |
+| Initial search | 4 |
+| First expansion | 7 |
+| Second expansion | 10 |
+
+Collection and expansion terminate when sufficient relevant
+evidence is available, search limits are reached or a
+blocking API error prevents further retrieval.
+
+Reaching the preferred raw posting target does not
+guarantee sufficient relevant evidence.
+
+Search expansions may therefore continue beyond the
+raw collection target within the shared request budget.
+
+### Validation
+
+Reduced three-request budgets were validated during
+integrated acquisition and final report testing.
+
+Three production CLI runs completed using 4, 7 and
+7 API requests respectively.
+
+All remained within the configured ten-request limit.
+
+Conditional rate-limit termination routing has
+also been validated.
 
 ### Rationale
 
@@ -646,25 +1015,11 @@ sample runs, demonstrations and live interviews.
 - Niche roles may produce limited evidence.
 - Search expansion competes with pagination for the same budget.
 
-### Implementation Status
+### Remaining Work
 
-Per-run API budget enforcement is implemented.
-
-Requests are distributed across the initial search
-and up to two expansion rounds.
-
-All attempted requests contribute to the shared
-execution budget.
-
-Integrated testing validated a reduced three-request
-budget across three search rounds.
-
-Authentication and rate-limit termination routing
-has been validated.
-
-Transient failure recovery and persistent monthly
-quota tracking remain pending.
-
+Dedicated transient API retry testing, revised fetch-loop
+regression testing and persistent monthly quota tracking
+remain pending.
 
 
 ## ADR-017: Checkpoint Deserialisation Security
@@ -686,16 +1041,26 @@ checkpointed state.
 Explicit registration supports stricter deserialisation
 policies and avoids unrestricted type restoration.
 
+### Implementation
+
+Register the application schemas used by checkpointed
+graph state, including acquisition, extraction,
+analysis and reporting models.
+
 ### Validation
 
-Core graph and integrated data acquisition tests passed
-with LANGGRAPH_STRICT_MSGPACK=true.
+Core graph, integrated acquisition and final report
+tests passed with LANGGRAPH_STRICT_MSGPACK=true.
+
+The final integration test explicitly restored the
+MarketReport from checkpointed state and verified
+equality with the generated report.
 
 ### Trade-offs
 
-New schema classes must be registered when introduced
-into checkpointed graph state.
-
+- New checkpointed schema classes must be registered.
+- Strict deserialisation does not provide user authentication.
+- In-memory checkpoints remain non-persistent.
 
 
 ## ADR-018: Skill Normalisation and Aggregation
@@ -710,7 +1075,8 @@ normalisation and frequency calculation.
 Maintain an explicit alias mapping for commonly
 encountered skill names.
 
-Count each canonical skill at most once per posting.
+Count each canonical skill at most once per posting
+within its skill category.
 
 Calculate skill percentages using successfully
 analysed postings as the denominator and report
@@ -726,75 +1092,73 @@ from artificially inflating skill frequencies.
 Deterministic aggregation makes the resulting
 statistics reproducible and independently verifiable.
 
+### Implementation
+
+Use case-insensitive canonical skill matching and
+explicit aliases for known naming variations.
+
+Keep technical and non-technical skill distributions
+separate.
+
+Preserve distinct technologies rather than merging
+skills solely because their names are similar.
+
+### Validation
+
+All nine skill analysis tests passed, covering:
+
+- Alias normalisation.
+- Per-posting deduplication.
+- Canonical aggregation.
+- Evidence traceability.
+- Non-technical skills.
+- Partial extraction coverage.
+- Invalid and duplicate extraction identifiers.
+- Empty datasets.
+- Distinct technology preservation.
+
+Large-dataset testing confirmed consistent skill
+aggregation across different batch sizes.
+
 ### Trade-offs
 
-The alias dictionary requires maintenance.
+- The alias dictionary requires maintenance.
+- Unknown aliases may remain separate.
+- Skill categorisation and extraction accuracy depend
+  on the language model.
+- Cross-posting category inconsistencies may remain.
+- Partial extraction may introduce sampling bias.
 
-Unknown aliases may remain separate.
-
-Skill categorisation and extraction accuracy depend
-on the language model.
-
-Partial extraction may introduce sampling bias.
-
+Skill frequency does not establish whether a skill
+is mandatory or whether qualified candidates are available.
 
 
 ## ADR-019: Compensation Normalisation
 
-Status: Accepted
+Status: Superseded
 
-### Decision
+This duplicate decision has been consolidated into ADR-010.
 
-Represent complete salary ranges using their midpoints.
-
-Normalise comparable compensation observations to
-annual values using documented annualisation factors.
-
-Calculate the median and middle 50% using inclusive
-linear interpolation for percentiles.
-
-Analyse different currencies separately rather than
-introducing an external exchange-rate dependency.
-
-Prefer explicitly disclosed compensation over
-provider-estimated salary information.
-
-Exclude estimated and unverified provider salaries
-from employer-disclosed salary statistics.
-
-### Rationale
-
-Deterministic calculations make salary statistics
-reproducible and independently verifiable.
-
-Separating salary provenance reduces the risk of
-presenting estimated compensation as observed pay.
-
-### Trade-offs
-
-Annualisation assumes standard full-time working hours.
-
-Salary range midpoints do not represent actual
-individual employee compensation.
-
-One-sided ranges cannot contribute to midpoint
-statistics.
-
-Low salary disclosure may prevent reliable
-compensation recommendations.
-
-
+ADR-010 is the authoritative compensation normalisation
+decision.
 
 
 ## Open Decisions
 
-- Final batch size and token budget calibration
-- Confidence scoring thresholds
-- Hiring outlook scoring methodology
-- Structured output recovery strategy
-- Deployment platform
-- Persistent checkpoint storage
+### Reliability
 
-These decisions will be updated after implementation
+- Final batch size and token budget calibration.
+- Bounded recovery for incomplete structured model responses.
+- Relevance classification caching strategy.
+- Stronger numerical salary evidence validation.
+- Transient API failure recovery strategy.
+
+### Application Interface
+
+- Backend execution and concurrency strategy.
+- Persistent checkpoint storage.
+- Authentication and usage controls for public deployment.
+- Deployment platform.
+
+These decisions will be updated following implementation
 and empirical validation.
-

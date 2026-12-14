@@ -8,3 +8,4 @@ uvicorn
 pytest
 pytest-asyncio
 langchain-google-genai
+pydantic-settings
