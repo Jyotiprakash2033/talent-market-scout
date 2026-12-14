@@ -16,6 +16,7 @@ from src.nodes.filter import filter_node
 from src.nodes.broaden import broaden_node
 from src.nodes.extract import extract_node
 from src.nodes.analyse import analyse_node
+from src.nodes.report import report_node
 
 
 def route_after_intake(
@@ -63,18 +64,12 @@ def route_after_filter(
 
     for entry in state.get("search_history", []):
 
-        if entry.get("http_status") in {401, 403, 429}:
+        if entry.get("http_status") in {
+            401, 403, 429
+        }:
             return "extract"
 
     return "broaden"
-
-
-def ready_node(state: AgentState) -> dict:
-    """Temporary endpoint before report generation."""
-
-    return {
-        "status": "completed",
-    }
 
 
 def failed_node(state: AgentState) -> dict:
@@ -92,7 +87,7 @@ def build_graph():
 
     workflow = StateGraph(AgentState)
 
-    # Register workflow nodes.
+    # Register all workflow nodes.
     workflow.add_node("intake", intake_node)
     workflow.add_node("clarify", clarify_node)
     workflow.add_node("plan", plan_node)
@@ -101,12 +96,13 @@ def build_graph():
     workflow.add_node("broaden", broaden_node)
     workflow.add_node("extract", extract_node)
     workflow.add_node("analyse", analyse_node)
-    workflow.add_node("ready", ready_node)
+    workflow.add_node("report", report_node)
     workflow.add_node("failed", failed_node)
 
     workflow.add_edge(START, "intake")
 
-    # Conditional edge 1: Request clarification.
+    # Conditional edge 1:
+    # Human-in-the-loop clarification.
     workflow.add_conditional_edges(
         "intake",
         route_after_intake,
@@ -123,7 +119,8 @@ def build_graph():
 
     workflow.add_edge("fetch", "filter")
 
-    # Conditional edge 2: Evidence sufficiency.
+    # Conditional edge 2:
+    # Evidence sufficiency and bounded expansion.
     workflow.add_conditional_edges(
         "filter",
         route_after_filter,
@@ -135,16 +132,16 @@ def build_graph():
 
     workflow.add_edge("broaden", "fetch")
 
-    # Market analysis pipeline.
+    # Analysis and final report generation.
     workflow.add_edge("extract", "analyse")
 
-    workflow.add_edge("analyse", "ready")
+    workflow.add_edge("analyse", "report")
 
-    workflow.add_edge("ready", END)
+    workflow.add_edge("report", END)
 
     workflow.add_edge("failed", END)
 
-    # Explicitly allow trusted checkpoint schemas.
+    # Explicit checkpoint deserialisation allowlist.
     schema_names = [
         "HiringRequest",
         "ClarificationExchange",
@@ -166,6 +163,12 @@ def build_graph():
         "CompensationConfidence",
         "MarketConfidence",
         "MarketAnalysis",
+        "EvidenceReference",
+        "MarketInsight",
+        "HiringRecommendation",
+        "HiringOutlook",
+        "RunNotes",
+        "MarketReport",
     ]
 
     serializer = JsonPlusSerializer(

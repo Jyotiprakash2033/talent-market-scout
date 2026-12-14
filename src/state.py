@@ -6,6 +6,7 @@ from src.schemas import (
     HiringRequest,
     ClarificationExchange,
     MarketAnalysis,
+    MarketReport,
     PostingExtraction,
     SearchPlan,
     JobPosting,
@@ -41,6 +42,9 @@ class AgentState(TypedDict, total=False):
     search_plan: SearchPlan
     search_retry_count: int
 
+    # Report
+    report: MarketReport | None
+
     # Data collection
     postings: list[JobPosting]
     relevant_postings: list[JobPosting]
@@ -69,6 +73,7 @@ def create_initial_state(raw_request: str) -> AgentState:
         raise ValueError("Hiring request cannot be empty")
 
     return AgentState(
+        report=None,
         market_analysis=None,
         jobs_api_calls=0,
         search_history=[],

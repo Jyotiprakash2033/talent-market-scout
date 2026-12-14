@@ -368,3 +368,174 @@ class MarketAnalysis(BaseModel):
     limitations: list[str] = Field(
         default_factory=list
     )
+
+
+# Report schemas
+
+class EvidenceReference(BaseModel):
+    """Reference to an original job posting."""
+
+    posting_id: str
+
+    title: str
+
+    company: str | None = None
+
+    location: str | None = None
+
+    source_url: str | None = None
+
+    created_at: datetime | None = None
+
+    source: str
+
+
+class MarketInsight(BaseModel):
+    """Evidence-backed market finding."""
+
+    category: Literal[
+        "demand",
+        "compensation",
+        "skills",
+    ]
+
+    title: str
+
+    finding: str
+
+    confidence: Literal[
+        "High",
+        "Medium",
+        "Low",
+    ]
+
+    evidence_count: int = Field(ge=0)
+
+    evidence_ids: list[str] = Field(
+        default_factory=list
+    )
+
+
+class HiringRecommendation(BaseModel):
+    """Actionable recommendation for the hiring team."""
+
+    category: Literal[
+        "job_title",
+        "compensation",
+        "skills",
+    ]
+
+    recommendation: str
+
+    rationale: str
+
+    confidence: Literal[
+        "High",
+        "Medium",
+        "Low",
+    ]
+
+    evidence_count: int = Field(ge=0)
+
+    evidence_ids: list[str] = Field(
+        default_factory=list
+    )
+
+
+class HiringOutlook(BaseModel):
+    """Directional hiring outlook."""
+
+    classification: Literal[
+        "Favourable",
+        "Competitive",
+        "Hard to fill",
+    ]
+
+    reason: str
+
+    confidence: Literal[
+        "High",
+        "Medium",
+        "Low",
+    ]
+
+    limitations: list[str] = Field(
+        default_factory=list
+    )
+
+
+class RunNotes(BaseModel):
+    """Traceable record of agent execution."""
+
+    original_request: str
+
+    clarification_history: list[
+        ClarificationExchange
+    ] = Field(default_factory=list)
+
+    assumptions: list[str] = Field(
+        default_factory=list
+    )
+
+    search_history: list[dict] = Field(
+        default_factory=list
+    )
+
+    warnings: list[str] = Field(
+        default_factory=list
+    )
+
+    errors: list[str] = Field(
+        default_factory=list
+    )
+
+    limitations: list[str] = Field(
+        default_factory=list
+    )
+
+    total_collected_postings: int = Field(ge=0)
+
+    relevant_postings: int = Field(ge=0)
+
+    analysed_postings: int = Field(ge=0)
+
+    jobs_api_calls: int = Field(ge=0)
+
+    search_expansions: int = Field(
+        ge=0,
+        le=2,
+    )
+
+    llm_model: str
+
+    jobs_provider: str
+
+
+class MarketReport(BaseModel):
+    """Canonical final talent market report."""
+
+    schema_version: Literal["1.0"] = "1.0"
+
+    generated_at: datetime
+
+    hiring_request: HiringRequest
+
+    brief_summary: str = Field(min_length=1)
+
+    market_insights: list[MarketInsight] = Field(
+        min_length=3
+    )
+
+    hiring_recommendations: list[
+        HiringRecommendation
+    ] = Field(min_length=3)
+
+    hiring_outlook: HiringOutlook
+
+    market_analysis: MarketAnalysis
+
+    run_notes: RunNotes
+
+    evidence: list[EvidenceReference] = Field(
+        default_factory=list
+    )
