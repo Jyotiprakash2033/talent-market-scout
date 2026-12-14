@@ -49,13 +49,13 @@ a structured report with supporting evidence.
 - [x] Handle API errors and rate limits
 
 ### Phase 4 - Market Analysis
-- [ ] Extract relevant information using an LLM
-- [ ] Implement batch processing
-- [ ] Analyse demand and hiring employers
-- [ ] Normalise compensation data
-- [ ] Calculate salary statistics
-- [ ] Extract and normalise skills
-- [ ] Define evidence-based confidence levels
+- [x] Extract relevant information using an LLM
+- [x] Implement batch processing
+- [x] Analyse demand and hiring employers
+- [x] Normalise compensation data
+- [x] Calculate salary statistics
+- [x] Extract and normalise skills
+- [x] Define evidence-based confidence levels
 
 ### Phase 5 - Report Generation
 - [ ] Define Pydantic output schemas

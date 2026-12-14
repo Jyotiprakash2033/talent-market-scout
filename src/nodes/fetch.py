@@ -57,9 +57,15 @@ def fetch_node(state: AgentState) -> dict:
 
     while (
         calls < round_budget
-        and len(postings) < plan.target_postings
+        and (
+            len(postings) < plan.target_postings
+            or (
+                round_number > 0
+                and len(state.get("relevant_postings", []))
+                < settings.min_postings
+            )
+        )
     ):
-
         available = {}
 
         for query in plan.queries:

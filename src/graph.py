@@ -14,6 +14,8 @@ from src.nodes.plan import plan_node
 from src.nodes.fetch import fetch_node
 from src.nodes.filter import filter_node
 from src.nodes.broaden import broaden_node
+from src.nodes.extract import extract_node
+from src.nodes.analyse import analyse_node
 
 
 def route_after_intake(
@@ -34,7 +36,7 @@ def route_after_intake(
 
 def route_after_filter(
     state: AgentState,
-) -> Literal["broaden", "ready"]:
+) -> Literal["broaden", "extract"]:
 
     settings = get_settings()
 
@@ -50,28 +52,25 @@ def route_after_filter(
         "jobs_api_calls", 0
     )
 
-    # Sufficient relevant evidence.
     if relevant_count >= settings.min_postings:
-        return "ready"
+        return "extract"
 
-    # Expansion limit reached.
     if retry_count >= settings.max_search_retries:
-        return "ready"
+        return "extract"
 
-    # API budget exhausted.
     if api_calls >= settings.max_jobs_api_calls_per_run:
-        return "ready"
+        return "extract"
 
-    # Stop after authentication or rate-limit failures.
     for entry in state.get("search_history", []):
+
         if entry.get("http_status") in {401, 403, 429}:
-            return "ready"
+            return "extract"
 
     return "broaden"
 
 
 def ready_node(state: AgentState) -> dict:
-    """Temporary endpoint before market analysis."""
+    """Temporary endpoint before report generation."""
 
     return {
         "status": "completed",
@@ -93,20 +92,21 @@ def build_graph():
 
     workflow = StateGraph(AgentState)
 
-    # Register graph nodes.
+    # Register workflow nodes.
     workflow.add_node("intake", intake_node)
     workflow.add_node("clarify", clarify_node)
     workflow.add_node("plan", plan_node)
     workflow.add_node("fetch", fetch_node)
     workflow.add_node("filter", filter_node)
     workflow.add_node("broaden", broaden_node)
+    workflow.add_node("extract", extract_node)
+    workflow.add_node("analyse", analyse_node)
     workflow.add_node("ready", ready_node)
     workflow.add_node("failed", failed_node)
 
     workflow.add_edge(START, "intake")
 
-    # Conditional edge 1:
-    # Determine whether clarification is required.
+    # Conditional edge 1: Request clarification.
     workflow.add_conditional_edges(
         "intake",
         route_after_intake,
@@ -118,32 +118,60 @@ def build_graph():
     )
 
     workflow.add_edge("clarify", "intake")
+
     workflow.add_edge("plan", "fetch")
+
     workflow.add_edge("fetch", "filter")
 
-    # Conditional edge 2:
-    # Determine whether sufficient data is available.
+    # Conditional edge 2: Evidence sufficiency.
     workflow.add_conditional_edges(
         "filter",
         route_after_filter,
         {
             "broaden": "broaden",
-            "ready": "ready",
+            "extract": "extract",
         },
     )
 
     workflow.add_edge("broaden", "fetch")
 
+    # Market analysis pipeline.
+    workflow.add_edge("extract", "analyse")
+
+    workflow.add_edge("analyse", "ready")
+
     workflow.add_edge("ready", END)
+
     workflow.add_edge("failed", END)
+
+    # Explicitly allow trusted checkpoint schemas.
+    schema_names = [
+        "HiringRequest",
+        "ClarificationExchange",
+        "SearchQuery",
+        "SearchPlan",
+        "JobPosting",
+        "SalaryExtraction",
+        "PostingExtraction",
+        "ExtractionBatch",
+        "EmployerCount",
+        "TitleCount",
+        "DemandAnalysis",
+        "SalaryObservation",
+        "SalaryStatistics",
+        "CompensationAnalysis",
+        "SkillFrequency",
+        "SkillsAnalysis",
+        "ConfidenceAssessment",
+        "CompensationConfidence",
+        "MarketConfidence",
+        "MarketAnalysis",
+    ]
 
     serializer = JsonPlusSerializer(
         allowed_msgpack_modules=[
-            ("src.schemas", "HiringRequest"),
-            ("src.schemas", "ClarificationExchange"),
-            ("src.schemas", "SearchQuery"),
-            ("src.schemas", "SearchPlan"),
-            ("src.schemas", "JobPosting"),
+            ("src.schemas", name)
+            for name in schema_names
         ]
     )
 

@@ -494,6 +494,80 @@ The current tests do not constitute final acceptance
 of the complete application.
 
 
+### 12.8 Market Analysis Validation
+
+| Component | Tests Passed |
+| --- | --- |
+| Extraction schemas | 5 |
+| Information extraction | 6 in latest run |
+| Demand analysis | 8 |
+| Compensation analysis | 9 |
+| Skill analysis | 9 |
+| Confidence scoring | 9 |
+| Integrated market analysis | 6 |
+| Updated conditional routing | 7 |
+
+An initial information extraction test failed because
+fewer than four extraction records were returned.
+A subsequent execution passed all assertions.
+The cause of the initial failure remains unconfirmed.
+
+### Large Dataset Validation
+
+Processed 225 synthetic postings using mocked structured
+LLM responses.
+
+| Batch Size | Number of Batches | Result |
+| --- | --- | --- |
+| 20 | 12 | Passed |
+| 50 | 5 | Passed |
+
+Demand, compensation, skill and confidence statistics
+remained consistent across both batch configurations.
+
+This validates batching and aggregation behaviour,
+not live model extraction accuracy at this scale.
+
+### Live Market Analysis
+
+Input: Data Analyst in Bangalore, India
+
+| Metric | Observed Value |
+| --- | --- |
+| Unique postings | 20 |
+| Relevant postings | 8 |
+| Unique employers | 8 |
+| API requests | 2 |
+| Search expansions | 2 |
+| Successfully extracted postings | 8 |
+| Extraction coverage | 100% |
+| Salary disclosure | 0% |
+| Overall confidence | Low |
+| Reported runtime errors | 0 |
+
+The integrated graph completed successfully with strict
+checkpoint deserialisation enabled.
+
+Missing compensation was correctly represented by
+empty salary statistics rather than estimated values.
+
+### Observed Limitations
+
+- Raw posting targets may prematurely stop collection.
+- Repeated relevance classification can produce
+  inconsistent decisions.
+- Skill alias coverage remains incomplete.
+- Limited salary disclosure prevents reliable
+  compensation benchmarks.
+- Exact numeric verification of extracted salary
+  evidence requires improvement.
+
+Collection termination logic and skill aliases were
+revised following the integration test.
+
+Regression validation of these revisions is pending.
+
+
 ## 13. Known Evaluation Limitations
 
 - Live job market data changes over time.

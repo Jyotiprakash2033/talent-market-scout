@@ -121,3 +121,250 @@ class RelevanceBatch(BaseModel):
     """Structured relevance assessments for a batch."""
 
     results: list[RelevanceResult]
+
+
+class SalaryExtraction(BaseModel):
+    """Explicit compensation information extracted from a posting."""
+
+    salary_min: float | None = Field(default=None, gt=0)
+
+    salary_max: float | None = Field(default=None, gt=0)
+
+    currency: str | None = None
+
+    salary_period: Literal[
+        "hourly",
+        "daily",
+        "weekly",
+        "monthly",
+        "annual",
+        "unknown",
+    ] = "unknown"
+
+    source: Literal[
+        "title",
+        "description",
+    ]
+
+    evidence_text: str = Field(min_length=1)
+
+
+
+# Extraction schemas
+
+class PostingExtraction(BaseModel):
+    """Structured market information from one job posting."""
+
+    posting_id: str
+
+    technical_skills: list[str] = Field(
+        default_factory=list
+    )
+
+    non_technical_skills: list[str] = Field(
+        default_factory=list
+    )
+
+    salary: SalaryExtraction | None = None
+
+
+class ExtractionBatch(BaseModel):
+    """Structured information extracted from a batch."""
+
+    results: list[PostingExtraction]
+
+
+# Demand analysis schemas
+
+class EmployerCount(BaseModel):
+    employer: str
+    posting_count: int = Field(ge=1)
+
+
+class TitleCount(BaseModel):
+    title: str
+    posting_count: int = Field(ge=1)
+
+
+class DemandAnalysis(BaseModel):
+    total_relevant_postings: int = Field(ge=0)
+
+    unique_employers: int = Field(ge=0)
+
+    postings_with_employer: int = Field(ge=0)
+
+    employer_coverage_pct: float = Field(ge=0, le=100)
+
+    top_employers: list[EmployerCount] = Field(
+        default_factory=list
+    )
+
+    common_titles: list[TitleCount] = Field(
+        default_factory=list
+    )
+
+    postings_last_7_days: int = Field(ge=0)
+
+    postings_last_30_days: int = Field(ge=0)
+
+    postings_with_date: int = Field(ge=0)
+
+    posting_date_coverage_pct: float = Field(
+        ge=0,
+        le=100,
+    )
+
+    analysis_timestamp: datetime
+
+
+
+class SalaryObservation(BaseModel):
+    posting_id: str
+
+    currency: str
+
+    annual_min: float = Field(gt=0)
+
+    annual_max: float = Field(gt=0)
+
+    annual_midpoint: float = Field(gt=0)
+
+    source: Literal[
+        "provider",
+        "title",
+        "description",
+    ]
+
+    estimated: bool | None = None
+
+# Compensation analysis schemas
+
+class SalaryStatistics(BaseModel):
+    currency: str
+
+    sample_size: int = Field(ge=1)
+
+    minimum: float
+    maximum: float
+
+    median: float
+
+    percentile_25: float
+    percentile_75: float
+
+
+class CompensationAnalysis(BaseModel):
+    total_relevant_postings: int = Field(ge=0)
+
+    postings_with_disclosed_salary: int = Field(ge=0)
+
+    disclosure_rate_pct: float = Field(
+        ge=0, le=100
+    )
+
+    valid_salary_observations: int = Field(ge=0)
+
+    estimated_salary_observations: int = Field(ge=0)
+
+    unverified_salary_observations: int = Field(ge=0)
+
+    statistics: list[SalaryStatistics] = Field(
+        default_factory=list
+    )
+
+    observations: list[SalaryObservation] = Field(
+        default_factory=list
+    )
+
+    limitations: list[str] = Field(
+        default_factory=list
+    )
+
+
+# Skills analysis schemas
+
+class SkillFrequency(BaseModel):
+    skill: str
+
+    posting_count: int = Field(ge=1)
+
+    percentage: float = Field(ge=0, le=100)
+
+    evidence_ids: list[str] = Field(
+        default_factory=list
+    )
+
+
+class SkillsAnalysis(BaseModel):
+    total_relevant_postings: int = Field(ge=0)
+
+    analysed_postings: int = Field(ge=0)
+
+    extraction_coverage_pct: float = Field(
+        ge=0, le=100
+    )
+
+    postings_with_skills: int = Field(ge=0)
+
+    unique_technical_skills: int = Field(ge=0)
+
+    unique_non_technical_skills: int = Field(ge=0)
+
+    technical_skills: list[SkillFrequency] = Field(
+        default_factory=list
+    )
+
+    non_technical_skills: list[SkillFrequency] = Field(
+        default_factory=list
+    )
+
+    limitations: list[str] = Field(
+        default_factory=list
+    )
+
+
+# Confidence assessment schemas
+
+class ConfidenceAssessment(BaseModel):
+    level: Literal["High", "Medium", "Low"]
+
+    evidence_count: int = Field(ge=0)
+
+    coverage_pct: float = Field(ge=0, le=100)
+
+    reason: str
+
+
+class CompensationConfidence(BaseModel):
+    currency: str
+
+    assessment: ConfidenceAssessment
+
+
+class MarketConfidence(BaseModel):
+    demand: ConfidenceAssessment
+
+    compensation: list[CompensationConfidence] = Field(
+        default_factory=list
+    )
+
+    skills: ConfidenceAssessment
+
+    overall: ConfidenceAssessment
+
+
+# Market analysis schemas
+class MarketAnalysis(BaseModel):
+    """Combined market analysis result."""
+
+    demand: DemandAnalysis
+
+    compensation: CompensationAnalysis
+
+    skills: SkillsAnalysis
+
+    confidence: MarketConfidence
+
+    limitations: list[str] = Field(
+        default_factory=list
+    )

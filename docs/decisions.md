@@ -141,6 +141,43 @@ LangChain tool and downstream analysis components.
 
 
 
+## ADR-004: LLM Provider and Model
+
+Status: Accepted
+
+### Decision
+
+Use Google Gemini with gemini-3.5-flash-lite
+as the primary language model.
+
+Access the model through LangChain's
+ChatGoogleGenerativeAI integration.
+
+### Rationale
+
+- Validated API connectivity.
+- Supports structured Pydantic output.
+- Supports model-driven tool calling.
+- Suitable for repeated extraction and classification.
+- Reduces development and integration overhead.
+
+### Validation
+
+- Basic model invocation passed.
+- Structured output validation passed.
+- Mock tool calling passed.
+- Live jobs API tool calling passed.
+- Request interpretation and relevance filtering passed.
+
+### Trade-offs
+
+- Model output may vary between executions.
+- Provider availability and rate limits affect execution.
+- Structured output failures require bounded recovery.
+- Model extraction errors may affect downstream statistics.
+
+
+
 ## ADR-005: Human-in-the-Loop and Checkpointing
 
 Status: Accepted
@@ -266,107 +303,204 @@ Aggregate the underlying observations rather than
 averaging batch-level medians, quartiles or percentages.
 
 
+
 ## ADR-009: Search Expansion Strategy
 
 Status: Accepted
 
 ### Decision
+
 Use bounded search expansion when the number of relevant
 postings is insufficient.
 
-Allow a maximum of two expansion attempts.
+Use the following default configuration:
 
-Expand title variants and posting date ranges before
-considering changes to geographical scope.
+- Preferred collection target: 100 postings.
+- Minimum relevant posting threshold: 30.
+- Maximum search expansion attempts: 2.
+- Initial posting date window: 30 days.
+- First expanded window: 60 days.
+- Second expanded window: 90 days.
+
+Preserve the original location, country and explicit
+hiring requirements during expansion.
+
+Introduce relevant alternative job titles and retain
+pagination progress across search rounds.
 
 ### Alternatives
-- Accept the initial search results without expansion
-- Continue searching until the target count is reached
-- Automatically expand all search parameters
+
+- Accept initial results without expansion.
+- Continue searching until the target is reached.
+- Automatically expand all search parameters.
 
 ### Rationale
-Niche roles and smaller markets may return limited results.
 
-Controlled expansion improves coverage without allowing
-unbounded execution or silently changing hiring requirements.
+Controlled expansion improves evidence coverage without
+allowing unbounded execution or silently changing
+hiring requirements.
 
 ### Trade-offs
+
 - Broader searches may introduce irrelevant postings.
 - Additional searches consume API quota.
+- Older postings may reduce evidence freshness.
 - Some requests will remain evidence-limited.
 
-The minimum posting threshold will be selected after
-testing the data provider.
+### Implementation
+
+Provider search identifiers use title, location and
+country code independently of local date filters.
+
+The date window is currently enforced locally rather
+than transmitted to the provider.
+
+Previously discarded older postings are not automatically
+recovered during search expansion.
+
+### Validation
+
+Both expansion attempts passed controlled tests.
+
+A third expansion attempt was successfully blocked.
+
+Integrated testing confirmed bounded execution and
+completion with partial evidence.
+
+Revised pagination behaviour requires regression testing.
+
+
 
 
 ## ADR-010: Compensation Normalisation
 
-Status: Proposed
+Status: Accepted
 
 ### Decision
-Normalise valid compensation observations to a consistent
-currency and annual pay period.
 
-Represent salary ranges using their midpoint when calculating
-the distribution of advertised compensation.
+Represent complete salary ranges using their midpoints.
 
-Preserve original salary values and disclose assumptions.
+Normalise comparable compensation observations to
+annual values using the following factors:
+
+- Hourly: 2080
+- Daily: 260
+- Weekly: 52
+- Monthly: 12
+- Annual: 1
+
+Calculate median and middle 50% using inclusive
+linear interpolation for percentiles.
+
+Analyse currencies separately without introducing
+an external exchange-rate dependency.
+
+Prefer explicitly disclosed compensation over
+provider-estimated salary information.
+
+Exclude estimated and unverified provider salaries
+from employer-disclosed salary statistics.
+
+Preserve original salary information and supporting
+evidence.
 
 ### Alternatives
-- Analyse salary minimums and maximums separately
-- Analyse each pay period independently
-- Use an external salary estimation service
+
+- Analyse salary minimums and maximums separately.
+- Analyse each payment period independently.
+- Convert all currencies using an external exchange API.
+- Use an external salary estimation service.
 
 ### Rationale
-Compensation values must be comparable before aggregation.
 
-Midpoint-based statistics provide a straightforward
-representation of advertised salary ranges.
+Deterministic calculations make compensation statistics
+reproducible and independently verifiable.
+
+Separating salary provenance reduces the risk of
+presenting estimated compensation as observed pay.
 
 ### Trade-offs
-- Advertised ranges may not reflect actual compensation.
-- Annualising hourly pay requires working-hour assumptions.
-- Currency conversion requires a reliable exchange rate.
-- Midpoints can hide variation within individual salary ranges.
 
-Missing or ambiguous salaries must not be replaced with
+- Annualisation assumes standard full-time working hours.
+- Advertised compensation may differ from actual pay.
+- Midpoints hide variation within individual salary ranges.
+- One-sided ranges cannot contribute to midpoint statistics.
+- Low disclosure may prevent reliable recommendations.
+- Different currencies cannot be directly compared.
+
+### Validation
+
+All nine compensation analysis tests passed, covering:
+
+- Median and quartile calculations.
+- Salary annualisation.
+- Salary disclosure rates.
+- Invalid and incomplete observations.
+- Currency separation.
+- Salary provenance separation.
+- Explicit salary prioritisation.
+- Empty datasets.
+- Single-value percentiles.
+
+### Known Limitations
+
+Exact numerical verification against extracted salary
+evidence requires further improvement.
+
+Missing compensation must not be replaced with
 invented values.
 
-Provider-estimated salaries should be distinguished from
-employer-disclosed salaries.
 
 
 ## ADR-011: Confidence and Evidence
 
-Status: Proposed
+Status: Accepted
 
 ### Decision
-Assign confidence levels using deterministic rules based on
-sample size, data completeness and evidence quality.
 
-Each insight should include its supporting posting count.
+Assign High, Medium and Low confidence using
+deterministic evidence thresholds.
 
-Retain source posting identifiers for traceability.
+Evaluate demand, compensation and skills independently.
 
-### Alternatives
-- Allow the LLM to assign confidence without constraints
-- Use posting count as the only confidence indicator
+Consider both supporting observation counts and
+evidence coverage.
+
+For compensation, calculate confidence separately
+for each currency group using comparable observations.
+
+For individual skills, consider the number of
+supporting postings and extraction coverage.
+
+Use the weakest major evidence category to determine
+overall report confidence.
 
 ### Rationale
-A large sample does not necessarily provide strong evidence
-if the underlying data is incomplete or inconsistent.
 
-Explicit confidence rules make report quality easier
-to evaluate and reproduce.
+A large sample does not necessarily provide strong
+evidence when the underlying data is incomplete.
+
+Deterministic thresholds make confidence assignments
+reproducible and independently verifiable.
 
 ### Trade-offs
-- Confidence thresholds require calibration.
-- Confidence tags are heuristic rather than statistical
-  confidence intervals.
-- Evidence quality varies across insight categories.
 
-Final thresholds will be defined during implementation
-and evaluation.
+Confidence thresholds are heuristic and have not
+been statistically calibrated.
+
+Overall confidence may be conservative when one
+evidence category is incomplete.
+
+Confidence does not represent a statistical confidence
+interval or a measurement of candidate availability.
+
+### Implementation
+
+Thresholds are defined in src/analysis/confidence.py.
+
+Each confidence assessment includes its level,
+supporting evidence count, coverage and reason.
+
 
 
 ## ADR-012: Hiring Outlook
@@ -514,24 +648,153 @@ sample runs, demonstrations and live interviews.
 
 ### Implementation Status
 
-Configuration limits are defined.
-Runtime budget enforcement is pending.
+Per-run API budget enforcement is implemented.
+
+Requests are distributed across the initial search
+and up to two expansion rounds.
+
+All attempted requests contribute to the shared
+execution budget.
+
+Integrated testing validated a reduced three-request
+budget across three search rounds.
+
+Authentication and rate-limit termination routing
+has been validated.
+
+Transient failure recovery and persistent monthly
+quota tracking remain pending.
+
+
+
+## ADR-017: Checkpoint Deserialisation Security
+
+Status: Accepted
+
+### Decision
+
+Configure JsonPlusSerializer with an explicit allowlist
+of trusted application schema classes.
+
+Enable strict checkpoint deserialisation during testing.
+
+### Rationale
+
+The graph stores custom Pydantic objects in its
+checkpointed state.
+
+Explicit registration supports stricter deserialisation
+policies and avoids unrestricted type restoration.
+
+### Validation
+
+Core graph and integrated data acquisition tests passed
+with LANGGRAPH_STRICT_MSGPACK=true.
+
+### Trade-offs
+
+New schema classes must be registered when introduced
+into checkpointed graph state.
+
+
+
+## ADR-018: Skill Normalisation and Aggregation
+
+Status: Accepted
+
+### Decision
+
+Use LLM extraction followed by deterministic skill
+normalisation and frequency calculation.
+
+Maintain an explicit alias mapping for commonly
+encountered skill names.
+
+Count each canonical skill at most once per posting.
+
+Calculate skill percentages using successfully
+analysed postings as the denominator and report
+extraction coverage separately.
+
+Retain posting identifiers as supporting evidence.
+
+### Rationale
+
+This prevents repeated mentions and naming variations
+from artificially inflating skill frequencies.
+
+Deterministic aggregation makes the resulting
+statistics reproducible and independently verifiable.
+
+### Trade-offs
+
+The alias dictionary requires maintenance.
+
+Unknown aliases may remain separate.
+
+Skill categorisation and extraction accuracy depend
+on the language model.
+
+Partial extraction may introduce sampling bias.
+
+
+
+## ADR-019: Compensation Normalisation
+
+Status: Accepted
+
+### Decision
+
+Represent complete salary ranges using their midpoints.
+
+Normalise comparable compensation observations to
+annual values using documented annualisation factors.
+
+Calculate the median and middle 50% using inclusive
+linear interpolation for percentiles.
+
+Analyse different currencies separately rather than
+introducing an external exchange-rate dependency.
+
+Prefer explicitly disclosed compensation over
+provider-estimated salary information.
+
+Exclude estimated and unverified provider salaries
+from employer-disclosed salary statistics.
+
+### Rationale
+
+Deterministic calculations make salary statistics
+reproducible and independently verifiable.
+
+Separating salary provenance reduces the risk of
+presenting estimated compensation as observed pay.
+
+### Trade-offs
+
+Annualisation assumes standard full-time working hours.
+
+Salary range midpoints do not represent actual
+individual employee compensation.
+
+One-sided ranges cannot contribute to midpoint
+statistics.
+
+Low salary disclosure may prevent reliable
+compensation recommendations.
+
 
 
 
 ## Open Decisions
 
-- Final LLM provider and model
-- Jobs API coverage and request limits
-- Minimum relevant posting threshold
-- Target posting count
-- Batch size and token budget
-- Salary conversion and exchange rate policy
-- Skill normalisation strategy
+- Final batch size and token budget calibration
 - Confidence scoring thresholds
 - Hiring outlook scoring methodology
+- Structured output recovery strategy
 - Deployment platform
 - Persistent checkpoint storage
 
 These decisions will be updated after implementation
 and empirical validation.
+

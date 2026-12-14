@@ -75,4 +75,19 @@ assert len(result["relevant_postings"]) <= len(
 
 assert result["postings"], "No postings retrieved"
 
-print("\nIntegrated data acquisition test PASSED.")
+analysis = result["market_analysis"]
+
+assert analysis is not None
+
+assert (
+    analysis.demand.total_relevant_postings
+    == len(result["relevant_postings"])
+)
+
+print("\nMARKET ANALYSIS")
+
+print(analysis.model_dump_json(indent=2))
+
+print("\nMarket analysis integration PASSED.")
+
+print("\nIntegrated market analysis test PASSED.")

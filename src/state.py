@@ -5,6 +5,8 @@ from operator import add
 from src.schemas import (
     HiringRequest,
     ClarificationExchange,
+    MarketAnalysis,
+    PostingExtraction,
     SearchPlan,
     JobPosting,
 )
@@ -22,6 +24,9 @@ class AgentState(TypedDict, total=False):
     clarification_reason: str
     questions: list[str]
     clarification_rounds: int
+
+    # Extraction
+    extracted_postings: list[PostingExtraction]
 
     # Job search
     jobs_api_calls: int
@@ -45,6 +50,9 @@ class AgentState(TypedDict, total=False):
     warnings: Annotated[list[str], add]
     errors: Annotated[list[str], add]
 
+    # Market analysis
+    market_analysis: MarketAnalysis | None
+
     # Execution status
     status: Literal[
         "processing",
@@ -61,6 +69,7 @@ def create_initial_state(raw_request: str) -> AgentState:
         raise ValueError("Hiring request cannot be empty")
 
     return AgentState(
+        market_analysis=None,
         jobs_api_calls=0,
         search_history=[],
         search_cursors={},
@@ -68,6 +77,7 @@ def create_initial_state(raw_request: str) -> AgentState:
         request=HiringRequest(),
         needs_clarification=False,
         clarification_reason="",
+        extracted_postings=[],
         questions=[],
         clarification_rounds=0,
         clarification_history=[],

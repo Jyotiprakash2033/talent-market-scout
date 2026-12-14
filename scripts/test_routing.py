@@ -43,7 +43,7 @@ tests = [
     (
         "Sufficient postings",
         make_state(settings.min_postings, 0, 4),
-        "ready",
+        "extract",
     ),
     (
         "Insufficient postings",
@@ -62,7 +62,7 @@ tests = [
             settings.max_search_retries,
             7,
         ),
-        "ready",
+        "extract",
     ),
     (
         "API budget exhausted",
@@ -71,7 +71,7 @@ tests = [
             0,
             settings.max_jobs_api_calls_per_run,
         ),
-        "ready",
+        "extract",
     ),
     (
         "Empty results after maximum retries",
@@ -80,12 +80,12 @@ tests = [
             settings.max_search_retries,
             8,
         ),
-        "ready",
+        "extract",
     ),
     (
         "API rate limit",
         make_state(10, 0, 2, 429),
-        "ready",
+        "extract",
     ),
 ]
 
