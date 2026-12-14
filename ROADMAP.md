@@ -23,21 +23,28 @@ a structured report with supporting evidence.
 - [x] Install required dependencies
 - [x] Configure environment variables
 - [x] Validate LLM API access
-- [ ] Validate jobs API access
+- [x] Validate jobs API access (JSearch)
 
 ### Phase 2 - Core Agent
-- [ ] Define typed graph state
-- [ ] Implement LangGraph StateGraph
-- [ ] Validate hiring requests
-- [ ] Implement conditional routing
-- [ ] Add clarification questions
-- [ ] Implement checkpointing and pause/resume
+- [x] Define typed graph state
+- [x] Implement LangGraph StateGraph
+- [x] Validate hiring requests
+- [x] Implement conditional routing
+- [x] Add clarification questions
+- [x] Implement checkpointing and pause/resume
+- [x] Implement interactive CLI
+- [x] Validate strict checkpoint deserialisation
+- [x] Test clarification limit and graceful termination
 
 ### Phase 3 - Data Acquisition
-- [ ] Generate search plans
+- [x] Generate search plans
+- [x] Implement JSearch API client
+- [x] Validate cursor-based pagination
 - [ ] Implement jobs API as a LangChain tool
 - [ ] Enable model-driven tool calling
-- [ ] Handle pagination and duplicate postings
+- [ ] Handle automatic pagination and duplicate postings
+- [ ] Filter irrelevant postings
+- [ ] Enforce API request budget
 - [ ] Broaden insufficient searches (maximum two retries)
 - [ ] Handle API errors and rate limits
 

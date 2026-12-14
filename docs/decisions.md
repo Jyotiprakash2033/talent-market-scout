@@ -72,67 +72,73 @@ These technologies also align with the target engineering role.
 - A simpler interface remains a fallback if time is limited.
 
 
+
 ## ADR-003: Jobs Data Provider
 
-Status: Proposed
+Status: Accepted
 
-### Decision
-Use Adzuna as the initial jobs data provider,
-subject to API access and coverage validation.
+### Initial Decision
 
-### Alternatives
-- Other permitted public jobs APIs
+Adzuna was initially selected because it was recommended
+in the assessment and provided structured job search data.
+
+### Problem
+
+Adzuna account approval remained pending during development.
+Waiting for approval risked delaying the core implementation
+and required live sample runs.
+
+### Revised Decision
+
+Use JSearch by OpenWeb Ninja as the primary jobs data provider.
+
+Retain provider-independent JobPosting schemas so that
+additional providers can be integrated later.
+
+### Alternatives Considered
+
+- Continue waiting for Adzuna approval
+- JSearch
+- Jooble
 - Multiple jobs data providers
 
 ### Rationale
-Adzuna provides structured job search data and is recommended
-in the assessment.
 
-Starting with one provider reduces integration complexity.
+- Working API access without waiting for Adzuna approval.
+- Validated job search coverage for India and the United States.
+- Availability of job descriptions, employer names,
+  posting dates and source URLs.
+- Cursor-based pagination.
+- Free-tier quota sufficient for controlled development.
 
-The data collection layer should remain independent of the
-provider-specific response format.
+### Validation Results
 
-### Trade-offs
-- Geographical coverage may vary.
-- Salary information may be incomplete or estimated.
-- API quotas may constrain the number of retrieved postings.
-- A single provider cannot represent the entire labour market.
-
-
-### Decision
-
-Use Google Gemini through LangChain, with
-gemini-3.5-flash-lite as the initial model.
-
-The model is configurable through environment variables.
-
-### Validation
-
-The following smoke tests passed:
-
-- API authentication and model discovery
-- Basic text generation
-- Model-driven tool calling
-- Pydantic structured output
-
-Gemini 2.5 Flash was initially considered but was
-unavailable to new users, returning HTTP 404.
-
-The jobs tool used during validation was mocked.
-Live jobs API integration remains pending.
-
-### Rationale
-The workflow requires reliable structured extraction,
-tool calling and interpretation of unstructured job descriptions.
-
-The model interface should remain provider-independent
-where practical.
+- Bangalore search: HTTP 200, 10 postings.
+- Austin search: HTTP 200, 10 postings.
+- Pagination test: 10 postings on the first page and
+  7 on the second page.
+- No overlapping posting IDs in the pagination test.
+- Posting normalisation completed successfully.
 
 ### Trade-offs
-- External API dependency.
-- Usage costs and rate limits.
-- Model-specific differences in structured output reliability.
+
+- Free-tier limit of 200 requests per month.
+- Search results may contain geographically irrelevant jobs.
+- Structured salary fields were missing in all 20 postings
+  examined during initial connectivity tests.
+- Compensation extraction may require analysing job titles
+  and descriptions.
+- Retrieved postings represent a market sample rather than
+  the total number of open vacancies.
+
+### Implementation
+
+Use the JSearch search-v2 endpoint with API-key
+authentication and cursor-based pagination.
+
+Separate the provider-specific HTTP client from the
+LangChain tool and downstream analysis components.
+
 
 
 ## ADR-005: Human-in-the-Loop and Checkpointing
@@ -471,6 +477,46 @@ grounding, structured output and failure recovery.
 - Live API tests are affected by changing market data.
 - Model outputs may vary between executions.
 - Evaluation datasets require maintenance.
+
+
+## ADR-016: Jobs API Budget Management
+
+Status: Accepted
+
+### Context
+
+The JSearch Basic plan provides 200 requests per month
+with a hard quota limit and an hourly rate limit of 1,000.
+
+Repeated development tests, pagination and search expansion
+can consume the available quota unnecessarily.
+
+### Decision
+
+- Limit jobs API calls to 10 per agent run.
+- Initially request one page per API call.
+- Track API requests across pagination and search expansion.
+- Stop collection when the target or request budget is reached.
+- Use saved responses and mock fixtures for repeatable tests.
+- Continue analysis with partial data when the budget is exhausted.
+
+### Rationale
+
+A bounded request budget improves execution predictability,
+reduces unnecessary API usage and preserves capacity for
+sample runs, demonstrations and live interviews.
+
+### Trade-offs
+
+- The target of 100 postings may not always be achievable.
+- Niche roles may produce limited evidence.
+- Search expansion competes with pagination for the same budget.
+
+### Implementation Status
+
+Configuration limits are defined.
+Runtime budget enforcement is pending.
+
 
 
 ## Open Decisions

@@ -1,0 +1,73 @@
+
+from typing import Annotated, Literal, TypedDict
+from operator import add
+
+from src.schemas import (
+    HiringRequest,
+    ClarificationExchange,
+    SearchPlan,
+    JobPosting,
+)
+
+
+class AgentState(TypedDict, total=False):
+    """Shared state for the Talent Market Scout workflow."""
+
+    # Original user input
+    raw_request: str
+    request: HiringRequest
+
+    # Clarification
+    needs_clarification: bool
+    clarification_reason: str
+    questions: list[str]
+    clarification_rounds: int
+
+    clarification_history: Annotated[
+        list[ClarificationExchange], add
+    ]
+
+    # Search planning
+    search_plan: SearchPlan
+    search_retry_count: int
+
+    # Data collection
+    postings: list[JobPosting]
+    relevant_postings: list[JobPosting]
+
+    # Execution notes
+    assumptions: Annotated[list[str], add]
+    warnings: Annotated[list[str], add]
+    errors: Annotated[list[str], add]
+
+    # Execution status
+    status: Literal[
+        "processing",
+        "awaiting_clarification",
+        "completed",
+        "failed",
+    ]
+
+
+def create_initial_state(raw_request: str) -> AgentState:
+    """Create the initial state for a new agent execution."""
+
+    if not raw_request.strip():
+        raise ValueError("Hiring request cannot be empty")
+
+    return AgentState(
+        raw_request=raw_request.strip(),
+        request=HiringRequest(),
+        needs_clarification=False,
+        clarification_reason="",
+        questions=[],
+        clarification_rounds=0,
+        clarification_history=[],
+        search_retry_count=0,
+        postings=[],
+        relevant_postings=[],
+        assumptions=[],
+        warnings=[],
+        errors=[],
+        status="processing",
+    )

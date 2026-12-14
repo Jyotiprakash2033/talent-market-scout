@@ -1,50 +1,113 @@
 
-import os
-
 import httpx
-from dotenv import load_dotenv
 
-load_dotenv()
+from src.config import get_settings
 
-app_id = os.getenv("ADZUNA_APP_ID")
-app_key = os.getenv("ADZUNA_APP_KEY")
 
-if not app_id or not app_key:
-    raise ValueError("Adzuna credentials are missing from .env")
+def main():
+    settings = get_settings()
 
-url = "https://api.adzuna.com/v1/api/jobs/in/search/1"
+    if (
+        not settings.jsearch_api_key
+        or not settings.jsearch_api_key.get_secret_value().strip()
+    ):
+        raise ValueError("JSEARCH_API_KEY is missing")
 
-params = {
-    "app_id": app_id,
-    "app_key": app_key,
-    "results_per_page": 5,
-    "what": "Data Analyst",
-    "where": "Bangalore",
-}
+    url = (
+        settings.jsearch_base_url.rstrip("/")
+        + "/search-v2"
+    )
 
-try:
-    response = httpx.get(url, params=params, timeout=30)
+    headers = {
+        "x-api-key": (
+            settings.jsearch_api_key.get_secret_value()
+        ),
+        "Accept": "application/json",
+    }
 
-    if response.status_code != 200:
-        print(f"API request failed: HTTP {response.status_code}")
-        raise SystemExit(1)
+    searches = [
+        ("Data Analyst jobs in Bangalore", "in"),
+        ("Software Engineer jobs in Austin, Texas", "us"),
+    ]
 
-    data = response.json()
-    postings = data.get("results", [])
+    with httpx.Client(
+        timeout=settings.request_timeout
+    ) as client:
 
-    print("Adzuna API connected successfully")
-    print("Reported matching jobs:", data.get("count", 0))
-    print("Retrieved postings:", len(postings))
+        for query, country in searches:
+            print("\n" + "=" * 50)
+            print("Query:", query)
 
-    for job in postings:
-        print("\nTitle:", job.get("title"))
-        print("Company:", job.get("company", {}).get("display_name"))
-        print("Location:", job.get("location", {}).get("display_name"))
-        print("Minimum salary:", job.get("salary_min"))
-        print("Maximum salary:", job.get("salary_max"))
-        print("Salary predicted:", job.get("salary_is_predicted"))
-        print("Posted:", job.get("created"))
+            params = {
+                "query": query,
+                "country": country,
+                "language": "en",
+                "num_pages": 1,
+            }
 
-except httpx.RequestError as error:
-    print("Connection failed:", type(error).__name__)
-    raise SystemExit(1)
+            try:
+                response = client.get(
+                    url,
+                    headers=headers,
+                    params=params,
+                )
+
+                print("HTTP status:", response.status_code)
+
+                response.raise_for_status()
+
+                payload = response.json()
+
+                if payload.get("status") != "OK":
+                    print("Unexpected API response status")
+                    continue
+
+                data = payload.get("data", {})
+                jobs = data.get("jobs", [])
+
+                print("Postings retrieved:", len(jobs))
+                print("Data fields:", list(data.keys()))
+
+                salary_count = sum(
+                    any(
+                        job.get(field) is not None
+                        for field in (
+                            "job_min_salary",
+                            "job_max_salary",
+                            "job_salary",
+                            "job_salary_string",
+                        )
+                    )
+                    for job in jobs
+                )
+
+                print(
+                    "Postings with salary fields:",
+                    salary_count,
+                )
+
+                for job in jobs[:3]:
+                    print("\nTitle:", job.get("job_title"))
+                    print("Employer:", job.get("employer_name"))
+                    print("Location:", job.get("job_location"))
+                    print("Salary:", job.get("job_salary"))
+                    print("Minimum:", job.get("job_min_salary"))
+                    print("Maximum:", job.get("job_max_salary"))
+                    print("Period:", job.get("job_salary_period"))
+                    print("Posted:", job.get("job_posted_at"))
+
+            except httpx.HTTPStatusError as error:
+                print(
+                    "API error:",
+                    error.response.status_code,
+                )
+
+            except httpx.RequestError as error:
+                print("Connection error:", type(error).__name__)
+
+            except ValueError:
+                print("Invalid JSON response")
+
+
+if __name__ == "__main__":
+    main()
