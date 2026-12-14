@@ -1,0 +1,4400 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-14T08:52:18.693532Z",
+  "hiring_request": {
+    "role": "Software Engineer",
+    "location": "Austin, Texas",
+    "country_code": "us",
+    "seniority": "Senior",
+    "work_mode": "any",
+    "currency": "USD",
+    "additional_details": null
+  },
+  "brief_summary": "The collected sample for Senior Software Engineer in Austin, Texas contains 50 relevant postings across 45 identifiable employers. The leading observed technical requirements include Java, Python, Kubernetes. Comparable compensation evidence is available in USD, with low overall report confidence.",
+  "market_insights": [
+    {
+      "category": "demand",
+      "title": "Observed hiring demand",
+      "finding": "The collected sample contains 50 relevant job postings across 45 identifiable employers. These figures represent observed demand within the sample.",
+      "confidence": "Medium",
+      "evidence_count": 50,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "1s_wLFKK0sWZ32byAAAAAA==",
+        "39JK82RgvPhx_-caAAAAAA==",
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "4pYpy6kztbV0n2wjAAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "9PE_USJwE1XjmkzJAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "C2WNWFJF_tD6KryTAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "H2wyWbM4G4jJwRUZAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "OkwSiMVzVrSAWDGGAAAAAA==",
+        "PVTLA84Pv2BlBDw0AAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "Sl6e7mOrIWPb1S0wAAAAAA==",
+        "Tsb8BRfLCNNj5rakAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "VjMab-y0YigYgcHoAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "aySDhyhFge9IsPgyAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "d7V08ZYLP_RgHcTnAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "gbARYhxI210HAPmdAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA==",
+        "kMmV8VgGyZ7LpkmhAAAAAA==",
+        "lTPrHN4sHYXfnh_ZAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "ogzD3e5PyCZSMB1FAAAAAA==",
+        "qetuU68a6a568Tl4AAAAAA==",
+        "s4TAXf3ezW4irZ_PAAAAAA==",
+        "swke7bN2EnnUeabIAAAAAA==",
+        "tcupmoK6jSWAEli4AAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA==",
+        "wajcpZeNJaROONqIAAAAAA==",
+        "wk087CGmtt3G9LwsAAAAAA==",
+        "y4n49zxo0iErncVwAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    },
+    {
+      "category": "demand",
+      "title": "Recent hiring activity",
+      "finding": "17 postings were published within the last seven days. Valid posting dates were available for 56.00% of relevant postings.",
+      "confidence": "Medium",
+      "evidence_count": 17,
+      "evidence_ids": [
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "9PE_USJwE1XjmkzJAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "H2wyWbM4G4jJwRUZAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "Sl6e7mOrIWPb1S0wAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA==",
+        "lTPrHN4sHYXfnh_ZAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "ogzD3e5PyCZSMB1FAAAAAA==",
+        "y4n49zxo0iErncVwAAAAAA=="
+      ]
+    },
+    {
+      "category": "demand",
+      "title": "Observed hiring employers",
+      "finding": "Employers with the highest observed posting counts include Apple, Inc. (2), Hypori (2), PayPal (2). Counts reflect the collected sample.",
+      "confidence": "Medium",
+      "evidence_count": 6,
+      "evidence_ids": [
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA=="
+      ]
+    },
+    {
+      "category": "compensation",
+      "title": "Advertised compensation (USD)",
+      "finding": "The median annualised salary midpoint is USD 222,252.5. The middle 50% ranges from 194,821.25 to 249,683.75 USD annually, based on 2 comparable salary observations. Overall employer-disclosed salary coverage is 4.00%.",
+      "confidence": "Low",
+      "evidence_count": 2,
+      "evidence_ids": [
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Technical skill: Java",
+      "finding": "Java appears in 19 of 50 successfully analysed postings (38.00%).",
+      "confidence": "Medium",
+      "evidence_count": 19,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "Tsb8BRfLCNNj5rakAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Technical skill: Python",
+      "finding": "Python appears in 16 of 50 successfully analysed postings (32.00%).",
+      "confidence": "Medium",
+      "evidence_count": 16,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "1s_wLFKK0sWZ32byAAAAAA==",
+        "39JK82RgvPhx_-caAAAAAA==",
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "d7V08ZYLP_RgHcTnAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Technical skill: Kubernetes",
+      "finding": "Kubernetes appears in 15 of 50 successfully analysed postings (30.00%).",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "evidence_ids": [
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "gbARYhxI210HAPmdAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA==",
+        "s4TAXf3ezW4irZ_PAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Technical skill: TypeScript",
+      "finding": "TypeScript appears in 15 of 50 successfully analysed postings (30.00%).",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "evidence_ids": [
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9PE_USJwE1XjmkzJAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "Sl6e7mOrIWPb1S0wAAAAAA==",
+        "VjMab-y0YigYgcHoAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "d7V08ZYLP_RgHcTnAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "kMmV8VgGyZ7LpkmhAAAAAA==",
+        "s4TAXf3ezW4irZ_PAAAAAA==",
+        "wajcpZeNJaROONqIAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Technical skill: AWS",
+      "finding": "AWS appears in 14 of 50 successfully analysed postings (28.00%).",
+      "confidence": "Medium",
+      "evidence_count": 14,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "C2WNWFJF_tD6KryTAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "Tsb8BRfLCNNj5rakAAAAAA==",
+        "VjMab-y0YigYgcHoAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "gbARYhxI210HAPmdAAAAAA==",
+        "ogzD3e5PyCZSMB1FAAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Non-technical skill: Mentoring",
+      "finding": "Mentoring appears in 15 of 50 successfully analysed postings (30.00%).",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "evidence_ids": [
+        "1s_wLFKK0sWZ32byAAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "kMmV8VgGyZ7LpkmhAAAAAA==",
+        "lTPrHN4sHYXfnh_ZAAAAAA==",
+        "tcupmoK6jSWAEli4AAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Non-technical skill: Communication",
+      "finding": "Communication appears in 14 of 50 successfully analysed postings (28.00%).",
+      "confidence": "Medium",
+      "evidence_count": 14,
+      "evidence_ids": [
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "swke7bN2EnnUeabIAAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA==",
+        "y4n49zxo0iErncVwAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "title": "Non-technical skill: Collaboration",
+      "finding": "Collaboration appears in 12 of 50 successfully analysed postings (24.00%).",
+      "confidence": "Medium",
+      "evidence_count": 12,
+      "evidence_ids": [
+        "39JK82RgvPhx_-caAAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "aySDhyhFge9IsPgyAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    }
+  ],
+  "hiring_recommendations": [
+    {
+      "category": "job_title",
+      "recommendation": "Use 'Senior Software Engineer' as the primary advertised job title. Consider relevant market title variants as additional search keywords.",
+      "rationale": "Observed titles include Chief Software Engineer, Database Architecture | Austin, TX, USA, Remote Senior Software Engineer, Distributed Systems (Python/Java), Senior .Net Software Engineer. Keep the advertised responsibilities aligned with the original hiring request.",
+      "confidence": "Medium",
+      "evidence_count": 50,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "1s_wLFKK0sWZ32byAAAAAA==",
+        "39JK82RgvPhx_-caAAAAAA==",
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "4pYpy6kztbV0n2wjAAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "9PE_USJwE1XjmkzJAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "C2WNWFJF_tD6KryTAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "H2wyWbM4G4jJwRUZAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "OkwSiMVzVrSAWDGGAAAAAA==",
+        "PVTLA84Pv2BlBDw0AAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "Sl6e7mOrIWPb1S0wAAAAAA==",
+        "Tsb8BRfLCNNj5rakAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "VjMab-y0YigYgcHoAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "apkjun_uQYPS76fCAAAAAA==",
+        "aySDhyhFge9IsPgyAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "d7V08ZYLP_RgHcTnAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "gbARYhxI210HAPmdAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA==",
+        "kMmV8VgGyZ7LpkmhAAAAAA==",
+        "lTPrHN4sHYXfnh_ZAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "ogzD3e5PyCZSMB1FAAAAAA==",
+        "qetuU68a6a568Tl4AAAAAA==",
+        "s4TAXf3ezW4irZ_PAAAAAA==",
+        "swke7bN2EnnUeabIAAAAAA==",
+        "tcupmoK6jSWAEli4AAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA==",
+        "wajcpZeNJaROONqIAAAAAA==",
+        "wk087CGmtt3G9LwsAAAAAA==",
+        "y4n49zxo0iErncVwAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    },
+    {
+      "category": "compensation",
+      "recommendation": "Treat available salary observations as preliminary evidence. Obtain additional comparable disclosures before setting a hiring budget.",
+      "rationale": "Only 2 comparable USD salary observations were available. Evidence confidence is insufficient for a reliable salary recommendation.",
+      "confidence": "Low",
+      "evidence_count": 2,
+      "evidence_ids": [
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA=="
+      ]
+    },
+    {
+      "category": "skills",
+      "recommendation": "Consider prioritising Java, Python, Kubernetes, TypeScript, AWS when defining and reviewing the job requirements. Distinguish essential skills from desirable skills.",
+      "rationale": "These are among the most frequently observed skills across 50 successfully analysed postings. Market frequency alone does not establish that a skill is essential.",
+      "confidence": "High",
+      "evidence_count": 38,
+      "evidence_ids": [
+        "0zBOKNcZ6lsMm617AAAAAA==",
+        "1s_wLFKK0sWZ32byAAAAAA==",
+        "39JK82RgvPhx_-caAAAAAA==",
+        "3C1yn_hi-XE8gRI2AAAAAA==",
+        "5KDNsokZ4jABTty6AAAAAA==",
+        "5TjbdAgqs_RW1Td_AAAAAA==",
+        "8ht_S-GK7LDulW-_AAAAAA==",
+        "9OvsJhe6_kihdjiMAAAAAA==",
+        "9PE_USJwE1XjmkzJAAAAAA==",
+        "AOQpo299YuwKPnJEAAAAAA==",
+        "C2WNWFJF_tD6KryTAAAAAA==",
+        "DHen0QbQjnplywbmAAAAAA==",
+        "E54g4siXEOpdJCZSAAAAAA==",
+        "GAYnLDoMJ7Eq93FyAAAAAA==",
+        "MMXxN-Kmt9pTv9NWAAAAAA==",
+        "Npq3VVsE4yj9jjn7AAAAAA==",
+        "QGiycnG5fkuJuF-jAAAAAA==",
+        "Sf2FytZGQBNcbYhuAAAAAA==",
+        "Sl6e7mOrIWPb1S0wAAAAAA==",
+        "Tsb8BRfLCNNj5rakAAAAAA==",
+        "VMhSN4NWWLX5EB-nAAAAAA==",
+        "VjMab-y0YigYgcHoAAAAAA==",
+        "WmHClzc8r4pa-BXtAAAAAA==",
+        "aDJ5DA6LsogDX9paAAAAAA==",
+        "d5RumhR4vlPPjEfKAAAAAA==",
+        "d7V08ZYLP_RgHcTnAAAAAA==",
+        "e2fyP1KRaXCpe9yFAAAAAA==",
+        "f7028iPi5-pfsSoyAAAAAA==",
+        "fZ7DjkjAoVq5pODpAAAAAA==",
+        "gbARYhxI210HAPmdAAAAAA==",
+        "j2AV0oyzAaOnT7lYAAAAAA==",
+        "kMmV8VgGyZ7LpkmhAAAAAA==",
+        "m7Hm3hrXEpHLm6pzAAAAAA==",
+        "ogzD3e5PyCZSMB1FAAAAAA==",
+        "s4TAXf3ezW4irZ_PAAAAAA==",
+        "vdZYAvg9zIBKSJOSAAAAAA==",
+        "wajcpZeNJaROONqIAAAAAA==",
+        "ygS4MgNb6YkGxEAcAAAAAA=="
+      ]
+    }
+  ],
+  "hiring_outlook": {
+    "classification": "Hard to fill",
+    "reason": "The sample contains 50 relevant postings across 45 identifiable employers, with 60.71% of dated postings published within seven days. This suggests substantial observed employer competition, although actual candidate scarcity is unknown.",
+    "confidence": "Medium",
+    "limitations": [
+      "Job postings measure observed employer demand rather than available candidate supply.",
+      "Actual hiring difficulty, applicant quality and time-to-hire are not directly measured.",
+      "The outlook uses heuristic competition thresholds rather than a calibrated labour market prediction model."
+    ]
+  },
+  "market_analysis": {
+    "demand": {
+      "total_relevant_postings": 50,
+      "unique_employers": 45,
+      "postings_with_employer": 50,
+      "employer_coverage_pct": 100.0,
+      "top_employers": [
+        {
+          "employer": "Apple, Inc.",
+          "posting_count": 2
+        },
+        {
+          "employer": "Hypori",
+          "posting_count": 2
+        },
+        {
+          "employer": "PayPal",
+          "posting_count": 2
+        },
+        {
+          "employer": "Procore",
+          "posting_count": 2
+        },
+        {
+          "employer": "Visa",
+          "posting_count": 2
+        },
+        {
+          "employer": "2K Games, Inc.",
+          "posting_count": 1
+        },
+        {
+          "employer": "Advanced Micro Devices, Inc",
+          "posting_count": 1
+        },
+        {
+          "employer": "Amazon.com Inc",
+          "posting_count": 1
+        },
+        {
+          "employer": "Apple",
+          "posting_count": 1
+        },
+        {
+          "employer": "Apptronik",
+          "posting_count": 1
+        }
+      ],
+      "common_titles": [
+        {
+          "title": "Chief Software Engineer, Database Architecture | Austin, TX, USA",
+          "posting_count": 1
+        },
+        {
+          "title": "Remote Senior Software Engineer, Distributed Systems (Python/Java)",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior .Net Software Engineer",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior AI and ML HPC Cluster Engineer",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Backend Software Engineer- GM Energy",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Engineer, Full Stack",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Full Stack Developer",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Full Stack Web Engineer at Trend Micro Austin, TX",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Full-Stack Engineer, Digital Finance Platforms",
+          "posting_count": 1
+        },
+        {
+          "title": "Senior Full-Stack Engineer, Greenfield IT Service Platform",
+          "posting_count": 1
+        }
+      ],
+      "postings_last_7_days": 17,
+      "postings_last_30_days": 28,
+      "postings_with_date": 28,
+      "posting_date_coverage_pct": 56.0,
+      "analysis_timestamp": "2026-12-14T08:52:18.693532Z"
+    },
+    "compensation": {
+      "total_relevant_postings": 50,
+      "postings_with_disclosed_salary": 2,
+      "disclosure_rate_pct": 4.0,
+      "valid_salary_observations": 2,
+      "estimated_salary_observations": 0,
+      "unverified_salary_observations": 0,
+      "statistics": [
+        {
+          "currency": "USD",
+          "sample_size": 2,
+          "minimum": 167390.0,
+          "maximum": 277115.0,
+          "median": 222252.5,
+          "percentile_25": 194821.25,
+          "percentile_75": 249683.75
+        }
+      ],
+      "observations": [
+        {
+          "posting_id": "WmHClzc8r4pa-BXtAAAAAA==",
+          "currency": "USD",
+          "annual_min": 140960.0,
+          "annual_max": 193820.0,
+          "annual_midpoint": 167390.0,
+          "source": "description",
+          "estimated": false
+        },
+        {
+          "posting_id": "aDJ5DA6LsogDX9paAAAAAA==",
+          "currency": "USD",
+          "annual_min": 233360.0,
+          "annual_max": 320870.0,
+          "annual_midpoint": 277115.0,
+          "source": "description",
+          "estimated": false
+        }
+      ],
+      "limitations": [
+        "Salary disclosure is limited; compensation findings may not represent the wider market.",
+        "Some salary groups contain fewer than five comparable observations.",
+        "Salary ranges are represented by their midpoints.",
+        "One-sided salary ranges are excluded from midpoint statistics.",
+        "Annualisation assumes 2080 hours, 260 working days or 52 weeks per year where applicable."
+      ]
+    },
+    "skills": {
+      "total_relevant_postings": 50,
+      "analysed_postings": 50,
+      "extraction_coverage_pct": 100.0,
+      "postings_with_skills": 50,
+      "unique_technical_skills": 274,
+      "unique_non_technical_skills": 79,
+      "technical_skills": [
+        {
+          "skill": "Java",
+          "posting_count": 19,
+          "percentage": 38.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "DHen0QbQjnplywbmAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "e2fyP1KRaXCpe9yFAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Python",
+          "posting_count": 16,
+          "percentage": 32.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "39JK82RgvPhx_-caAAAAAA==",
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "d7V08ZYLP_RgHcTnAAAAAA==",
+            "e2fyP1KRaXCpe9yFAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Kubernetes",
+          "posting_count": 15,
+          "percentage": 30.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "TypeScript",
+          "posting_count": 15,
+          "percentage": 30.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9PE_USJwE1XjmkzJAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "Sl6e7mOrIWPb1S0wAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "d7V08ZYLP_RgHcTnAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "kMmV8VgGyZ7LpkmhAAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA==",
+            "wajcpZeNJaROONqIAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "AWS",
+          "posting_count": 14,
+          "percentage": 28.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Go",
+          "posting_count": 13,
+          "percentage": 26.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "4pYpy6kztbV0n2wjAAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "d7V08ZYLP_RgHcTnAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA=="
+          ]
+        },
+        {
+          "skill": "React",
+          "posting_count": 13,
+          "percentage": 26.0,
+          "evidence_ids": [
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9PE_USJwE1XjmkzJAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "kMmV8VgGyZ7LpkmhAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "CI/CD",
+          "posting_count": 10,
+          "percentage": 20.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "aySDhyhFge9IsPgyAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "posting_count": 8,
+          "percentage": 16.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "DHen0QbQjnplywbmAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "C#",
+          "posting_count": 7,
+          "percentage": 14.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "H2wyWbM4G4jJwRUZAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "wajcpZeNJaROONqIAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "C++",
+          "posting_count": 7,
+          "percentage": 14.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "OkwSiMVzVrSAWDGGAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "aySDhyhFge9IsPgyAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GraphQL",
+          "posting_count": 7,
+          "percentage": 14.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "apkjun_uQYPS76fCAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microsoft Azure",
+          "posting_count": 7,
+          "percentage": 14.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Docker",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Git",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Google Cloud Platform",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "DHen0QbQjnplywbmAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Kafka",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "PostgreSQL",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "Sl6e7mOrIWPb1S0wAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Terraform",
+          "posting_count": 6,
+          "percentage": 12.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "4pYpy6kztbV0n2wjAAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA==",
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": ".NET",
+          "posting_count": 5,
+          "percentage": 10.0,
+          "evidence_ids": [
+            "H2wyWbM4G4jJwRUZAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "wajcpZeNJaROONqIAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MongoDB",
+          "posting_count": 5,
+          "percentage": 10.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GitHub Actions",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Grafana",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Kotlin",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microsoft SQL Server",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "H2wyWbM4G4jJwRUZAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Next.js",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "Sl6e7mOrIWPb1S0wAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Node.js",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SQL",
+          "posting_count": 4,
+          "percentage": 8.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Angular",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "wajcpZeNJaROONqIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Bash",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA=="
+          ]
+        },
+        {
+          "skill": "EKS",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "gRPC",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Jenkins",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Lambda",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microservices",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MySQL",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Oracle",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "PowerShell",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "39JK82RgvPhx_-caAAAAAA==",
+            "Tsb8BRfLCNNj5rakAAAAAA=="
+          ]
+        },
+        {
+          "skill": "PyTorch",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Redis",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "S3",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Software Engineering",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "OkwSiMVzVrSAWDGGAAAAAA==",
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Splunk",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Spring Boot",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Ansible",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Artificial Intelligence (AI)",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA==",
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Bitbucket",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA==",
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "CloudFront",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "CloudWatch",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "VjMab-y0YigYgcHoAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Data Management",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "DataDog",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "DevOps",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "DynamoDB",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Elasticsearch",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Entity Framework",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "iOS",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA==",
+            "kMmV8VgGyZ7LpkmhAAAAAA=="
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "d7V08ZYLP_RgHcTnAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MPI",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "NCCL",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Prometheus",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RabbitMQ",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RDMA",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RDS",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "REST",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Ruby on Rails",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Rust",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Software Administration",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Systems Scalability",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "TensorFlow",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Vercel",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA==",
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": ".NET Core",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ADO",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Aerospike",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Agile",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Amazon ECS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Amazon Web Services (AWS)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Android",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Android SDK",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Android Views",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Apache Camel",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Apache Kafka",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Apex",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "APIs",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Appium",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Argo Workflows",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ArgoCD",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA=="
+          ]
+        },
+        {
+          "skill": "ASP.NET Core",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Astro",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Aurora",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Automated Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Avalonia",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "AWS CDK",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "f7028iPi5-pfsSoyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "AWS SAM",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Bamboo",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Batch classes",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "BigQuery",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Btrfs",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Buildkite",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Cassandra",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "C2WNWFJF_tD6KryTAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Centos",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Charliecloud",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Chef",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "CI/CD tools",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Claude",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Claude Code",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ClickHouse",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "3C1yn_hi-XE8gRI2AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Cloud Storage",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Combine",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Comms Cloud on Core",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Computer Firmware",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Container-Based Orchestration",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Contentful",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Contentstack",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Context Engineering",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Continuous Integration",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Convex",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Copilot",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Core ML",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Crashlytics",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Cucumber",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "CUDA Programming",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Data Modeling",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Databricks",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "DB2",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Distributed Computing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ECS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ERP",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "y4n49zxo0iErncVwAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Event Hubs",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Ext4",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Fargate",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "f7028iPi5-pfsSoyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Force.com",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GA4",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GitHub",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GitHub Enterprise",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "9OvsJhe6_kihdjiMAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Go monorepo",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Google ADK",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Google Cloud",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Google Cloud Platform (GCP)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Google Search Console",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GPFS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "GROQ",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Hadoop",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5TjbdAgqs_RW1Td_AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Hardware Quality Assurance",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Harness.io",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Helm",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA=="
+          ]
+        },
+        {
+          "skill": "HTTP",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA=="
+          ]
+        },
+        {
+          "skill": "IAM",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VjMab-y0YigYgcHoAAAAAA=="
+          ]
+        },
+        {
+          "skill": "InfiniBand",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Integration Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "IPoIB",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "J2EE",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "JAX",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "JDBC",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Jetpack Compose",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Jira",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "JMS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "JSON",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "JUnit",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Kinesis",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LangChain",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LangGraph",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Lighting web components (LWC)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Linux",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Linux kernel",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LiteDB",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LLM APIs",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LLM-based automation",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "LSF",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Lustre",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Marketo",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Maven",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "MCP",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Memory Hardware",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Memory Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Metrics",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microservices Architecture",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microservices Architectures",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Microsoft Clarity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MLPerf",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Model Context Protocol",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MQTT",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "MS-SQL",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Mux",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "NATS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Netflix DGS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Network Access Control (NAC)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "NoSQL",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Npm",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "NVIDIA GPUs",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Object Oriented Development",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Object Oriented Software",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "OCI",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "OmniScript",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "OpenStack",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Order Management",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Parallel Programming",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "PBS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "PCI Express (PCI-E)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Perl",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Podman",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Puppet",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "QUIC",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RCCL",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Redux",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "m7Hm3hrXEpHLm6pzAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Remote Access",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Reporting Dashboards",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Research & Development (R&D)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RESTful",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RHEL",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ROCm",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ROS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ROS2",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RTDA",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "RxSwift",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Sales Cloud",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Salesforce",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Salesforce CPQ",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Salt",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Sanity CMS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scala",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5TjbdAgqs_RW1Td_AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scripting",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scrum",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Service Cloud",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SGLang",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Shifter",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Singularity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Slurm",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Snowflake",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SNS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Software Development",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Sonar",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Spring",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Spring Batch",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "SQL (Structured Query Language)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SQL Development",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SQLite",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SQS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Storyblok",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Supabase",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Swift",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Swift Concurrency",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "SwiftUI",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "System Validation",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "T-SQL",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "TanstackStart",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "f7028iPi5-pfsSoyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Temporal",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5TjbdAgqs_RW1Td_AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Test Plan/Schedule",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Trigger.dev",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Triggers",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Ubuntu",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "j2AV0oyzAaOnT7lYAAAAAA=="
+          ]
+        },
+        {
+          "skill": "UIKit",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Unit Test",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Unit Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Uv",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "fZ7DjkjAoVq5pODpAAAAAA=="
+          ]
+        },
+        {
+          "skill": "VB.NET",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Vert.x",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Visual Studio",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Visual Studio Code",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "VisualForce",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "vLLM",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Vlocity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "DHen0QbQjnplywbmAAAAAA=="
+          ]
+        },
+        {
+          "skill": "WebAPI",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "WebFlux",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "qetuU68a6a568Tl4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "WebMethods Integration Server",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "WebRTC",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sl6e7mOrIWPb1S0wAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Windows Forms",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "WPF",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "XCTest",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "XCUITest",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "XFS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "XML",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "wk087CGmtt3G9LwsAAAAAA=="
+          ]
+        },
+        {
+          "skill": "xUnit",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "ZFS",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        }
+      ],
+      "non_technical_skills": [
+        {
+          "skill": "Mentoring",
+          "posting_count": 15,
+          "percentage": 30.0,
+          "evidence_ids": [
+            "1s_wLFKK0sWZ32byAAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "GAYnLDoMJ7Eq93FyAAAAAA==",
+            "MMXxN-Kmt9pTv9NWAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "apkjun_uQYPS76fCAAAAAA==",
+            "f7028iPi5-pfsSoyAAAAAA==",
+            "kMmV8VgGyZ7LpkmhAAAAAA==",
+            "lTPrHN4sHYXfnh_ZAAAAAA==",
+            "tcupmoK6jSWAEli4AAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Communication",
+          "posting_count": 14,
+          "percentage": 28.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "8ht_S-GK7LDulW-_AAAAAA==",
+            "9OvsJhe6_kihdjiMAAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "Sf2FytZGQBNcbYhuAAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "swke7bN2EnnUeabIAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA==",
+            "y4n49zxo0iErncVwAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Collaboration",
+          "posting_count": 12,
+          "percentage": 24.0,
+          "evidence_ids": [
+            "39JK82RgvPhx_-caAAAAAA==",
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "AOQpo299YuwKPnJEAAAAAA==",
+            "DHen0QbQjnplywbmAAAAAA==",
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "QGiycnG5fkuJuF-jAAAAAA==",
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "apkjun_uQYPS76fCAAAAAA==",
+            "aySDhyhFge9IsPgyAAAAAA==",
+            "fZ7DjkjAoVq5pODpAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "ygS4MgNb6YkGxEAcAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Problem Solving",
+          "posting_count": 10,
+          "percentage": 20.0,
+          "evidence_ids": [
+            "5KDNsokZ4jABTty6AAAAAA==",
+            "5TjbdAgqs_RW1Td_AAAAAA==",
+            "H2wyWbM4G4jJwRUZAAAAAA==",
+            "PVTLA84Pv2BlBDw0AAAAAA==",
+            "gbARYhxI210HAPmdAAAAAA==",
+            "m7Hm3hrXEpHLm6pzAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "swke7bN2EnnUeabIAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA==",
+            "y4n49zxo0iErncVwAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Collaborative",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA==",
+            "aDJ5DA6LsogDX9paAAAAAA==",
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Curiosity",
+          "posting_count": 3,
+          "percentage": 6.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "WmHClzc8r4pa-BXtAAAAAA==",
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Analysis Skills",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Analytical Thinking",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA==",
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Code Review",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "VMhSN4NWWLX5EB-nAAAAAA==",
+            "apkjun_uQYPS76fCAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Debugging Skills",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Mentorship",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "H2wyWbM4G4jJwRUZAAAAAA==",
+            "PVTLA84Pv2BlBDw0AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Passion",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA==",
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scrum Project Management and Software Development",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA==",
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Technical Leadership",
+          "posting_count": 2,
+          "percentage": 4.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA==",
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Advanced Debugging Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Agile Methodologies",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Agile Programming Methodologies",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Analytical And Problem-Solving Capability",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Automation",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Best Practices",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Builder'S Mentality",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Coaching",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "GAYnLDoMJ7Eq93FyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Collaborate Cross-Functionally",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "swke7bN2EnnUeabIAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Collaboratively",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Comfort With Ownership",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "s4TAXf3ezW4irZ_PAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Comfortable With Ambiguity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Continuous Learning",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Creativity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Critical Thinking",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "5TjbdAgqs_RW1Td_AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Cross-Functional",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Customer Relations",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Customer-Focus",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "WmHClzc8r4pa-BXtAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Customer-Focused",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Data Quality",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Detail-Oriented",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Diversity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Documentation",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "tcupmoK6jSWAEli4AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Drive",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "WmHClzc8r4pa-BXtAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Executive-Level Communication And Influence",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aDJ5DA6LsogDX9paAAAAAA=="
+          ]
+        },
+        {
+          "skill": "High Agency",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Humility",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Identify Issues",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Integrity",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aySDhyhFge9IsPgyAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Interpersonal",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aDJ5DA6LsogDX9paAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Interpersonal Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Sf2FytZGQBNcbYhuAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Leadership",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aDJ5DA6LsogDX9paAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Managing Multiple Priorities",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Mentor Other Engineers",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "QGiycnG5fkuJuF-jAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Organizational Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "aDJ5DA6LsogDX9paAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Organized",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Passion For Programming And Automation",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Performance Testing",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Performance Tuning/Optimization",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Problem-Solving Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "WmHClzc8r4pa-BXtAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Product Design",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Product Sense",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Production Systems",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Professional Development",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "d5RumhR4vlPPjEfKAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Quality Management",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Relational Databases (RDBMS)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Release Management/Engineering",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Reliability Engineering",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "vdZYAvg9zIBKSJOSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "REST (Representational State Transfer)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scalable System Development",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Scripting (Scripting Languages)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Self-Directed",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "AOQpo299YuwKPnJEAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Software Development Lifecycle (SDLC)",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Spring Framework",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Stakeholder Feedback",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Streaming Technology",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Systems Maintenance",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Systems Reliability",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Team Player",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "OkwSiMVzVrSAWDGGAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Troubleshooting",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "ogzD3e5PyCZSMB1FAAAAAA=="
+          ]
+        },
+        {
+          "skill": "User Empathy",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Npq3VVsE4yj9jjn7AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Verbal And Written Communication Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "Tsb8BRfLCNNj5rakAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Windows PowerShell",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "0zBOKNcZ6lsMm617AAAAAA=="
+          ]
+        },
+        {
+          "skill": "Written Communication",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "E54g4siXEOpdJCZSAAAAAA=="
+          ]
+        },
+        {
+          "skill": "Written Communication Skills",
+          "posting_count": 1,
+          "percentage": 2.0,
+          "evidence_ids": [
+            "4pYpy6kztbV0n2wjAAAAAA=="
+          ]
+        }
+      ],
+      "limitations": [
+        "Skill percentages use successfully analysed postings as their denominator.",
+        "Skill frequencies represent observed job requirements, not candidate skill availability.",
+        "Skill extraction quality depends on the model and available job description text.",
+        "Known skills use canonical names and categories; unknown skills use the observed category majority.",
+        "Resolved 6 skills appearing in both technical and non-technical extraction categories."
+      ]
+    },
+    "confidence": {
+      "demand": {
+        "level": "Medium",
+        "evidence_count": 50,
+        "coverage_pct": 56.0,
+        "reason": "Demand and employer analysis: 50 supporting observations with 56.00% evidence coverage."
+      },
+      "compensation": [
+        {
+          "currency": "USD",
+          "assessment": {
+            "level": "Low",
+            "evidence_count": 2,
+            "coverage_pct": 4.0,
+            "reason": "USD compensation: 2 supporting observations with 4.00% evidence coverage."
+          }
+        }
+      ],
+      "skills": {
+        "level": "High",
+        "evidence_count": 50,
+        "coverage_pct": 100.0,
+        "reason": "Skill requirements analysis: 50 supporting observations with 100.00% evidence coverage."
+      },
+      "overall": {
+        "level": "Low",
+        "evidence_count": 50,
+        "coverage_pct": 4.0,
+        "reason": "Overall report confidence uses the weakest major evidence category. Missing compensation limits report completeness. Confidence is heuristic and does not measure candidate supply."
+      }
+    },
+    "limitations": [
+      "The analysis represents a sample of retrieved job postings, not the entire labour market.",
+      "Job postings measure observed employer demand, not candidate availability or actual time-to-hire.",
+      "Confidence levels are heuristic assessments of evidence coverage and sample size.",
+      "The search was broadened to improve evidence coverage. The accepted posting date window may exceed the original window.",
+      "Salary disclosure is limited; compensation findings may not represent the wider market.",
+      "Some salary groups contain fewer than five comparable observations.",
+      "Salary ranges are represented by their midpoints.",
+      "One-sided salary ranges are excluded from midpoint statistics.",
+      "Annualisation assumes 2080 hours, 260 working days or 52 weeks per year where applicable.",
+      "Skill percentages use successfully analysed postings as their denominator.",
+      "Skill frequencies represent observed job requirements, not candidate skill availability.",
+      "Skill extraction quality depends on the model and available job description text.",
+      "Known skills use canonical names and categories; unknown skills use the observed category majority.",
+      "Resolved 6 skills appearing in both technical and non-technical extraction categories."
+    ]
+  },
+  "run_notes": {
+    "original_request": "Engineer, Texas",
+    "clarification_history": [
+      {
+        "questions": [
+          "What job role are you looking to hire for?"
+        ],
+        "answers": "Senior Software Engineer in Austin, Texas, United States. Any work arrangement is acceptable. Use USD for compensation."
+      }
+    ],
+    "assumptions": [
+      "The location Austin, Texas maps to the United States (us).",
+      "Seniority is explicitly set to Senior across all queries.",
+      "Work mode is unrestricted, covering remote, hybrid, and on-site positions in Austin.",
+      "Expanded posting date window to 60 days."
+    ],
+    "search_history": [
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 30,
+        "retrieved": 10,
+        "within_date_filter": 10,
+        "new_unique_postings": 10,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 30,
+        "retrieved": 9,
+        "within_date_filter": 9,
+        "new_unique_postings": 9,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 30,
+        "retrieved": 7,
+        "within_date_filter": 7,
+        "new_unique_postings": 7,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 30,
+        "retrieved": 7,
+        "within_date_filter": 7,
+        "new_unique_postings": 7,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 60,
+        "retrieved": 8,
+        "within_date_filter": 8,
+        "new_unique_postings": 8,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Full Stack Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 60,
+        "retrieved": 10,
+        "within_date_filter": 10,
+        "new_unique_postings": 7,
+        "attempt": 1,
+        "status": "success"
+      },
+      {
+        "title": "Senior Software Engineer",
+        "location": "Austin, Texas",
+        "country_code": "us",
+        "days": 60,
+        "retrieved": 7,
+        "within_date_filter": 7,
+        "new_unique_postings": 7,
+        "attempt": 1,
+        "status": "success"
+      }
+    ],
+    "warnings": [
+      "Search selection attempt 1: model selected a query outside the search plan.",
+      "Search selection attempt 2: model selected a query outside the search plan.",
+      "Search selection attempt 3: model selected a query outside the search plan.",
+      "Search selection fallback used an approved query from the search plan.",
+      "Invalid pagination cursor was corrected.",
+      "Collected 33 unique postings against a target of 100.",
+      "Relevance batch 1: Structured output attempt 1 failed for 20 items (GoogleAPIError).",
+      "Only 29 relevant postings available; minimum target is 30.",
+      "Search selection attempt 1 failed (GoogleAPIError).",
+      "Collected 55 unique postings against a target of 100.",
+      "Rejected invalid salary evidence for posting Npq3VVsE4yj9jjn7AAAAAA==.",
+      "Rejected invalid salary evidence for posting ogzD3e5PyCZSMB1FAAAAAA==.",
+      "Rejected invalid salary evidence for posting QGiycnG5fkuJuF-jAAAAAA==.",
+      "Rejected invalid salary evidence for posting apkjun_uQYPS76fCAAAAAA==.",
+      "Rejected invalid salary evidence for posting VMhSN4NWWLX5EB-nAAAAAA==.",
+      "Rejected invalid salary evidence for posting fZ7DjkjAoVq5pODpAAAAAA==.",
+      "Rejected invalid salary evidence for posting Tsb8BRfLCNNj5rakAAAAAA==.",
+      "Rejected invalid salary evidence for posting Sl6e7mOrIWPb1S0wAAAAAA==.",
+      "Rejected invalid salary evidence for posting j2AV0oyzAaOnT7lYAAAAAA==.",
+      "Rejected invalid salary evidence for posting 8ht_S-GK7LDulW-_AAAAAA==.",
+      "Rejected invalid salary evidence for posting H2wyWbM4G4jJwRUZAAAAAA==.",
+      "Rejected invalid salary evidence for posting 9OvsJhe6_kihdjiMAAAAAA==.",
+      "Rejected invalid salary evidence for posting DHen0QbQjnplywbmAAAAAA==.",
+      "Rejected invalid salary evidence for posting kMmV8VgGyZ7LpkmhAAAAAA==.",
+      "Rejected invalid salary evidence for posting VjMab-y0YigYgcHoAAAAAA==.",
+      "Rejected invalid salary evidence for posting GAYnLDoMJ7Eq93FyAAAAAA==.",
+      "Rejected invalid salary evidence for posting C2WNWFJF_tD6KryTAAAAAA==.",
+      "Rejected invalid salary evidence for posting wk087CGmtt3G9LwsAAAAAA==."
+    ],
+    "errors": [],
+    "limitations": [
+      "The analysis represents a sample of retrieved job postings, not the entire labour market.",
+      "Job postings measure observed employer demand, not candidate availability or actual time-to-hire.",
+      "Confidence levels are heuristic assessments of evidence coverage and sample size.",
+      "The search was broadened to improve evidence coverage. The accepted posting date window may exceed the original window.",
+      "Salary disclosure is limited; compensation findings may not represent the wider market.",
+      "Some salary groups contain fewer than five comparable observations.",
+      "Salary ranges are represented by their midpoints.",
+      "One-sided salary ranges are excluded from midpoint statistics.",
+      "Annualisation assumes 2080 hours, 260 working days or 52 weeks per year where applicable.",
+      "Skill percentages use successfully analysed postings as their denominator.",
+      "Skill frequencies represent observed job requirements, not candidate skill availability.",
+      "Skill extraction quality depends on the model and available job description text.",
+      "Known skills use canonical names and categories; unknown skills use the observed category majority.",
+      "Resolved 6 skills appearing in both technical and non-technical extraction categories.",
+      "Job postings measure observed employer demand rather than available candidate supply.",
+      "Actual hiring difficulty, applicant quality and time-to-hire are not directly measured.",
+      "The outlook uses heuristic competition thresholds rather than a calibrated labour market prediction model."
+    ],
+    "total_collected_postings": 55,
+    "relevant_postings": 50,
+    "analysed_postings": 50,
+    "jobs_api_calls": 7,
+    "search_expansions": 1,
+    "llm_model": "gemini-3.5-flash-lite",
+    "jobs_provider": "jsearch"
+  },
+  "evidence": [
+    {
+      "posting_id": "AOQpo299YuwKPnJEAAAAAA==",
+      "title": "Senior Software Engineer, Developer Platform",
+      "company": "Chainguard",
+      "location": "Anywhere",
+      "source_url": "https://www.indeed.com/viewjob?jk=e437f0c27760e45c",
+      "created_at": "2026-12-10T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "Npq3VVsE4yj9jjn7AAAAAA==",
+      "title": "Senior Software Engineer – Frontend-Focused Full-Stack (Remote)",
+      "company": "Hypori",
+      "location": "Anywhere",
+      "source_url": "https://www.indeed.com/viewjob?jk=0d203b41dcdae258",
+      "created_at": "2026-12-10T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "ogzD3e5PyCZSMB1FAAAAAA==",
+      "title": "Senior Software Engineer (.NET C# and SQL)",
+      "company": "Fathom Management LLC",
+      "location": "Anywhere",
+      "source_url": "https://www.indeed.com/viewjob?jk=8ea1e6b7fd5e8eea",
+      "created_at": "2026-12-10T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "QGiycnG5fkuJuF-jAAAAAA==",
+      "title": "Senior Backend Software Engineer- GM Energy",
+      "company": "General Motors",
+      "location": "Austin, TX   (+2 others)",
+      "source_url": "https://search-careers.gm.com/en/jobs/jr-202623489/senior-backend-software-engineer-gm-energy/",
+      "created_at": "2026-11-20T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "apkjun_uQYPS76fCAAAAAA==",
+      "title": "Senior Software Engineer, iOS",
+      "company": "PayPal",
+      "location": "Austin, TX",
+      "source_url": "https://www.builtinaustin.com/job/senior-software-engineer-ios/13069848",
+      "created_at": "2026-12-09T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "vdZYAvg9zIBKSJOSAAAAAA==",
+      "title": "Senior Software Engineer - Platform Billing Experience",
+      "company": "Elastic",
+      "location": "Austin, TX",
+      "source_url": "https://www.careerbuilder.com/job-details/senior-software-engineer-platform-billing-experience-austin-tx--4e60bf59-8bf6-41c8-a61b-79aa4d709b89",
+      "created_at": "2026-12-07T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "VMhSN4NWWLX5EB-nAAAAAA==",
+      "title": "Sr Software Engineer - Android Austin, Texas, United States of America + 1 more Software Engineering Posted a day ago",
+      "company": "Venmo, LLC",
+      "location": "Austin, TX",
+      "source_url": "https://www.callings.ai/jobs/722cb198-9131-4bee-b1f9-0768ca62e466/sr-software-engineer-android-austin-texas-united-states-of-a-at-venmo-llc-austin",
+      "created_at": "2026-12-09T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "fZ7DjkjAoVq5pODpAAAAAA==",
+      "title": "Sr. SW Engineer",
+      "company": "Visa Technology and Operations LLC",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=a74cb1867b6f4ea1",
+      "created_at": "2026-12-07T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "Tsb8BRfLCNNj5rakAAAAAA==",
+      "title": "Senior Software Engineer",
+      "company": "Thales",
+      "location": "Austin, TX",
+      "source_url": "https://careers.thalesgroup.com/global/en/job/R0315085/Senior-Software-Engineer",
+      "created_at": "2026-12-03T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "4pYpy6kztbV0n2wjAAAAAA==",
+      "title": "Senior Software Engineer - Terraform Search HashiCorp",
+      "company": "IBM",
+      "location": "Austin, TX",
+      "source_url": "https://www.linkedin.com/jobs/view/senior-software-engineer-terraform-search-hashicorp-at-ibm-4496105151",
+      "created_at": "2026-12-04T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "WmHClzc8r4pa-BXtAAAAAA==",
+      "title": "Senior Software Engineer, Backend (Golang)",
+      "company": "Procore",
+      "location": "Austin, TX",
+      "source_url": "https://careers.procore.com/jobs/senior-software-engineer-backend-golang-austin-texas-united-states",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "E54g4siXEOpdJCZSAAAAAA==",
+      "title": "Senior Staff Software Engineer - Video Platform and Visualization",
+      "company": "Realtor.com",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=40af0ca3083cbb63",
+      "created_at": "2026-12-08T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "Sl6e7mOrIWPb1S0wAAAAAA==",
+      "title": "SR. SOFTWARE ENGINEER (FULL STACK)",
+      "company": "Top Dog Recruiting",
+      "location": "Austin, TX",
+      "source_url": "https://www.jobleads.com/us/job/sr-software-engineer-full-stack--austin--e70c0e1690272fafb6adc2699f5e84f8a",
+      "created_at": "2026-12-09T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "swke7bN2EnnUeabIAAAAAA==",
+      "title": "Sr. Software Engineer, Performance Engineering",
+      "company": "Tesla",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=67e2f52e54af8a3f",
+      "created_at": "2026-12-03T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "j2AV0oyzAaOnT7lYAAAAAA==",
+      "title": "Senior AI and ML HPC Cluster Engineer",
+      "company": "NVIDIA",
+      "location": "Austin, TX",
+      "source_url": "https://www.linkedin.com/jobs/view/senior-ai-and-ml-hpc-cluster-engineer-at-nvidia-4500100724",
+      "created_at": "2026-12-11T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "d5RumhR4vlPPjEfKAAAAAA==",
+      "title": "Sr. Software Engineer (Site Reliability), eBusiness Services",
+      "company": "Apple, Inc.",
+      "location": "Austin, TX",
+      "source_url": "https://www.dice.com/job-detail/f597bdec-ef55-41c9-b0a4-e3b9ddf41293",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "y4n49zxo0iErncVwAAAAAA==",
+      "title": "Senior Software Engineer, ERP Billing Innovation",
+      "company": "Emerson Electric Co",
+      "location": "Austin, TX",
+      "source_url": "https://www.jobleads.com/us/job/senior-software-engineer-erp-billing-innovation--austin--ebe92b17f1eb6e1da1cf4eb4b1b34512d",
+      "created_at": "2026-12-09T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "s4TAXf3ezW4irZ_PAAAAAA==",
+      "title": "Senior Software Engineer, Fullstack",
+      "company": "Valinor Enterprises",
+      "location": "Austin, TX",
+      "source_url": "https://www.theladders.com/job/senior-software-engineer-fullstack-valinor-enterprises-austin-tx_89560053",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "tcupmoK6jSWAEli4AAAAAA==",
+      "title": "Senior Software Development Engineer, Validation Tools and Infrastructure - Annapurna Labs",
+      "company": "Amazon.com Inc",
+      "location": "Austin, TX",
+      "source_url": "https://www.monster.com/job-openings/senior-software-development-engineer-validation-tools-and-infrastructure-annapurna-labs-austin-tx--cfdfdf2d-d244-4cc5-bb85-3af6b67309da",
+      "created_at": "2026-11-25T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "aDJ5DA6LsogDX9paAAAAAA==",
+      "title": "Senior Principal Software Engineer, Ruby",
+      "company": "Procore",
+      "location": "Austin, TX",
+      "source_url": "https://careers.procore.com/jobs/senior-principal-software-engineer-ruby-austin-texas-united-states",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "8ht_S-GK7LDulW-_AAAAAA==",
+      "title": "Senior Software Engineer – Frontend-Focused Full-Stack",
+      "company": "Hypori",
+      "location": "Austin, TX",
+      "source_url": "https://www.linkedin.com/jobs/view/senior-software-engineer-%E2%80%93-frontend-focused-full-stack-at-hypori-4470320714",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "3C1yn_hi-XE8gRI2AAAAAA==",
+      "title": "Senior Software Engineer II, Cloud Security",
+      "company": "Qualia",
+      "location": "Austin, TX",
+      "source_url": "https://www.qualia.com/jobs/senior-software-engineer-ii-cloud-security/",
+      "created_at": "2026-12-10T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "m7Hm3hrXEpHLm6pzAAAAAA==",
+      "title": "Senior Software Engineer (Back End)",
+      "company": "Arrive Logistics",
+      "location": "Austin, TX",
+      "source_url": "https://us.experteer.com/career/view-jobs/senior-software-engineer-back-end-austin-tx-usa-60905841",
+      "created_at": "2026-12-09T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "5KDNsokZ4jABTty6AAAAAA==",
+      "title": "Senior Software Engineer New Austin, Texas, United States",
+      "company": "2K Games, Inc.",
+      "location": "Austin, TX",
+      "source_url": "https://www.jobleads.com/us/job/senior-software-engineer-new-austin-texas-united-states--austin--northern--e7434c8d7e8eb6d4ce99ef9f170ba17e7",
+      "created_at": "2026-12-08T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "PVTLA84Pv2BlBDw0AAAAAA==",
+      "title": "Senior Software Engineer (Fullstack)",
+      "company": "ICON",
+      "location": "Austin, TX",
+      "source_url": "https://www.welcometothejungle.com/en/companies/icon/jobs/senior-software-engineer_austin_4yxwugmq",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "MMXxN-Kmt9pTv9NWAAAAAA==",
+      "title": "Senior Software Engineer (Platform Engineer)",
+      "company": "Apple, Inc.",
+      "location": "Austin, TX",
+      "source_url": "https://mindpal.co/jobs/125281",
+      "created_at": "2026-11-15T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "gbARYhxI210HAPmdAAAAAA==",
+      "title": "Senior Software Engineer – Go/Rust/C++ - AI Native Platform",
+      "company": "Lansweeper",
+      "location": "Austin, TX",
+      "source_url": "https://careers.lansweeper.com/o/senior-software-engineer-gorustc-ai-native-platform-1",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "OkwSiMVzVrSAWDGGAAAAAA==",
+      "title": "Senior Software Engineer, C++ Research & Development · Austin · Hybrid",
+      "company": "TeamViewer SE",
+      "location": "Austin, TX",
+      "source_url": "https://www.careerbuilder.com/job-details/senior-software-engineer-c-research-development-austin-hybrid-austin-tx--a23dc872-572f-4051-83f9-c625ed7a20dd",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "39JK82RgvPhx_-caAAAAAA==",
+      "title": "Senior Software Engineer - Automation",
+      "company": "Q2ebanking",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=71c50ff48f9c9cb7",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "lTPrHN4sHYXfnh_ZAAAAAA==",
+      "title": "Senior Software Engineering Lead, Cloud & Product Innovation",
+      "company": "Partner Engineering and Science, Inc",
+      "location": "Austin, TX",
+      "source_url": "https://www.jobleads.com/us/job/senior-software-engineering-lead-cloud-product-innovation--austin--ec6f71ac34d59ca50ebea5efdd9526682",
+      "created_at": "2026-12-14T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "H2wyWbM4G4jJwRUZAAAAAA==",
+      "title": "Sr Specialist - Software Development & Engineering",
+      "company": "Experis",
+      "location": "Austin, TX  (+1 other)",
+      "source_url": "https://www.talent.com/view?id=645797279438144765",
+      "created_at": "2026-12-13T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "1s_wLFKK0sWZ32byAAAAAA==",
+      "title": "Sr. Staff Distributed Systems Software Engineer, Collectives",
+      "company": "Advanced Micro Devices, Inc",
+      "location": "Austin, TX",
+      "source_url": "https://www.tealhq.com/job/sr-staff-distributed-systems-software-engineer_7ea1af79dd5dc40f367ff4549125b646ac43d",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "Sf2FytZGQBNcbYhuAAAAAA==",
+      "title": "Senior .Net Software Engineer",
+      "company": "Hireblazer",
+      "location": "Austin, TX",
+      "source_url": "https://www.ziprecruiter.com/c/HireBlazer/Job/Senior-.Net-Software-Engineer/-in-Austin,TX?jid=78ff7b09ac5ca765",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "0zBOKNcZ6lsMm617AAAAAA==",
+      "title": "Senior Java Spring Boot Developer",
+      "company": "Simarn Solutions",
+      "location": "Austin, TX",
+      "source_url": "https://www.monster.com/job-openings/senior-java-spring-boot-developer-austin-tx--35503b6d-96d6-4341-a3a0-d4ae8764632d",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "9OvsJhe6_kihdjiMAAAAAA==",
+      "title": "Sr Software Engineer - Cloud Infrastructure and Devops",
+      "company": "paypal",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=3713e3e943a83d2f",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "DHen0QbQjnplywbmAAAAAA==",
+      "title": "Senior Software Engineer, Salesforce",
+      "company": "Google Fiber",
+      "location": "Austin, TX",
+      "source_url": "https://bandana.com/jobs/4a5ae0a6-cbc2-4345-b411-84e2ab2f781e",
+      "created_at": "2026-12-12T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "f7028iPi5-pfsSoyAAAAAA==",
+      "title": "Senior Engineer, Full Stack",
+      "company": "Aspira",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=b013cc945efbcaa2",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "wajcpZeNJaROONqIAAAAAA==",
+      "title": "Senior Full-Stack Engineer, Digital Finance Platforms",
+      "company": "Charles Schwab",
+      "location": "Austin, TX",
+      "source_url": "https://www.jobleads.com/us/job/senior-full-stack-engineer-digital-finance-platforms--austin--e16e80ee2a2cd8bcf5f22d577bf814498",
+      "created_at": "2026-12-06T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "d7V08ZYLP_RgHcTnAAAAAA==",
+      "title": "Senior Full Stack Developer",
+      "company": "HCLTech",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=ad7e509531ff4b8f",
+      "created_at": "2026-11-21T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "kMmV8VgGyZ7LpkmhAAAAAA==",
+      "title": "Senior Software Engineer, Fullstack, Practice Eng",
+      "company": "NexHealth",
+      "location": "Austin, TX",
+      "source_url": "https://www.dice.com/job-detail/d57de5b3-9ecf-401e-a6be-2c31f1cf0dc5",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "9PE_USJwE1XjmkzJAAAAAA==",
+      "title": "Senior Full-Stack Engineer, Greenfield IT Service Platform",
+      "company": "Zendesk, Inc.",
+      "location": "Austin, TX",
+      "source_url": "https://us.trabajo.org/job-2283-4a37f6be1b09a5f64d65c48358b35017",
+      "created_at": "2026-12-08T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "ygS4MgNb6YkGxEAcAAAAAA==",
+      "title": "Senior Full Stack Web Engineer at Trend Micro Austin, TX",
+      "company": "Trend Micro",
+      "location": "Austin, TX",
+      "source_url": "https://bmerinc.com/library/job/senior-full-stack-web-engineer-at-trend-micro-austin-tx-TXJDRnQyWXU0V3Eyai9GOUNsWm81aDV6Ymc9PQ==",
+      "created_at": "2026-12-07T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "VjMab-y0YigYgcHoAAAAAA==",
+      "title": "Sr. Full-Stack Engineer, Ledger & Financial Systems",
+      "company": "Rockstar",
+      "location": "Austin, TX",
+      "source_url": "https://apply.workable.com/rockstar-3/j/24193C80AB/",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "GAYnLDoMJ7Eq93FyAAAAAA==",
+      "title": "Senior Software Engineer Secret Clearance Eligible",
+      "company": "Striveworks Inc",
+      "location": "Anywhere",
+      "source_url": "https://www.monster.com/job-openings/senior-software-engineer-secret-clearance-eligible-austin-tx--b53b372d-060a-4252-a9a5-82ce44234058",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "qetuU68a6a568Tl4AAAAAA==",
+      "title": "Senior Software Engineer – Consultant Level",
+      "company": "Visa",
+      "location": "Austin, TX",
+      "source_url": "https://www.remoterocketship.com/us/company/visa-6/jobs/senior-software-engineer-consultant-level-austin-hybrid/",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "aySDhyhFge9IsPgyAAAAAA==",
+      "title": "Senior Software Engineer - Navigation",
+      "company": "Apptronik",
+      "location": "Austin, TX",
+      "source_url": "https://talents.vaia.com/companies/apptronik/senior-software-engineer-navigation-48565268/",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "C2WNWFJF_tD6KryTAAAAAA==",
+      "title": "Chief Software Engineer, Database Architecture | Austin, TX, USA",
+      "company": "Visa",
+      "location": "Austin, TX",
+      "source_url": "https://www.efinancialcareers.com/jobs-United_States-TX-Austin-Chief_Software_Engineer_Database_Architecture.id24898419",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "wk087CGmtt3G9LwsAAAAAA==",
+      "title": "Senior Software Engineer, Online Security & Identi",
+      "company": "Judge Group, Inc.",
+      "location": "Austin, TX",
+      "source_url": "https://www.dice.com/job-detail/eaf17cc3-f438-49e0-a08a-133e6b2822a7",
+      "created_at": null,
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "e2fyP1KRaXCpe9yFAAAAAA==",
+      "title": "Remote Senior Software Engineer, Distributed Systems (Python/Java)",
+      "company": "Cognizant",
+      "location": "Anywhere",
+      "source_url": "https://www.jobleads.com/us/job/remote-senior-software-engineer-distributed-systems-python-java--austin--e6714f303b6ee35adab081e367deb8df1",
+      "created_at": "2026-12-10T00:00:00Z",
+      "source": "jsearch"
+    },
+    {
+      "posting_id": "5TjbdAgqs_RW1Td_AAAAAA==",
+      "title": "Senior Software Engineer - Fulfillment Ops",
+      "company": "Apple",
+      "location": "Austin, TX",
+      "source_url": "https://www.indeed.com/viewjob?jk=142aae64103664fd",
+      "created_at": null,
+      "source": "jsearch"
+    }
+  ]
+}
